@@ -31,7 +31,7 @@ import { useCurrent } from "@/hooks/use-current"
 import { deleteDrug } from "@/lib/actions"
 import { CATEGORIES, FORMS, STORAGE, type StockStatus } from "@/lib/constants"
 import { baht2, num } from "@/lib/format"
-import { branchStock, pharmacyBranches } from "@/lib/selectors"
+import { branchStock, mainBranchOf, pharmacyBranches } from "@/lib/selectors"
 import { useDatabase, useDB } from "@/lib/store"
 import type { Drug } from "@/lib/types"
 
@@ -44,7 +44,9 @@ export default function DrugsPage() {
 function Drugs() {
   const db = useDatabase()
   const commit = useDB((s) => s.commit)
-  const { pharmacy, branch, can } = useCurrent()
+  const { pharmacy, branch, can, isMain, multiBranch } = useCurrent()
+  // a sub branch sees its own stock and the main warehouse's, not its sibling branches'
+  const seeAll = isMain || multiBranch
   const [q, setQ] = useState("")
   const [cat, setCat] = useState("all")
   const [form, setForm] = useState("all")
@@ -64,6 +66,14 @@ function Drugs() {
     for (const l of db.lots) if (ids.has(l.branchId)) m.set(l.drugId, (m.get(l.drugId) ?? 0) + l.qty)
     return m
   }, [db, pharmacy?.id])
+  const mainStock = useMemo(() => {
+    const main = mainBranchOf(db, pharmacy?.id)
+    const m = new Map<string, number>()
+    if (main) for (const l of db.lots) if (l.branchId === main.id) m.set(l.drugId, (m.get(l.drugId) ?? 0) + l.qty)
+    return m
+  }, [db, pharmacy?.id])
+  const wide = seeAll ? network : mainStock
+  const wideLabel = seeAll ? "ทั้งเครือข่าย" : "คลังกลาง"
 
   const drugs = db.drugs
     .filter((d) => d.pharmacyId === pharmacy?.id && d.active)
@@ -294,9 +304,9 @@ function Drugs() {
                       </span>
                     </div>
                     <div className="flex items-center justify-between px-3 py-2 text-xs">
-                      <span className="text-muted-foreground">ทั้งเครือข่าย</span>
+                      <span className="text-muted-foreground">{wideLabel}</span>
                       <span className="num font-semibold">
-                        {num(network.get(d.id) ?? 0)} {d.unit}
+                        {num(wide.get(d.id) ?? 0)} {d.unit}
                       </span>
                     </div>
                   </div>
@@ -327,7 +337,7 @@ function Drugs() {
                   <TableHead>รูปแบบ</TableHead>
                   <TableHead className="text-right">ต้นทุน/หน่วย</TableHead>
                   <TableHead className="text-right">คงเหลือ (สาขานี้)</TableHead>
-                  <TableHead className="text-right">ทั้งเครือข่าย</TableHead>
+                  <TableHead className="text-right">{wideLabel}</TableHead>
                   <TableHead>สถานะ</TableHead>
                   <TableHead className="w-24" />
                 </TableRow>
@@ -359,7 +369,7 @@ function Drugs() {
                       <TableCell className="num text-right font-medium">
                         {num(s?.qty ?? 0)} <span className="text-xs font-normal text-muted-foreground">{d.unit}</span>
                       </TableCell>
-                      <TableCell className="num text-right">{num(network.get(d.id) ?? 0)}</TableCell>
+                      <TableCell className="num text-right">{num(wide.get(d.id) ?? 0)}</TableCell>
                       <TableCell>{s ? <StockStatusPill status={s.status} /> : <span className="text-xs text-muted-foreground">-</span>}</TableCell>
                       <TableCell>
                         <div className="flex items-center justify-end gap-1">

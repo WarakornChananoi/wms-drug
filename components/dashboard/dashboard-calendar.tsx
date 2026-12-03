@@ -2,9 +2,10 @@
 
 import Link from "next/link"
 import { useMemo, useState } from "react"
-import { AlarmClock, CalendarDays, ChevronLeft, ChevronRight, ClipboardList, PackageCheck, RefreshCcw, Truck, type LucideIcon } from "lucide-react"
+import { AlarmClock, ArrowUpRight, CalendarDays, ChevronLeft, ChevronRight, ClipboardList, PackageCheck, RefreshCcw, Truck, type LucideIcon } from "lucide-react"
 import { Panel } from "@/components/app/bits"
 import { Button } from "@/components/ui/button"
+import { useCurrent } from "@/hooks/use-current"
 import { num, time } from "@/lib/format"
 import { dayKey, daysUntil, type StockRow } from "@/lib/selectors"
 import type { ReqEvent, Requisition, StockUpdate } from "@/lib/types"
@@ -35,7 +36,17 @@ const ORDER: CalendarEventKind[] = ["expiry", "request", "shipped", "received", 
 const WEEKDAYS = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"]
 
 /** month grid of the branch's dated work: lot expiries, requisition steps, stock updates */
-export function DashboardCalendar({ events, className }: { events: CalendarEvent[]; className?: string }) {
+export function DashboardCalendar({
+  events,
+  className,
+  drugId,
+}: {
+  events: CalendarEvent[]
+  className?: string
+  /** the card shows one drug's work: the full calendar opens filtered to it */
+  drugId?: string
+}) {
+  const { can } = useCurrent()
   const todayKey = dayKey(new Date())
   const [cursor, setCursor] = useState(() => {
     const d = new Date()
@@ -96,9 +107,19 @@ export function DashboardCalendar({ events, className }: { events: CalendarEvent
       icon={CalendarDays}
       description={monthCount ? `${num(monthCount)} รายการในเดือนนี้` : "ไม่มีรายการในเดือนนี้"}
       action={
-        <Button variant="outline" size="sm" className="rounded-lg" onClick={goToday}>
-          วันนี้
-        </Button>
+        <div className="flex items-center gap-1.5">
+          <Button variant="outline" size="sm" className="rounded-lg" onClick={goToday}>
+            วันนี้
+          </Button>
+          {/* the full calendar page, opened on the day picked here */}
+          {can("dashboard.view") && (
+            <Button variant="outline" size="sm" className="rounded-lg" asChild>
+              <Link href={`/calendar?date=${selected}${drugId ? `&drug=${encodeURIComponent(drugId)}` : ""}`}>
+                เปิดปฏิทิน <ArrowUpRight />
+              </Link>
+            </Button>
+          )}
+        </div>
       }
       className={className}
       bodyClassName="flex min-h-0 flex-col"

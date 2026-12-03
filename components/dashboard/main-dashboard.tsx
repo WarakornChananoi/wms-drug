@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useMemo } from "react"
+import { useMemo, useState } from "react"
 import {
   AlarmClock,
   ArrowRight,
@@ -22,12 +22,12 @@ import { useCurrent } from "@/hooks/use-current"
 import { useNetwork } from "@/hooks/use-network"
 import { CATEGORIES } from "@/lib/constants"
 import { baht, compactBaht, dateMed, num, timeAgo } from "@/lib/format"
-import { branchMap, bucketSum, dailySeries, dayKey, daysUntil, expiryBuckets, lastNDays, pctChange, stockHistory, topDrugs } from "@/lib/selectors"
+import { branchMap, bucketSum, dailySeries, dayKey, daysUntil, expiryBuckets, lastNDays, pctChange, stockHistory, stockMovement, topDrugs, type MovementPeriod } from "@/lib/selectors"
 import { useDatabase } from "@/lib/store"
 import { cn } from "@/lib/utils"
 import { DashboardCalendar, expiryEvents, requisitionEvents, stockUpdateEvents } from "./dashboard-calendar"
 import { ExpirySummary } from "./expiry-summary"
-import { BarList, TrendArea } from "./charts"
+import { BarList, MOVEMENT_PERIODS, MovementPeriodToggle, StockMovementLine } from "./charts"
 
 export function MainDashboard() {
   const db = useDatabase()
@@ -74,6 +74,9 @@ export function MainDashboard() {
     ]
     return { series, pending, shipped, approved, cats, top, expiring, lowRows, outbound30, spark, calendar, recent: reqs.slice(0, 7) }
   }, [db, branch, main, bm])
+
+  const [period, setPeriod] = useState<MovementPeriod>("day")
+  const movement = useMemo(() => (branch && main ? stockMovement(db, branch.id, main.rows, period) : []), [db, branch, main, period])
 
   if (!branch || !main || !stats) return null
   const subs = net.summaries.filter((s) => s.branch.type === "sub")
@@ -217,14 +220,13 @@ export function MainDashboard() {
       </div>
 
       <div className="grid gap-5 xl:grid-cols-3">
-        <Panel className="xl:col-span-2" title="ความเคลื่อนไหวคลังกลาง" description="จำนวนหน่วยยารับเข้าจากผู้จำหน่าย และจ่ายออกให้สาขา (30 วัน)">
-          <TrendArea
-            data={stats.series}
-            series={[
-              { key: "receive", label: "รับเข้า", color: "var(--chart-1)" },
-              { key: "transfer_out", label: "จ่ายออกให้สาขา", color: "var(--chart-2)" },
-            ]}
-          />
+        <Panel
+          className="xl:col-span-2"
+          title="ความเคลื่อนไหวคลังกลาง"
+          description={`จำนวนหน่วยยาคงคลัง · จุดสีแสดง${MOVEMENT_PERIODS[period].label}ที่มีรับเข้าหรือจ่ายออกให้สาขา (${MOVEMENT_PERIODS[period].span})`}
+          action={<MovementPeriodToggle value={period} onChange={setPeriod} />}
+        >
+          <StockMovementLine data={movement} period={period} />
         </Panel>
         <Panel title="มูลค่าคงคลังตามหมวดยา" description="5 หมวดแรก มูลค่าตามต้นทุน">
           <BarList

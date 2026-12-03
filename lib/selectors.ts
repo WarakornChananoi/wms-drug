@@ -264,6 +264,93 @@ export function stockHistory(db: Database, branchId: ID, rows: StockRow[], days:
   return out
 }
 
+export type MovementPeriod = "day" | "week" | "month" | "year"
+
+/** how many buckets each period shows */
+export const MOVEMENT_SPAN: Record<MovementPeriod, number> = { day: 30, week: 12, month: 12, year: 5 }
+
+export interface MovementPoint {
+  /** bucket start, yyyy-mm-dd */
+  date: string
+  /** last day of the bucket (today for the current one), yyyy-mm-dd */
+  end: string
+  /** units on hand at the end of the bucket */
+  units: number
+  /** units in (by the `flow` rule) during the bucket */
+  in: number
+  /** units out (by the `flow` rule) during the bucket */
+  out: number
+}
+
+export interface MovementOptions {
+  /** only this drug */
+  drugId?: ID
+  /** which transactions count as in / out; default: supplier receipts in, transfers to branches out */
+  flow?: (t: StockTx) => "in" | "out" | null
+}
+
+const warehouseFlow = (t: StockTx) => (t.type === "receive" ? "in" : t.type === "transfer_out" ? "out" : null)
+/** every increase is in, every decrease is out */
+export const signFlow = (t: StockTx) => (t.qty > 0 ? "in" : t.qty < 0 ? "out" : null)
+
+function bucketStarts(period: MovementPeriod, count: number, now: Date) {
+  const t = new Date(now)
+  t.setHours(0, 0, 0, 0)
+  if (period === "week") t.setDate(t.getDate() - ((t.getDay() + 6) % 7)) // monday
+  if (period === "month") t.setDate(1)
+  if (period === "year") t.setMonth(0, 1)
+  const out: Date[] = []
+  for (let i = count - 1; i >= 0; i--) {
+    const d = new Date(t)
+    if (period === "day") d.setDate(d.getDate() - i)
+    if (period === "week") d.setDate(d.getDate() - i * 7)
+    if (period === "month") d.setMonth(d.getMonth() - i)
+    if (period === "year") d.setFullYear(d.getFullYear() - i)
+    out.push(d)
+  }
+  return out
+}
+
+/**
+ * Stock level of one branch at the end of each day / week / month / year, rebuilt backwards from
+ * today's rows like `stockHistory`, with the units in and out inside each bucket.
+ */
+export function stockMovement(
+  db: Database,
+  branchId: ID,
+  rows: StockRow[],
+  period: MovementPeriod,
+  { drugId, flow = warehouseFlow }: MovementOptions = {},
+  now = new Date()
+): MovementPoint[] {
+  const starts = bucketStarts(period, MOVEMENT_SPAN[period], now)
+  const nowMs = now.getTime()
+  const qty = new Map<ID, number>(rows.filter((r) => !drugId || r.drug.id === drugId).map((r) => [r.drug.id, r.qty]))
+  const txs = db.transactions
+    .filter((t) => t.branchId === branchId && (!drugId || t.drugId === drugId))
+    .map((t) => ({ t, ms: new Date(t.at).getTime() }))
+    .filter((x) => x.ms >= starts[0].getTime() && x.ms <= nowMs)
+    .sort((a, b) => b.ms - a.ms)
+  const out: MovementPoint[] = []
+  let j = 0
+  for (let i = starts.length - 1; i >= 0; i--) {
+    const startMs = starts[i].getTime()
+    let units = 0
+    for (const q of qty.values()) units += Math.max(0, q)
+    const end = i === starts.length - 1 ? new Date(now) : new Date(starts[i + 1].getTime() - 1)
+    const p: MovementPoint = { date: dayKey(starts[i]), end: dayKey(end), units, in: 0, out: 0 }
+    // undo this bucket's transactions to step back to the end of the previous one
+    for (; j < txs.length && txs[j].ms >= startMs; j++) {
+      const { t } = txs[j]
+      const f = flow(t)
+      if (f) p[f] += Math.abs(t.qty)
+      if (qty.has(t.drugId)) qty.set(t.drugId, qty.get(t.drugId)! - t.qty)
+    }
+    out.unshift(p)
+  }
+  return out
+}
+
 /** lots expiring in each of `buckets` equal slices of the next `withinDays` days (already-expired lots go in the first) */
 export function expiryBuckets(daysLeft: number[], withinDays: number, buckets = 6) {
   const size = Math.max(1, Math.ceil(withinDays / buckets))

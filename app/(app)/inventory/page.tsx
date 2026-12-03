@@ -35,7 +35,7 @@ import { Tabs, TabsBadge, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { BranchTypeBadge, EmptyState, Forbidden, MeterBar, PageHeader, StatCard, StockStatusPill } from "@/components/app/bits"
 import { DrugImage } from "@/components/drug/drug-image"
-import { DrugPicker } from "@/components/drug/drug-picker"
+import { DrugPickerDialog } from "@/components/drug/drug-picker-dialog"
 import { StockImportDialog } from "@/components/import/stock-import-dialog"
 import { useBranchParam } from "@/hooks/use-branch-param"
 import { useCurrent } from "@/hooks/use-current"
@@ -279,9 +279,11 @@ function Inventory() {
               <FilterX /> ล้างตัวกรอง ({activeFilters})
             </Button>
           )}
-          <div className="relative ml-auto w-full sm:w-[280px]">
-            <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ค้นหายา รหัส บาร์โค้ด ตำแหน่ง…" className="h-9 border-none bg-muted/60 pl-9 shadow-none" />
+          <div className="w-full">
+            <div className="relative w-full sm:w-120">
+              <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ค้นหายา รหัส บาร์โค้ด ตำแหน่ง…" className="h-9 border-none bg-muted/60 pl-9 shadow-none" />
+            </div>
           </div>
         </div>
 
@@ -453,10 +455,11 @@ function ReceiveDialog({ branchId, initialDrugId, onClose }: { branchId: string;
         <div className="grid gap-4">
           <div className="grid gap-1.5">
             <Label>รายการยา</Label>
-            <DrugPicker
+            <DrugPickerDialog
+              single
               drugs={drugs}
               value={drugId}
-              onChange={(id) => {
+              onAdd={(id) => {
                 setDrugId(id)
                 const d = drugs.find((x) => x.id === id)
                 if (d) setCost(String(d.cost))

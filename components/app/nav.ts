@@ -1,6 +1,7 @@
 import {
   Bell,
   Building2,
+  CalendarDays,
   ClipboardList,
   FileBarChart2,
   LayoutDashboard,
@@ -31,6 +32,7 @@ export const NAV: { label: string; items: NavItem[] }[] = [
     items: [
       { href: "/dashboard", label: "แดชบอร์ด", icon: LayoutDashboard, perm: "dashboard.view" },
       { href: "/monitor", label: "แผนที่เครือข่าย", icon: Map, perm: "monitor.view" },
+      { href: "/calendar", label: "ปฏิทิน", icon: CalendarDays, perm: "dashboard.view" },
       { href: "/alerts", label: "การแจ้งเตือน", icon: Bell, perm: "alert.view", badge: "alerts" },
     ],
   },

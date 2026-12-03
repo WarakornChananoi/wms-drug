@@ -15,7 +15,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { ColumnFill, EmptyState, Forbidden, PageHeader, Panel, StockStatusPill } from "@/components/app/bits"
 import { DrugImage } from "@/components/drug/drug-image"
-import { DrugPicker } from "@/components/drug/drug-picker"
+import { DrugPickerDialog } from "@/components/drug/drug-picker-dialog"
 import { useCart, useCartImport, type CartItem } from "@/hooks/use-cart"
 import { useCurrent } from "@/hooks/use-current"
 import { createRequisition } from "@/lib/actions"
@@ -143,12 +143,10 @@ function NewRequisition() {
                   <ShoppingBasket /> นำเข้าจากตะกร้า <span className="num rounded-full bg-indigo-100 px-1.5 text-[11px] text-indigo-700">{cartNew.length}</span>
                 </Button>
               )}
-              <DrugPicker
+              <DrugPickerDialog
                 drugs={drugs}
-                value={null}
                 disabledIds={inList}
-                closeOnSelect={false}
-                onChange={addLine}
+                onAdd={addLine}
                 meta={(d) => (
                   <span className="num">
                     คลัง {num(main ? qtyAt(db, main.id, d.id) : 0)}

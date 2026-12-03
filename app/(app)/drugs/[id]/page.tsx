@@ -36,7 +36,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { TablePagination } from "@/components/app/table-pagination"
 import { usePagination } from "@/hooks/use-pagination"
 import { BranchTypeBadge, ColumnFill, EmptyState, Forbidden, MeterBar, Panel, Pill, StatCard, StockStatusPill } from "@/components/app/bits"
-import { TrendArea } from "@/components/dashboard/charts"
+import { MOVEMENT_PERIODS, MovementPeriodToggle, StockMovementLine } from "@/components/dashboard/charts"
 import { DashboardCalendar, requisitionEvents, stockUpdateEvents, type CalendarEvent } from "@/components/dashboard/dashboard-calendar"
 import { AddToCartButton } from "@/components/cart/add-to-cart-button"
 import { DrugFormDialog } from "@/components/drug/drug-form-dialog"
@@ -45,7 +45,7 @@ import { useCurrent } from "@/hooks/use-current"
 import { deleteDrug } from "@/lib/actions"
 import { CATEGORIES, FORMS, STOCK_STATUS, STORAGE, TX_TYPES } from "@/lib/constants"
 import { baht2, dateShort, dateTime, num, time } from "@/lib/format"
-import { branchMap, branchStock, daysUntil, dayKey, lastNDays, pharmacyBranches, userName } from "@/lib/selectors"
+import { branchMap, branchStock, daysUntil, dayKey, pharmacyBranches, signFlow, stockMovement, userName, type MovementPeriod } from "@/lib/selectors"
 import { useDatabase, useDB } from "@/lib/store"
 import { cn } from "@/lib/utils"
 
@@ -60,7 +60,9 @@ function DrugDetail() {
   const router = useRouter()
   const db = useDatabase()
   const commit = useDB((s) => s.commit)
-  const { pharmacy, branch, can } = useCurrent()
+  const { pharmacy, branch, can, isMain, multiBranch } = useCurrent()
+  // the main warehouse (or a user over several branches) oversees the network; a sub branch sees itself and the main warehouse it requisitions from
+  const seeAll = isMain || multiBranch
   const [editing, setEditing] = useState(false)
   const [deleting, setDeleting] = useState(false)
 
@@ -69,36 +71,35 @@ function DrugDetail() {
   const perBranch = useMemo(() => {
     if (!drug) return []
     return pharmacyBranches(db, pharmacy?.id)
+      .filter((b) => seeAll || b.id === branch?.id || b.type === "main")
       .sort((a, b) => (a.type === b.type ? a.code.localeCompare(b.code) : a.type === "main" ? -1 : 1))
       .map((b) => ({ branch: b, row: branchStock(db, b.id).find((r) => r.drug.id === drug.id) ?? null }))
-  }, [db, drug, pharmacy?.id])
+  }, [db, drug, pharmacy?.id, seeAll, branch?.id])
   const branchPg = usePagination(perBranch, { resetKey: drug?.id ?? "" })
 
-  const series = useMemo(() => {
-    if (!drug || !branch) return []
-    const keys = lastNDays(30)
-    const from = new Date(`${keys[0]}T00:00:00`).getTime()
-    const acc = Object.fromEntries(keys.map((k) => [k, { in: 0, out: 0 }]))
-    for (const t of db.transactions) {
-      if (t.drugId !== drug.id || t.branchId !== branch.id) continue
-      const ms = new Date(t.at).getTime()
-      if (ms < from) continue
-      const k = dayKey(new Date(t.at))
-      if (!acc[k]) continue
-      if (t.qty > 0) acc[k].in += t.qty
-      else acc[k].out += -t.qty
-    }
-    return keys.map((k) => ({ date: k, in: acc[k].in, out: acc[k].out }))
-  }, [db.transactions, drug, branch])
+  // this drug's stock line at the current branch: every increase counts as in, every decrease as out
+  const [period, setPeriod] = useState<MovementPeriod>("day")
+  const hereRows = useMemo(() => {
+    const row = perBranch.find((p) => p.branch.id === branch?.id)?.row
+    return row ? [row] : []
+  }, [perBranch, branch?.id])
+  const daily = useMemo(
+    () => (drug && branch ? stockMovement(db, branch.id, hereRows, "day", { drugId: drug.id, flow: signFlow }) : []),
+    [db, drug, branch, hereRows]
+  )
+  const movement = useMemo(
+    () => (drug && branch ? stockMovement(db, branch.id, hereRows, period, { drugId: drug.id, flow: signFlow }) : []),
+    [db, drug, branch, hereRows, period]
+  )
 
   const recent = useMemo(() => {
     if (!drug) return []
-    const ids = new Set(pharmacyBranches(db, pharmacy?.id).map((b) => b.id))
+    const ids = new Set(seeAll ? pharmacyBranches(db, pharmacy?.id).map((b) => b.id) : branch ? [branch.id] : [])
     return db.transactions
       .filter((t) => t.drugId === drug.id && ids.has(t.branchId))
       .sort((a, b) => b.at.localeCompare(a.at))
       .slice(0, 12)
-  }, [db, drug, pharmacy?.id])
+  }, [db, drug, pharmacy?.id, seeAll, branch])
 
   // this drug's dated work at the current branch: lot expiries, supplier receipts, requisitions, stock updates
   const calendar = useMemo<CalendarEvent[]>(() => {
@@ -155,7 +156,7 @@ function DrugDetail() {
   const here = perBranch.find((p) => p.branch.id === branch?.id)?.row ?? null
   const network = perBranch.reduce((s, p) => s + (p.row?.qty ?? 0), 0)
   const networkValue = perBranch.reduce((s, p) => s + (p.row?.value ?? 0), 0)
-  const used30 = series.reduce((s, d) => s + d.out, 0)
+  const used30 = daily.reduce((s, d) => s + d.out, 0)
   const perDay = used30 / 30
   const coverDays = here && perDay > 0 ? Math.floor(here.qty / perDay) : null
   const cat = CATEGORIES[drug.category]
@@ -262,31 +263,36 @@ function DrugDetail() {
           {/* chart and calendar share what is left of the row; side by side once there is room */}
           <div className="grid flex-1 gap-5 2xl:grid-cols-[minmax(0,1fr)_340px]">
           <Panel
-            title="การเคลื่อนไหว 30 วัน"
-            description={`รับเข้า / จ่ายออก ที่${branch?.shortName ?? ""}`}
+            title="การเคลื่อนไหว"
+            description={`คงเหลือ · รับเข้า / จ่ายออก ที่${branch?.shortName ?? ""} (${MOVEMENT_PERIODS[period].span})`}
             icon={History}
+            action={<MovementPeriodToggle value={period} onChange={setPeriod} />}
             bodyClassName="flex min-h-[260px] flex-col xl:min-h-[220px]"
           >
             {/* the chart takes whatever height the row gives it */}
             <div className="relative min-h-0 flex-1">
-              <TrendArea
-                data={series}
+              <StockMovementLine
+                data={movement}
+                period={period}
                 unit={drug.unit}
-                className="absolute inset-0 h-full"
-                series={[
-                  { key: "in", label: "รับเข้า", color: "var(--chart-3)" },
-                  { key: "out", label: "จ่ายออก", color: "var(--chart-2)" },
-                ]}
+                fill
+                className="absolute inset-0"
+                stockLabel="คงเหลือ"
+                inLabel="รับเข้า"
+                outLabel="จ่ายออก"
               />
             </div>
           </Panel>
-          <DashboardCalendar events={calendar} />
+          <DashboardCalendar events={calendar} drugId={drug.id} />
           </div>
         </div>
       </div>
 
       {/* row 2: full width, so any number of branches never unbalances a column */}
-      <Panel title="สต็อกแยกตามสาขา" description="ระดับคงเหลือเทียบกับจุดสั่งซื้อและสต็อกสูงสุด" icon={Layers} bodyClassName="px-0 pb-1">
+      <Panel
+        title="สต็อกแยกตามสาขา"
+        description={seeAll ? "ระดับคงเหลือเทียบกับจุดสั่งซื้อและสต็อกสูงสุด" : "สาขานี้และคลังกลาง เทียบกับจุดสั่งซื้อและสต็อกสูงสุด"}
+        icon={Layers} bodyClassName="px-0 pb-1">
         <Table>
           <TableHeader>
             <TableRow className="bg-muted/40 text-xs">
@@ -330,7 +336,7 @@ function DrugDetail() {
             })}
           </TableBody>
         </Table>
-        <TablePagination pagination={branchPg} unit="สาขา" className="px-5" />
+        {seeAll && <TablePagination pagination={branchPg} unit="สาขา" className="px-5" />}
       </Panel>
 
       {/* row 3: the drug facts set the height; lots and movements share it and scroll inside when long */}
@@ -399,7 +405,7 @@ function DrugDetail() {
 
           <Panel
             title="รายการเคลื่อนไหวล่าสุด"
-            description="ทุกสาขาในเครือข่าย"
+            description={seeAll ? "ทุกสาขาในเครือข่าย" : `เฉพาะ${branch?.shortName ?? "สาขานี้"}`}
             icon={History}
             className="min-h-0 flex-1 xl:min-h-48"
             bodyClassName="min-h-0 overflow-y-auto"

@@ -13,7 +13,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { BranchTypeBadge, ColumnFill, EmptyState, Forbidden, PageHeader, Panel, StockStatusPill } from "@/components/app/bits"
 import { DrugImage } from "@/components/drug/drug-image"
-import { DrugPicker } from "@/components/drug/drug-picker"
+import { DrugPickerDialog } from "@/components/drug/drug-picker-dialog"
 import { useCart, useCartImport, type CartItem } from "@/hooks/use-cart"
 import { useCurrent } from "@/hooks/use-current"
 import { recordCount, recordDispense } from "@/lib/actions"
@@ -192,12 +192,10 @@ function DispenseForm({ branchId }: { branchId: string }) {
             <ShoppingBasket /> นำเข้าจากตะกร้า <span className="num rounded-full bg-indigo-100 px-1.5 text-[11px] text-indigo-700">{cartNew.length}</span>
           </Button>
         )}
-        <DrugPicker
+        <DrugPickerDialog
           drugs={drugs}
-          value={null}
           disabledIds={used}
-          closeOnSelect={false}
-          onChange={(id) => {
+          onAdd={(id) => {
             if (used.has(id)) return
             setLines((ls) => (ls.some((l) => l.drugId === id) ? ls : [...ls, { drugId: id, qty: "" }]))
             pg.goLast() // show the line that was just added

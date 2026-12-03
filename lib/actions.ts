@@ -1,0 +1,572 @@
+/**
+ * Pure state transitions. Each function takes the current database and
+ * returns a new one (never mutates the input), so they can be passed to
+ * `useDB.getState().commit(...)`.
+ */
+import { lotsAt, mainBranchOf, qtyAt } from "./selectors"
+import type {
+  AppNotification,
+  Branch,
+  BranchItem,
+  Database,
+  Drug,
+  ID,
+  NotificationLevel,
+  Pharmacy,
+  ReqItem,
+  Requisition,
+  Role,
+  Settings,
+  StockLot,
+  StockTx,
+  User,
+} from "./types"
+
+export function uid(prefix: string) {
+  return `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`
+}
+
+const nowIso = () => new Date().toISOString()
+
+function makeTx(t: Omit<StockTx, "id" | "at"> & { at?: string }): StockTx {
+  return { id: uid("tx"), at: t.at ?? nowIso(), ...t }
+}
+
+function notification(
+  db: Database,
+  branchId: ID,
+  n: { type: AppNotification["type"]; level: NotificationLevel; title: string; message: string; link?: string },
+  by?: ID
+): AppNotification {
+  const branch = db.branches.find((b) => b.id === branchId)
+  return {
+    id: uid("ntf"),
+    pharmacyId: branch?.pharmacyId ?? "",
+    branchId,
+    createdAt: nowIso(),
+    readBy: by ? [by] : [],
+    ...n,
+  }
+}
+
+/** FEFO consumption — returns updated lots and the parts taken */
+function consumeLots(lots: StockLot[], db: Database, branchId: ID, drugId: ID, qty: number) {
+  const order = lotsAt(db, branchId, drugId).map((l) => l.id)
+  const take = new Map<ID, number>()
+  let left = qty
+  for (const id of order) {
+    if (left <= 0) break
+    const l = lots.find((x) => x.id === id)!
+    const t = Math.min(l.qty, left)
+    take.set(id, t)
+    left -= t
+  }
+  const parts: { lot: StockLot; qty: number }[] = []
+  const next = lots.map((l) => {
+    const t = take.get(l.id)
+    if (!t) return l
+    parts.push({ lot: l, qty: t })
+    return { ...l, qty: l.qty - t }
+  })
+  return { lots: next.filter((l) => l.qty > 0), parts, shortage: Math.max(0, left) }
+}
+
+function ensureItem(items: BranchItem[], branch: Branch, drug: Drug): BranchItem[] {
+  if (items.some((i) => i.branchId === branch.id && i.drugId === drug.id)) return items
+  const factor = branch.type === "main" ? 5 : 1
+  return [
+    ...items,
+    {
+      id: uid("bi"),
+      branchId: branch.id,
+      drugId: drug.id,
+      min: drug.reorderPoint * factor,
+      max: drug.maxStock * factor,
+      location: "",
+    },
+  ]
+}
+
+// ---------------------------------------------------------------------------
+// Drugs
+// ---------------------------------------------------------------------------
+
+export type DrugInput = Omit<Drug, "id" | "createdAt" | "updatedAt" | "active" | "pharmacyId">
+
+export function addDrug(
+  db: Database,
+  pharmacyId: ID,
+  input: DrugInput,
+  initial: { lotNo: string; expiryDate: string; qty: number } | null,
+  userId: ID
+): [Database, Drug] {
+  const drug: Drug = { ...input, id: uid("drg"), pharmacyId, active: true, createdAt: nowIso(), updatedAt: nowIso() }
+  let next: Database = { ...db, drugs: [...db.drugs, drug] }
+  const main = mainBranchOf(db, pharmacyId)
+  if (main) {
+    next = { ...next, branchItems: ensureItem(next.branchItems, main, drug) }
+    if (initial && initial.qty > 0) {
+      next = receiveStock(next, { branchId: main.id, drugId: drug.id, lotNo: initial.lotNo, expiryDate: initial.expiryDate, qty: initial.qty, cost: drug.cost, note: "ยอดเริ่มต้น" }, userId)
+    }
+  }
+  return [next, drug]
+}
+
+export function updateDrug(db: Database, id: ID, patch: Partial<Drug>): Database {
+  return {
+    ...db,
+    drugs: db.drugs.map((d) => (d.id === id ? { ...d, ...patch, updatedAt: nowIso() } : d)),
+  }
+}
+
+/** soft delete: keeps history/reports intact */
+export function deleteDrug(db: Database, id: ID): Database {
+  return updateDrug(db, id, { active: false })
+}
+
+// ---------------------------------------------------------------------------
+// Stock
+// ---------------------------------------------------------------------------
+
+export function receiveStock(
+  db: Database,
+  input: { branchId: ID; drugId: ID; lotNo: string; expiryDate: string; qty: number; cost: number; note?: string },
+  userId: ID
+): Database {
+  const branch = db.branches.find((b) => b.id === input.branchId)!
+  const drug = db.drugs.find((d) => d.id === input.drugId)!
+  const existing = db.lots.find(
+    (l) => l.branchId === input.branchId && l.drugId === input.drugId && l.lotNo === input.lotNo && l.expiryDate === input.expiryDate
+  )
+  const lots = existing
+    ? db.lots.map((l) => (l === existing ? { ...l, qty: l.qty + input.qty } : l))
+    : [
+        ...db.lots,
+        {
+          id: uid("lot"),
+          branchId: input.branchId,
+          drugId: input.drugId,
+          lotNo: input.lotNo,
+          expiryDate: input.expiryDate,
+          qty: input.qty,
+          cost: input.cost,
+          receivedAt: nowIso(),
+          source: "supplier" as const,
+        },
+      ]
+  return {
+    ...db,
+    lots,
+    branchItems: ensureItem(db.branchItems, branch, drug),
+    transactions: [
+      ...db.transactions,
+      makeTx({ branchId: input.branchId, drugId: input.drugId, lotNo: input.lotNo, type: "receive", qty: input.qty, note: input.note, by: userId }),
+    ],
+  }
+}
+
+export function adjustLot(
+  db: Database,
+  input: { lotId: ID; delta: number; type: "adjust" | "dispose"; note: string },
+  userId: ID
+): Database {
+  const lot = db.lots.find((l) => l.id === input.lotId)
+  if (!lot || input.delta === 0) return db
+  const delta = Math.max(-lot.qty, input.delta)
+  return {
+    ...db,
+    lots: db.lots.map((l) => (l.id === lot.id ? { ...l, qty: l.qty + delta } : l)).filter((l) => l.qty > 0),
+    transactions: [
+      ...db.transactions,
+      makeTx({ branchId: lot.branchId, drugId: lot.drugId, lotNo: lot.lotNo, type: input.type, qty: delta, note: input.note, by: userId }),
+    ],
+  }
+}
+
+export function setBranchItem(
+  db: Database,
+  branchId: ID,
+  drugId: ID,
+  patch: { min: number; max: number; location: string }
+): Database {
+  const exists = db.branchItems.some((i) => i.branchId === branchId && i.drugId === drugId)
+  return {
+    ...db,
+    branchItems: exists
+      ? db.branchItems.map((i) => (i.branchId === branchId && i.drugId === drugId ? { ...i, ...patch } : i))
+      : [...db.branchItems, { id: uid("bi"), branchId, drugId, ...patch }],
+  }
+}
+
+/** Sub-branch stock update: record dispensed quantities (FEFO) */
+export function recordDispense(
+  db: Database,
+  branchId: ID,
+  items: { drugId: ID; qty: number }[],
+  note: string,
+  userId: ID
+): Database {
+  let lots = db.lots
+  const txs: StockTx[] = []
+  const recorded: { drugId: ID; systemQty: number; qty: number }[] = []
+  for (const it of items) {
+    if (it.qty <= 0) continue
+    const systemQty = qtyAt({ ...db, lots }, branchId, it.drugId)
+    const r = consumeLots(lots, { ...db, lots }, branchId, it.drugId, it.qty)
+    lots = r.lots
+    const taken = it.qty - r.shortage
+    if (taken <= 0) continue
+    r.parts.forEach((p) =>
+      txs.push(makeTx({ branchId, drugId: it.drugId, lotNo: p.lot.lotNo, type: "dispense", qty: -p.qty, by: userId, note: note || undefined }))
+    )
+    recorded.push({ drugId: it.drugId, systemQty, qty: taken })
+  }
+  return finishStockUpdate(db, branchId, "dispense", lots, txs, recorded, note, userId)
+}
+
+/** Sub-branch stock update: physical count — differences become adjustments */
+export function recordCount(
+  db: Database,
+  branchId: ID,
+  items: { drugId: ID; counted: number }[],
+  note: string,
+  userId: ID
+): Database {
+  let lots = db.lots
+  const txs: StockTx[] = []
+  const recorded: { drugId: ID; systemQty: number; qty: number }[] = []
+  for (const it of items) {
+    const cur = { ...db, lots }
+    const systemQty = qtyAt(cur, branchId, it.drugId)
+    recorded.push({ drugId: it.drugId, systemQty, qty: it.counted })
+    const diff = it.counted - systemQty
+    if (diff === 0) continue
+    if (diff < 0) {
+      const r = consumeLots(lots, cur, branchId, it.drugId, -diff)
+      lots = r.lots
+      r.parts.forEach((p) =>
+        txs.push(makeTx({ branchId, drugId: it.drugId, lotNo: p.lot.lotNo, type: "adjust", qty: -p.qty, by: userId, note: "ปรับยอดจากการนับสต็อก" }))
+      )
+    } else {
+      const latest = [...lotsAt(cur, branchId, it.drugId)].pop()
+      if (latest) {
+        lots = lots.map((l) => (l.id === latest.id ? { ...l, qty: l.qty + diff } : l))
+        txs.push(makeTx({ branchId, drugId: it.drugId, lotNo: latest.lotNo, type: "adjust", qty: diff, by: userId, note: "ปรับยอดจากการนับสต็อก" }))
+      } else {
+        const drug = db.drugs.find((d) => d.id === it.drugId)!
+        const expiry = new Date(Date.now() + 365 * 86400000).toISOString().slice(0, 10)
+        const lotNo = `ADJ-${Date.now().toString(36).toUpperCase().slice(-5)}`
+        lots = [...lots, { id: uid("lot"), branchId, drugId: it.drugId, lotNo, expiryDate: expiry, qty: diff, cost: drug.cost, receivedAt: nowIso(), source: "adjust" }]
+        txs.push(makeTx({ branchId, drugId: it.drugId, lotNo, type: "adjust", qty: diff, by: userId, note: "พบยาเกินจากการนับสต็อก" }))
+      }
+    }
+  }
+  return finishStockUpdate(db, branchId, "count", lots, txs, recorded, note, userId)
+}
+
+function finishStockUpdate(
+  db: Database,
+  branchId: ID,
+  type: "dispense" | "count",
+  lots: StockLot[],
+  txs: StockTx[],
+  items: { drugId: ID; systemQty: number; qty: number }[],
+  note: string,
+  userId: ID
+): Database {
+  const branch = db.branches.find((b) => b.id === branchId)!
+  const main = mainBranchOf(db, branch.pharmacyId)
+  const at = nowIso()
+  const notifications = [...db.notifications]
+  if (main) {
+    notifications.unshift(
+      notification(db, main.id, {
+        type: "update",
+        level: "info",
+        title: `${branch.shortName} อัปเดตสต็อกแล้ว`,
+        message: type === "dispense" ? `บันทึกการจ่ายยา ${items.length} รายการ` : `นับสต็อก ${items.length} รายการ (ปรับยอด ${txs.length} รายการ)`,
+        link: `/monitor?branch=${branchId}`,
+      }, userId)
+    )
+  }
+  return {
+    ...db,
+    lots,
+    transactions: [...db.transactions, ...txs],
+    branches: db.branches.map((b) => (b.id === branchId ? { ...b, lastStockUpdateAt: at } : b)),
+    stockUpdates: [
+      ...db.stockUpdates,
+      {
+        id: uid("su"),
+        pharmacyId: branch.pharmacyId,
+        branchId,
+        type,
+        at,
+        by: userId,
+        items,
+        itemCount: items.length,
+        totalQty: items.reduce((s, i) => s + i.qty, 0),
+        note: note || undefined,
+      },
+    ],
+    notifications,
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Requisitions
+// ---------------------------------------------------------------------------
+
+function reqCode(db: Database) {
+  const d = new Date()
+  const yy = String(d.getFullYear()).slice(2)
+  const mm = String(d.getMonth() + 1).padStart(2, "0")
+  return `RQ-${yy}${mm}-${String(db.counters.requisition).padStart(4, "0")}`
+}
+
+function patchReq(db: Database, id: ID, fn: (r: Requisition) => Requisition): Database {
+  return { ...db, requisitions: db.requisitions.map((r) => (r.id === id ? fn(r) : r)) }
+}
+
+export function createRequisition(
+  db: Database,
+  input: { fromBranchId: ID; items: { drugId: ID; qty: number; note?: string }[]; priority: "normal" | "urgent"; note: string },
+  userId: ID
+): [Database, Requisition] {
+  const from = db.branches.find((b) => b.id === input.fromBranchId)!
+  const main = mainBranchOf(db, from.pharmacyId)!
+  const at = nowIso()
+  const req: Requisition = {
+    id: uid("req"),
+    code: reqCode(db),
+    pharmacyId: from.pharmacyId,
+    fromBranchId: from.id,
+    toBranchId: main.id,
+    priority: input.priority,
+    status: "pending",
+    items: input.items.filter((i) => i.qty > 0).map((i) => ({ drugId: i.drugId, requestedQty: i.qty, note: i.note })),
+    note: input.note || undefined,
+    createdBy: userId,
+    createdAt: at,
+    updatedAt: at,
+    history: [{ status: "created", at, by: userId, note: "ส่งคำขอเบิกยา" }],
+  }
+  const next: Database = {
+    ...db,
+    requisitions: [req, ...db.requisitions],
+    counters: { ...db.counters, requisition: db.counters.requisition + 1 },
+    notifications: [
+      notification(db, main.id, {
+        type: "requisition",
+        level: input.priority === "urgent" ? "warning" : "info",
+        title: `ใบเบิกใหม่ ${req.code}${input.priority === "urgent" ? " (ด่วน)" : ""}`,
+        message: `${from.shortName} ขอเบิกยา ${req.items.length} รายการ`,
+        link: `/requisitions/${req.id}`,
+      }, userId),
+      ...db.notifications,
+    ],
+  }
+  return [next, req]
+}
+
+export function approveRequisition(db: Database, id: ID, approved: Record<ID, number>, note: string, userId: ID): Database {
+  const req = db.requisitions.find((r) => r.id === id)!
+  const at = nowIso()
+  const next = patchReq(db, id, (r) => ({
+    ...r,
+    status: "approved",
+    updatedAt: at,
+    items: r.items.map((it) => ({ ...it, approvedQty: Math.max(0, approved[it.drugId] ?? it.requestedQty) })),
+    history: [...r.history, { status: "approved", at, by: userId, note: note || "อนุมัติใบเบิก" }],
+  }))
+  return {
+    ...next,
+    notifications: [
+      notification(db, req.fromBranchId, { type: "requisition", level: "success", title: `ใบเบิก ${req.code} ได้รับการอนุมัติ`, message: "คลังกลางอนุมัติแล้ว รอจัดส่ง", link: `/requisitions/${id}` }, userId),
+      ...next.notifications,
+    ],
+  }
+}
+
+export function rejectRequisition(db: Database, id: ID, reason: string, userId: ID): Database {
+  const req = db.requisitions.find((r) => r.id === id)!
+  const at = nowIso()
+  const next = patchReq(db, id, (r) => ({
+    ...r,
+    status: "rejected",
+    updatedAt: at,
+    items: r.items.map((it) => ({ ...it, approvedQty: 0 })),
+    history: [...r.history, { status: "rejected", at, by: userId, note: reason || "ไม่อนุมัติ" }],
+  }))
+  return {
+    ...next,
+    notifications: [
+      notification(db, req.fromBranchId, { type: "requisition", level: "critical", title: `ใบเบิก ${req.code} ไม่ได้รับการอนุมัติ`, message: reason || "ติดต่อคลังกลางเพื่อสอบถาม", link: `/requisitions/${id}` }, userId),
+      ...next.notifications,
+    ],
+  }
+}
+
+export function cancelRequisition(db: Database, id: ID, reason: string, userId: ID): Database {
+  const at = nowIso()
+  return patchReq(db, id, (r) => ({
+    ...r,
+    status: "cancelled",
+    updatedAt: at,
+    history: [...r.history, { status: "cancelled", at, by: userId, note: reason || "ยกเลิกใบเบิก" }],
+  }))
+}
+
+/** Main warehouse ships approved quantities using FEFO lot allocation */
+export function shipRequisition(db: Database, id: ID, userId: ID): Database {
+  const req = db.requisitions.find((r) => r.id === id)!
+  const from = db.branches.find((b) => b.id === req.fromBranchId)!
+  let lots = db.lots
+  const txs: StockTx[] = []
+  const items: ReqItem[] = req.items.map((it) => {
+    const want = it.approvedQty ?? 0
+    if (want <= 0) return { ...it, shippedQty: 0, lots: [] }
+    const r = consumeLots(lots, { ...db, lots }, req.toBranchId, it.drugId, want)
+    lots = r.lots
+    r.parts.forEach((p) =>
+      txs.push(makeTx({ branchId: req.toBranchId, drugId: it.drugId, lotNo: p.lot.lotNo, type: "transfer_out", qty: -p.qty, refId: req.id, note: `จัดส่งไป ${from.shortName}`, by: userId }))
+    )
+    return {
+      ...it,
+      shippedQty: want - r.shortage,
+      lots: r.parts.map((p) => ({ lotNo: p.lot.lotNo, expiryDate: p.lot.expiryDate, qty: p.qty, cost: p.lot.cost })),
+    }
+  })
+  const at = nowIso()
+  const next = patchReq({ ...db, lots, transactions: [...db.transactions, ...txs] }, id, (r) => ({
+    ...r,
+    status: "shipped",
+    items,
+    updatedAt: at,
+    history: [...r.history, { status: "shipped", at, by: userId, note: "จัดส่งยาออกจากคลังกลาง" }],
+  }))
+  return {
+    ...next,
+    notifications: [
+      notification(db, req.fromBranchId, { type: "requisition", level: "info", title: `ใบเบิก ${req.code} อยู่ระหว่างจัดส่ง`, message: "กรุณากดยืนยันรับยาเมื่อได้รับของ", link: `/requisitions/${id}` }, userId),
+      ...next.notifications,
+    ],
+  }
+}
+
+/** Sub-branch confirms receipt; stock is added lot by lot */
+export function receiveRequisition(db: Database, id: ID, received: Record<ID, number>, note: string, userId: ID): Database {
+  const req = db.requisitions.find((r) => r.id === id)!
+  const branch = db.branches.find((b) => b.id === req.fromBranchId)!
+  const at = nowIso()
+  let lots = [...db.lots]
+  let branchItems = db.branchItems
+  const txs: StockTx[] = []
+  let discrepancy = false
+  const items = req.items.map((it) => {
+    const shipped = it.shippedQty ?? 0
+    const got = Math.min(shipped, Math.max(0, received[it.drugId] ?? shipped))
+    if (got !== shipped) discrepancy = true
+    let left = got
+    const drug = db.drugs.find((d) => d.id === it.drugId)
+    if (drug) branchItems = ensureItem(branchItems, branch, drug)
+    for (const pl of it.lots ?? []) {
+      if (left <= 0) break
+      const q = Math.min(pl.qty, left)
+      left -= q
+      const existing = lots.find((l) => l.branchId === branch.id && l.drugId === it.drugId && l.lotNo === pl.lotNo)
+      if (existing) lots = lots.map((l) => (l === existing ? { ...l, qty: l.qty + q } : l))
+      else
+        lots.push({ id: uid("lot"), branchId: branch.id, drugId: it.drugId, lotNo: pl.lotNo, expiryDate: pl.expiryDate, qty: q, cost: pl.cost, receivedAt: at, source: "transfer", refId: req.id })
+      txs.push(makeTx({ branchId: branch.id, drugId: it.drugId, lotNo: pl.lotNo, type: "transfer_in", qty: q, refId: req.id, note: "รับยาจากคลังกลาง", by: userId }))
+    }
+    return { ...it, receivedQty: got }
+  })
+  const next = patchReq({ ...db, lots, branchItems, transactions: [...db.transactions, ...txs] }, id, (r) => ({
+    ...r,
+    status: "received",
+    items,
+    updatedAt: at,
+    history: [...r.history, { status: "received", at, by: userId, note: note || (discrepancy ? "ได้รับยาไม่ครบตามจำนวนที่จัดส่ง" : "ได้รับยาครบถ้วน") }],
+  }))
+  return {
+    ...next,
+    notifications: [
+      notification(db, req.toBranchId, {
+        type: "requisition",
+        level: discrepancy ? "warning" : "success",
+        title: `${branch.shortName} รับยาแล้ว (${req.code})`,
+        message: discrepancy ? "พบจำนวนรับไม่ตรงกับที่จัดส่ง" : "ได้รับยาครบถ้วน",
+        link: `/requisitions/${id}`,
+      }, userId),
+      ...next.notifications,
+    ],
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Organization: pharmacies, branches, users, roles
+// ---------------------------------------------------------------------------
+
+export function createPharmacy(
+  db: Database,
+  input: Omit<Pharmacy, "id" | "createdAt" | "active">,
+  main: Omit<Branch, "id" | "pharmacyId" | "createdAt" | "active" | "type" | "lastStockUpdateAt">
+): [Database, Pharmacy] {
+  const ph: Pharmacy = { ...input, id: uid("ph"), active: true, createdAt: nowIso() }
+  const branch: Branch = { ...main, id: uid("br"), pharmacyId: ph.id, type: "main", active: true, createdAt: nowIso(), lastStockUpdateAt: null }
+  return [{ ...db, pharmacies: [...db.pharmacies, ph], branches: [...db.branches, branch] }, ph]
+}
+
+export function updatePharmacy(db: Database, id: ID, patch: Partial<Pharmacy>): Database {
+  return { ...db, pharmacies: db.pharmacies.map((p) => (p.id === id ? { ...p, ...patch } : p)) }
+}
+
+export function upsertBranch(db: Database, input: Branch): Database {
+  const exists = db.branches.some((b) => b.id === input.id)
+  return {
+    ...db,
+    branches: exists ? db.branches.map((b) => (b.id === input.id ? input : b)) : [...db.branches, input],
+  }
+}
+
+export function upsertUser(db: Database, input: User): Database {
+  const exists = db.users.some((u) => u.id === input.id)
+  return { ...db, users: exists ? db.users.map((u) => (u.id === input.id ? input : u)) : [...db.users, input] }
+}
+
+export function deleteUser(db: Database, id: ID): Database {
+  return { ...db, users: db.users.filter((u) => u.id !== id) }
+}
+
+export function upsertRole(db: Database, input: Role): Database {
+  const exists = db.roles.some((r) => r.id === input.id)
+  return { ...db, roles: exists ? db.roles.map((r) => (r.id === input.id ? input : r)) : [...db.roles, input] }
+}
+
+export function deleteRole(db: Database, id: ID): Database {
+  if (db.users.some((u) => u.roleId === id)) return db
+  return { ...db, roles: db.roles.filter((r) => r.id !== id) }
+}
+
+export function touchLogin(db: Database, userId: ID): Database {
+  return { ...db, users: db.users.map((u) => (u.id === userId ? { ...u, lastLoginAt: nowIso() } : u)) }
+}
+
+// ---------------------------------------------------------------------------
+// Notifications & settings
+// ---------------------------------------------------------------------------
+
+export function markRead(db: Database, ids: ID[], userId: ID): Database {
+  const set = new Set(ids)
+  return {
+    ...db,
+    notifications: db.notifications.map((n) =>
+      set.has(n.id) && !n.readBy.includes(userId) ? { ...n, readBy: [...n.readBy, userId] } : n
+    ),
+  }
+}
+
+export function updateSettings(db: Database, patch: Partial<Settings>): Database {
+  return { ...db, settings: { ...db.settings, ...patch } }
+}

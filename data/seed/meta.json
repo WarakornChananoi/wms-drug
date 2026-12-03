@@ -1,0 +1,15 @@
+{
+  "version": 5,
+  "baseDate": "2026-12-01T17:00:00.000Z",
+  "generatedBy": "scripts/generate-seed.mjs",
+  "note": "ข้อมูลสมมติทั้งหมดสำหรับการสาธิตระบบ (fictional demo data)",
+  "settings": {
+    "expiryWarnDays": 90,
+    "expiryCriticalDays": 30,
+    "staleUpdateDays": 3
+  },
+  "counters": {
+    "requisition": 207,
+    "lot": 3541
+  }
+}

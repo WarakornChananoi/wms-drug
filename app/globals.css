@@ -1,0 +1,348 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist), var(--font-anuphan), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-geist), var(--font-anuphan), ui-sans-serif, system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Royal-blue theme (matches the blue pharmacy app reference) */
+:root {
+  --background: oklch(0.968 0.011 268);
+  --foreground: oklch(0.23 0.055 270);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.23 0.055 270);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.23 0.055 270);
+  --primary: oklch(0.54 0.2 266);
+  --primary-foreground: oklch(0.99 0.004 266);
+  --secondary: oklch(0.955 0.022 266);
+  --secondary-foreground: oklch(0.4 0.14 266);
+  --muted: oklch(0.963 0.01 268);
+  --muted-foreground: oklch(0.54 0.035 268);
+  --accent: oklch(0.948 0.03 266);
+  --accent-foreground: oklch(0.42 0.16 266);
+  --destructive: oklch(0.6 0.22 22);
+  --border: oklch(0.915 0.015 268);
+  --input: oklch(0.905 0.018 268);
+  --ring: oklch(0.64 0.16 266);
+  /* validated categorical order (dataviz validator: CVD/normal-vision pass) */
+  --chart-1: #3b5de0;
+  --chart-2: #f47230;
+  --chart-3: #00b894;
+  --chart-4: #f2a600;
+  --chart-5: #ee7fac;
+  --radius: 0.8rem;
+  --sidebar: oklch(1 0 0 / 0.72);
+  --sidebar-foreground: oklch(0.3 0.04 270);
+  --sidebar-primary: oklch(0.54 0.2 266);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.95 0.03 266);
+  --sidebar-accent-foreground: oklch(0.42 0.16 266);
+  --sidebar-border: oklch(0.915 0.015 268);
+  --sidebar-ring: oklch(0.64 0.16 266);
+}
+
+/* The brand colour is used through Tailwind's indigo utilities; remap that
+   scale to the reference's royal blue so every brand accent follows it. */
+@theme {
+  --color-indigo-50: #eef3ff;
+  --color-indigo-100: #dfe7fe;
+  --color-indigo-200: #c5d3fd;
+  --color-indigo-300: #9fb6fa;
+  --color-indigo-400: #7092f3;
+  --color-indigo-500: #4a6fea;
+  --color-indigo-600: #3b5de0;
+  --color-indigo-700: #2f4ac4;
+  --color-indigo-800: #2a3f9d;
+  --color-indigo-900: #27397b;
+  --color-indigo-950: #1a2350;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "tnum" 0;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer components {
+  .app-bg {
+    background:
+      radial-gradient(60rem 40rem at 0% 0%, oklch(0.935 0.045 266 / 0.9), transparent 60%),
+      radial-gradient(50rem 36rem at 100% 0%, oklch(0.945 0.04 245 / 0.85), transparent 60%),
+      radial-gradient(50rem 40rem at 50% 110%, oklch(0.955 0.03 258 / 0.8), transparent 60%),
+      var(--background);
+  }
+  .glass {
+    @apply bg-white/75 ring-1 ring-white/70 backdrop-blur-xl;
+    box-shadow:
+      0 1px 2px oklch(0.3 0.08 266 / 0.06),
+      0 12px 32px -16px oklch(0.35 0.12 266 / 0.22);
+  }
+  .panel {
+    @apply rounded-2xl bg-white ring-1 ring-slate-900/[0.06];
+    box-shadow:
+      0 1px 2px oklch(0.3 0.08 266 / 0.05),
+      0 10px 30px -18px oklch(0.35 0.12 266 / 0.25);
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .stripes {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      oklch(0.9 0.02 266 / 0.6) 0 4px,
+      transparent 4px 8px
+    );
+  }
+}
+
+/* ---------- Leaflet map styling ---------- */
+.wms-map .leaflet-tile-pane {
+  filter: sepia(0.16) hue-rotate(183deg) saturate(1.55) brightness(1.01) contrast(0.96);
+}
+.wms-map .leaflet-container,
+.wms-map.leaflet-container {
+  background: oklch(0.95 0.02 276);
+  font-family: inherit;
+}
+.wms-map .leaflet-control-attribution {
+  background: oklch(1 0 0 / 0.6);
+  backdrop-filter: blur(6px);
+  border-radius: 8px 0 0 0;
+  font-size: 10px;
+  color: oklch(0.5 0.03 274);
+}
+.wms-map .leaflet-div-icon {
+  background: transparent;
+  border: none;
+}
+.wms-map .leaflet-tooltip.wms-tooltip {
+  background: oklch(1 0 0 / 0.92);
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px -10px oklch(0.35 0.12 266 / 0.35);
+  padding: 6px 10px;
+  font-family: inherit;
+  color: var(--foreground);
+}
+.wms-map .leaflet-tooltip.wms-tooltip::before {
+  display: none;
+}
+.route-flow {
+  stroke-dasharray: 2 10;
+  animation: route-flow 0.9s linear infinite;
+}
+@keyframes route-flow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+@keyframes ping-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+.ping-ring {
+  animation: ping-ring 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* ---------- Toast notifications (sonner) ---------- */
+.wms-toaster [data-sonner-toast].wms-toast {
+  --tone: var(--color-indigo-600);
+}
+.wms-toaster [data-sonner-toast].wms-toast[data-type="success"] {
+  --tone: oklch(0.62 0.15 158);
+}
+.wms-toaster [data-sonner-toast].wms-toast[data-type="error"] {
+  --tone: oklch(0.6 0.21 22);
+}
+.wms-toaster [data-sonner-toast].wms-toast[data-type="warning"] {
+  --tone: oklch(0.72 0.16 65);
+}
+.wms-toaster [data-sonner-toast].wms-toast[data-type="info"] {
+  --tone: oklch(0.6 0.17 245);
+}
+
+.wms-toaster [data-sonner-toast][data-styled="true"].wms-toast {
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 40px 12px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--popover-foreground);
+  border: 0;
+  background:
+    linear-gradient(var(--tone), var(--tone)) left / 4px 100% no-repeat,
+    linear-gradient(100deg, color-mix(in oklch, var(--tone) 9%, white), white 55%);
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--tone) 16%, oklch(0.9 0.015 268)),
+    0 2px 4px -1px oklch(0.3 0.08 266 / 0.08),
+    0 18px 40px -14px oklch(0.35 0.12 266 / 0.32);
+}
+
+/* icon badge */
+.wms-toaster [data-sonner-toast][data-styled="true"].wms-toast [data-icon] {
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  justify-content: center;
+  border-radius: 10px;
+  color: var(--tone);
+  background: color-mix(in oklch, var(--tone) 13%, white);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--tone) 22%, white);
+}
+.wms-toaster [data-sonner-toast][data-styled="true"].wms-toast [data-icon] svg {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+/* text */
+.wms-toaster [data-sonner-toast][data-styled="true"].wms-toast [data-content] {
+  gap: 1px;
+  padding-top: 5px;
+}
+.wms-toaster [data-sonner-toast][data-styled="true"].wms-toast [data-title] {
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+}
+.wms-toaster [data-sonner-toast][data-styled="true"].wms-toast [data-description] {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: oklch(0.5 0.03 270);
+}
+
+/* close button: quiet, inside the card on the right */
+.wms-toaster [data-sonner-toast][data-styled="true"].wms-toast [data-close-button] {
+  left: auto;
+  right: 10px;
+  top: 10px;
+  width: 24px;
+  height: 24px;
+  transform: none;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: oklch(0.6 0.03 270);
+}
+.wms-toaster [data-sonner-toast][data-styled="true"].wms-toast:hover [data-close-button]:hover {
+  background: color-mix(in oklch, var(--tone) 12%, white);
+  border: 0;
+  color: var(--tone);
+}
+.wms-toaster [data-sonner-toast][data-styled="true"].wms-toast [data-close-button] svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* action / cancel buttons */
+.wms-toaster [data-sonner-toast][data-styled="true"].wms-toast [data-button] {
+  align-self: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.wms-toaster [data-sonner-toast][data-styled="true"].wms-toast [data-button]:not([data-cancel]) {
+  background: var(--tone);
+  color: white;
+}
+
+/* ---------- printing (reports) ---------- */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+  }
+  body,
+  .app-bg {
+    background: #fff !important;
+  }
+}
+
+/* login hero: floating bottles & softgels */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+.float-y {
+  animation: float-y 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-y {
+    animation: none;
+  }
+}

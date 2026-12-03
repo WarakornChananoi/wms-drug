@@ -1,0 +1,10514 @@
+[
+  {
+    "id": "bi_1",
+    "branchId": "br_main",
+    "drugId": "drg_001",
+    "min": 9504,
+    "max": 31680,
+    "location": "A-01-1"
+  },
+  {
+    "id": "bi_2",
+    "branchId": "br_main",
+    "drugId": "drg_002",
+    "min": 2851,
+    "max": 9504,
+    "location": "A-02-1"
+  },
+  {
+    "id": "bi_3",
+    "branchId": "br_main",
+    "drugId": "drg_003",
+    "min": 414,
+    "max": 1380,
+    "location": "A-03-1"
+  },
+  {
+    "id": "bi_4",
+    "branchId": "br_main",
+    "drugId": "drg_004",
+    "min": 8712,
+    "max": 29040,
+    "location": "A-04-1"
+  },
+  {
+    "id": "bi_5",
+    "branchId": "br_main",
+    "drugId": "drg_005",
+    "min": 2534,
+    "max": 8448,
+    "location": "A-05-4"
+  },
+  {
+    "id": "bi_6",
+    "branchId": "br_main",
+    "drugId": "drg_006",
+    "min": 163,
+    "max": 542,
+    "location": "A-06-3"
+  },
+  {
+    "id": "bi_7",
+    "branchId": "br_main",
+    "drugId": "drg_007",
+    "min": 93,
+    "max": 309,
+    "location": "A-07-1"
+  },
+  {
+    "id": "bi_8",
+    "branchId": "br_main",
+    "drugId": "drg_008",
+    "min": 7603,
+    "max": 25344,
+    "location": "A-08-4"
+  },
+  {
+    "id": "bi_9",
+    "branchId": "br_main",
+    "drugId": "drg_009",
+    "min": 4752,
+    "max": 15840,
+    "location": "A-09-2"
+  },
+  {
+    "id": "bi_10",
+    "branchId": "br_main",
+    "drugId": "drg_010",
+    "min": 4118,
+    "max": 13728,
+    "location": "A-10-1"
+  },
+  {
+    "id": "bi_11",
+    "branchId": "br_main",
+    "drugId": "drg_011",
+    "min": 2218,
+    "max": 7392,
+    "location": "B-01-4"
+  },
+  {
+    "id": "bi_12",
+    "branchId": "br_main",
+    "drugId": "drg_012",
+    "min": 1901,
+    "max": 6336,
+    "location": "B-02-3"
+  },
+  {
+    "id": "bi_13",
+    "branchId": "br_main",
+    "drugId": "drg_013",
+    "min": 5702,
+    "max": 19008,
+    "location": "B-03-3"
+  },
+  {
+    "id": "bi_14",
+    "branchId": "br_main",
+    "drugId": "drg_014",
+    "min": 3168,
+    "max": 10560,
+    "location": "B-04-4"
+  },
+  {
+    "id": "bi_15",
+    "branchId": "br_main",
+    "drugId": "drg_015",
+    "min": 626,
+    "max": 2088,
+    "location": "B-05-2"
+  },
+  {
+    "id": "bi_16",
+    "branchId": "br_main",
+    "drugId": "drg_016",
+    "min": 6336,
+    "max": 21120,
+    "location": "B-06-2"
+  },
+  {
+    "id": "bi_17",
+    "branchId": "br_main",
+    "drugId": "drg_017",
+    "min": 131,
+    "max": 436,
+    "location": "B-07-3"
+  },
+  {
+    "id": "bi_18",
+    "branchId": "br_main",
+    "drugId": "drg_018",
+    "min": 5386,
+    "max": 17952,
+    "location": "B-08-2"
+  },
+  {
+    "id": "bi_19",
+    "branchId": "br_main",
+    "drugId": "drg_019",
+    "min": 2218,
+    "max": 7392,
+    "location": "B-09-1"
+  },
+  {
+    "id": "bi_20",
+    "branchId": "br_main",
+    "drugId": "drg_020",
+    "min": 564,
+    "max": 1880,
+    "location": "B-10-3"
+  },
+  {
+    "id": "bi_21",
+    "branchId": "br_main",
+    "drugId": "drg_021",
+    "min": 538,
+    "max": 1792,
+    "location": "C-01-1"
+  },
+  {
+    "id": "bi_22",
+    "branchId": "br_main",
+    "drugId": "drg_022",
+    "min": 953,
+    "max": 3178,
+    "location": "C-02-2"
+  },
+  {
+    "id": "bi_23",
+    "branchId": "br_main",
+    "drugId": "drg_023",
+    "min": 6019,
+    "max": 20064,
+    "location": "C-03-4"
+  },
+  {
+    "id": "bi_24",
+    "branchId": "br_main",
+    "drugId": "drg_024",
+    "min": 2534,
+    "max": 8448,
+    "location": "C-04-3"
+  },
+  {
+    "id": "bi_25",
+    "branchId": "br_main",
+    "drugId": "drg_025",
+    "min": 742,
+    "max": 2472,
+    "location": "C-05-3"
+  },
+  {
+    "id": "bi_26",
+    "branchId": "br_main",
+    "drugId": "drg_026",
+    "min": 3485,
+    "max": 11616,
+    "location": "C-06-3"
+  },
+  {
+    "id": "bi_27",
+    "branchId": "br_main",
+    "drugId": "drg_027",
+    "min": 394,
+    "max": 1314,
+    "location": "C-07-2"
+  },
+  {
+    "id": "bi_28",
+    "branchId": "br_main",
+    "drugId": "drg_028",
+    "min": 266,
+    "max": 885,
+    "location": "C-08-2"
+  },
+  {
+    "id": "bi_29",
+    "branchId": "br_main",
+    "drugId": "drg_029",
+    "min": 396,
+    "max": 1320,
+    "location": "C-09-1"
+  },
+  {
+    "id": "bi_30",
+    "branchId": "br_main",
+    "drugId": "drg_030",
+    "min": 122,
+    "max": 408,
+    "location": "C-10-3"
+  },
+  {
+    "id": "bi_31",
+    "branchId": "br_main",
+    "drugId": "drg_031",
+    "min": 595,
+    "max": 1984,
+    "location": "D-01-3"
+  },
+  {
+    "id": "bi_32",
+    "branchId": "br_main",
+    "drugId": "drg_032",
+    "min": 4752,
+    "max": 15840,
+    "location": "D-02-2"
+  },
+  {
+    "id": "bi_33",
+    "branchId": "br_main",
+    "drugId": "drg_033",
+    "min": 4435,
+    "max": 14784,
+    "location": "D-03-2"
+  },
+  {
+    "id": "bi_34",
+    "branchId": "br_main",
+    "drugId": "drg_034",
+    "min": 1296,
+    "max": 4320,
+    "location": "D-04-2"
+  },
+  {
+    "id": "bi_35",
+    "branchId": "br_main",
+    "drugId": "drg_035",
+    "min": 251,
+    "max": 836,
+    "location": "D-05-1"
+  },
+  {
+    "id": "bi_36",
+    "branchId": "br_main",
+    "drugId": "drg_036",
+    "min": 44,
+    "max": 146,
+    "location": "D-06-1"
+  },
+  {
+    "id": "bi_37",
+    "branchId": "br_main",
+    "drugId": "drg_037",
+    "min": 21,
+    "max": 69,
+    "location": "D-07-2"
+  },
+  {
+    "id": "bi_38",
+    "branchId": "br_main",
+    "drugId": "drg_038",
+    "min": 83,
+    "max": 276,
+    "location": "D-08-1"
+  },
+  {
+    "id": "bi_39",
+    "branchId": "br_main",
+    "drugId": "drg_039",
+    "min": 227,
+    "max": 757,
+    "location": "D-09-2"
+  },
+  {
+    "id": "bi_40",
+    "branchId": "br_main",
+    "drugId": "drg_040",
+    "min": 3168,
+    "max": 10560,
+    "location": "D-10-1"
+  },
+  {
+    "id": "bi_41",
+    "branchId": "br_main",
+    "drugId": "drg_041",
+    "min": 1080,
+    "max": 3600,
+    "location": "E-01-3"
+  },
+  {
+    "id": "bi_42",
+    "branchId": "br_main",
+    "drugId": "drg_042",
+    "min": 345,
+    "max": 1150,
+    "location": "E-02-3"
+  },
+  {
+    "id": "bi_43",
+    "branchId": "br_main",
+    "drugId": "drg_043",
+    "min": 946,
+    "max": 3152,
+    "location": "E-03-2"
+  },
+  {
+    "id": "bi_44",
+    "branchId": "br_main",
+    "drugId": "drg_044",
+    "min": 4752,
+    "max": 15840,
+    "location": "E-04-1"
+  },
+  {
+    "id": "bi_45",
+    "branchId": "br_main",
+    "drugId": "drg_045",
+    "min": 5069,
+    "max": 16896,
+    "location": "E-05-1"
+  },
+  {
+    "id": "bi_46",
+    "branchId": "br_main",
+    "drugId": "drg_046",
+    "min": 3802,
+    "max": 12672,
+    "location": "E-06-2"
+  },
+  {
+    "id": "bi_47",
+    "branchId": "br_main",
+    "drugId": "drg_047",
+    "min": 562,
+    "max": 1872,
+    "location": "E-07-3"
+  },
+  {
+    "id": "bi_48",
+    "branchId": "br_main",
+    "drugId": "drg_048",
+    "min": 450,
+    "max": 1500,
+    "location": "E-08-4"
+  },
+  {
+    "id": "bi_49",
+    "branchId": "br_main",
+    "drugId": "drg_049",
+    "min": 180,
+    "max": 600,
+    "location": "E-09-1"
+  },
+  {
+    "id": "bi_50",
+    "branchId": "br_main",
+    "drugId": "drg_050",
+    "min": 439,
+    "max": 1464,
+    "location": "E-10-4"
+  },
+  {
+    "id": "bi_51",
+    "branchId": "br_main",
+    "drugId": "drg_051",
+    "min": 594,
+    "max": 1980,
+    "location": "F-01-3"
+  },
+  {
+    "id": "bi_52",
+    "branchId": "br_main",
+    "drugId": "drg_052",
+    "min": 584,
+    "max": 1946,
+    "location": "F-02-3"
+  },
+  {
+    "id": "bi_53",
+    "branchId": "br_main",
+    "drugId": "drg_053",
+    "min": 398,
+    "max": 1328,
+    "location": "F-03-2"
+  },
+  {
+    "id": "bi_54",
+    "branchId": "br_main",
+    "drugId": "drg_054",
+    "min": 284,
+    "max": 948,
+    "location": "F-04-4"
+  },
+  {
+    "id": "bi_55",
+    "branchId": "br_banphai",
+    "drugId": "drg_001",
+    "min": 525,
+    "max": 1575,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_56",
+    "branchId": "br_banphai",
+    "drugId": "drg_002",
+    "min": 158,
+    "max": 473,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_57",
+    "branchId": "br_banphai",
+    "drugId": "drg_003",
+    "min": 53,
+    "max": 158,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_58",
+    "branchId": "br_banphai",
+    "drugId": "drg_004",
+    "min": 481,
+    "max": 1444,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_59",
+    "branchId": "br_banphai",
+    "drugId": "drg_005",
+    "min": 140,
+    "max": 420,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_60",
+    "branchId": "br_banphai",
+    "drugId": "drg_006",
+    "min": 11,
+    "max": 32,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_61",
+    "branchId": "br_banphai",
+    "drugId": "drg_007",
+    "min": 7,
+    "max": 21,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_62",
+    "branchId": "br_banphai",
+    "drugId": "drg_008",
+    "min": 420,
+    "max": 1260,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_63",
+    "branchId": "br_banphai",
+    "drugId": "drg_009",
+    "min": 263,
+    "max": 788,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_64",
+    "branchId": "br_banphai",
+    "drugId": "drg_010",
+    "min": 228,
+    "max": 683,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_65",
+    "branchId": "br_banphai",
+    "drugId": "drg_011",
+    "min": 123,
+    "max": 368,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_66",
+    "branchId": "br_banphai",
+    "drugId": "drg_012",
+    "min": 105,
+    "max": 315,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_67",
+    "branchId": "br_banphai",
+    "drugId": "drg_013",
+    "min": 315,
+    "max": 945,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_68",
+    "branchId": "br_banphai",
+    "drugId": "drg_014",
+    "min": 175,
+    "max": 525,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_69",
+    "branchId": "br_banphai",
+    "drugId": "drg_015",
+    "min": 53,
+    "max": 158,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_70",
+    "branchId": "br_banphai",
+    "drugId": "drg_016",
+    "min": 350,
+    "max": 1050,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_71",
+    "branchId": "br_banphai",
+    "drugId": "drg_017",
+    "min": 10,
+    "max": 29,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_72",
+    "branchId": "br_banphai",
+    "drugId": "drg_018",
+    "min": 298,
+    "max": 893,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_73",
+    "branchId": "br_banphai",
+    "drugId": "drg_019",
+    "min": 123,
+    "max": 368,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_74",
+    "branchId": "br_banphai",
+    "drugId": "drg_021",
+    "min": 35,
+    "max": 105,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_75",
+    "branchId": "br_banphai",
+    "drugId": "drg_022",
+    "min": 61,
+    "max": 184,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_76",
+    "branchId": "br_banphai",
+    "drugId": "drg_023",
+    "min": 333,
+    "max": 998,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_77",
+    "branchId": "br_banphai",
+    "drugId": "drg_024",
+    "min": 140,
+    "max": 420,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_78",
+    "branchId": "br_banphai",
+    "drugId": "drg_025",
+    "min": 53,
+    "max": 158,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_79",
+    "branchId": "br_banphai",
+    "drugId": "drg_026",
+    "min": 193,
+    "max": 578,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_80",
+    "branchId": "br_banphai",
+    "drugId": "drg_027",
+    "min": 26,
+    "max": 79,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_81",
+    "branchId": "br_banphai",
+    "drugId": "drg_028",
+    "min": 22,
+    "max": 66,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_82",
+    "branchId": "br_banphai",
+    "drugId": "drg_029",
+    "min": 26,
+    "max": 79,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_83",
+    "branchId": "br_banphai",
+    "drugId": "drg_030",
+    "min": 11,
+    "max": 32,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_84",
+    "branchId": "br_banphai",
+    "drugId": "drg_031",
+    "min": 70,
+    "max": 210,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_85",
+    "branchId": "br_banphai",
+    "drugId": "drg_032",
+    "min": 263,
+    "max": 788,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_86",
+    "branchId": "br_banphai",
+    "drugId": "drg_033",
+    "min": 245,
+    "max": 735,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_87",
+    "branchId": "br_banphai",
+    "drugId": "drg_034",
+    "min": 88,
+    "max": 263,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_88",
+    "branchId": "br_banphai",
+    "drugId": "drg_035",
+    "min": 18,
+    "max": 53,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_89",
+    "branchId": "br_banphai",
+    "drugId": "drg_036",
+    "min": 7,
+    "max": 21,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_90",
+    "branchId": "br_banphai",
+    "drugId": "drg_037",
+    "min": 3,
+    "max": 8,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_91",
+    "branchId": "br_banphai",
+    "drugId": "drg_038",
+    "min": 5,
+    "max": 16,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_92",
+    "branchId": "br_banphai",
+    "drugId": "drg_039",
+    "min": 19,
+    "max": 58,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_93",
+    "branchId": "br_banphai",
+    "drugId": "drg_040",
+    "min": 175,
+    "max": 525,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_94",
+    "branchId": "br_banphai",
+    "drugId": "drg_041",
+    "min": 79,
+    "max": 236,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_95",
+    "branchId": "br_banphai",
+    "drugId": "drg_042",
+    "min": 44,
+    "max": 131,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_96",
+    "branchId": "br_banphai",
+    "drugId": "drg_043",
+    "min": 70,
+    "max": 210,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_97",
+    "branchId": "br_banphai",
+    "drugId": "drg_044",
+    "min": 263,
+    "max": 788,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_98",
+    "branchId": "br_banphai",
+    "drugId": "drg_045",
+    "min": 280,
+    "max": 840,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_99",
+    "branchId": "br_banphai",
+    "drugId": "drg_046",
+    "min": 210,
+    "max": 630,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_100",
+    "branchId": "br_banphai",
+    "drugId": "drg_047",
+    "min": 53,
+    "max": 158,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_101",
+    "branchId": "br_banphai",
+    "drugId": "drg_048",
+    "min": 44,
+    "max": 131,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_102",
+    "branchId": "br_banphai",
+    "drugId": "drg_049",
+    "min": 13,
+    "max": 39,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_103",
+    "branchId": "br_banphai",
+    "drugId": "drg_050",
+    "min": 35,
+    "max": 105,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_104",
+    "branchId": "br_banphai",
+    "drugId": "drg_051",
+    "min": 44,
+    "max": 131,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_105",
+    "branchId": "br_banphai",
+    "drugId": "drg_052",
+    "min": 61,
+    "max": 184,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_106",
+    "branchId": "br_banphai",
+    "drugId": "drg_053",
+    "min": 35,
+    "max": 105,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_107",
+    "branchId": "br_banphai",
+    "drugId": "drg_054",
+    "min": 26,
+    "max": 79,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_108",
+    "branchId": "br_chumphae",
+    "drugId": "drg_001",
+    "min": 462,
+    "max": 1386,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_109",
+    "branchId": "br_chumphae",
+    "drugId": "drg_002",
+    "min": 139,
+    "max": 416,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_110",
+    "branchId": "br_chumphae",
+    "drugId": "drg_003",
+    "min": 46,
+    "max": 139,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_111",
+    "branchId": "br_chumphae",
+    "drugId": "drg_004",
+    "min": 424,
+    "max": 1271,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_112",
+    "branchId": "br_chumphae",
+    "drugId": "drg_005",
+    "min": 123,
+    "max": 370,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_113",
+    "branchId": "br_chumphae",
+    "drugId": "drg_006",
+    "min": 9,
+    "max": 28,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_114",
+    "branchId": "br_chumphae",
+    "drugId": "drg_007",
+    "min": 6,
+    "max": 18,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_115",
+    "branchId": "br_chumphae",
+    "drugId": "drg_008",
+    "min": 370,
+    "max": 1109,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_116",
+    "branchId": "br_chumphae",
+    "drugId": "drg_009",
+    "min": 231,
+    "max": 693,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_117",
+    "branchId": "br_chumphae",
+    "drugId": "drg_010",
+    "min": 200,
+    "max": 601,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_118",
+    "branchId": "br_chumphae",
+    "drugId": "drg_011",
+    "min": 108,
+    "max": 323,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_119",
+    "branchId": "br_chumphae",
+    "drugId": "drg_012",
+    "min": 92,
+    "max": 277,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_120",
+    "branchId": "br_chumphae",
+    "drugId": "drg_013",
+    "min": 277,
+    "max": 832,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_121",
+    "branchId": "br_chumphae",
+    "drugId": "drg_014",
+    "min": 154,
+    "max": 462,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_122",
+    "branchId": "br_chumphae",
+    "drugId": "drg_015",
+    "min": 46,
+    "max": 139,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_123",
+    "branchId": "br_chumphae",
+    "drugId": "drg_016",
+    "min": 308,
+    "max": 924,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_124",
+    "branchId": "br_chumphae",
+    "drugId": "drg_017",
+    "min": 8,
+    "max": 25,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_125",
+    "branchId": "br_chumphae",
+    "drugId": "drg_018",
+    "min": 262,
+    "max": 785,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_126",
+    "branchId": "br_chumphae",
+    "drugId": "drg_019",
+    "min": 108,
+    "max": 323,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_127",
+    "branchId": "br_chumphae",
+    "drugId": "drg_020",
+    "min": 39,
+    "max": 116,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_128",
+    "branchId": "br_chumphae",
+    "drugId": "drg_021",
+    "min": 31,
+    "max": 92,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_129",
+    "branchId": "br_chumphae",
+    "drugId": "drg_023",
+    "min": 293,
+    "max": 878,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_130",
+    "branchId": "br_chumphae",
+    "drugId": "drg_024",
+    "min": 123,
+    "max": 370,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_131",
+    "branchId": "br_chumphae",
+    "drugId": "drg_025",
+    "min": 46,
+    "max": 139,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_132",
+    "branchId": "br_chumphae",
+    "drugId": "drg_026",
+    "min": 169,
+    "max": 508,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_133",
+    "branchId": "br_chumphae",
+    "drugId": "drg_027",
+    "min": 23,
+    "max": 69,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_134",
+    "branchId": "br_chumphae",
+    "drugId": "drg_029",
+    "min": 23,
+    "max": 69,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_135",
+    "branchId": "br_chumphae",
+    "drugId": "drg_030",
+    "min": 9,
+    "max": 28,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_136",
+    "branchId": "br_chumphae",
+    "drugId": "drg_031",
+    "min": 62,
+    "max": 185,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_137",
+    "branchId": "br_chumphae",
+    "drugId": "drg_032",
+    "min": 231,
+    "max": 693,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_138",
+    "branchId": "br_chumphae",
+    "drugId": "drg_033",
+    "min": 216,
+    "max": 647,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_139",
+    "branchId": "br_chumphae",
+    "drugId": "drg_035",
+    "min": 15,
+    "max": 46,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_140",
+    "branchId": "br_chumphae",
+    "drugId": "drg_036",
+    "min": 6,
+    "max": 18,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_141",
+    "branchId": "br_chumphae",
+    "drugId": "drg_037",
+    "min": 2,
+    "max": 7,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_142",
+    "branchId": "br_chumphae",
+    "drugId": "drg_039",
+    "min": 17,
+    "max": 51,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_143",
+    "branchId": "br_chumphae",
+    "drugId": "drg_040",
+    "min": 154,
+    "max": 462,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_144",
+    "branchId": "br_chumphae",
+    "drugId": "drg_041",
+    "min": 69,
+    "max": 208,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_145",
+    "branchId": "br_chumphae",
+    "drugId": "drg_042",
+    "min": 39,
+    "max": 116,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_146",
+    "branchId": "br_chumphae",
+    "drugId": "drg_043",
+    "min": 62,
+    "max": 185,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_147",
+    "branchId": "br_chumphae",
+    "drugId": "drg_044",
+    "min": 231,
+    "max": 693,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_148",
+    "branchId": "br_chumphae",
+    "drugId": "drg_045",
+    "min": 246,
+    "max": 739,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_149",
+    "branchId": "br_chumphae",
+    "drugId": "drg_046",
+    "min": 185,
+    "max": 554,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_150",
+    "branchId": "br_chumphae",
+    "drugId": "drg_049",
+    "min": 12,
+    "max": 35,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_151",
+    "branchId": "br_chumphae",
+    "drugId": "drg_050",
+    "min": 31,
+    "max": 92,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_152",
+    "branchId": "br_chumphae",
+    "drugId": "drg_051",
+    "min": 39,
+    "max": 116,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_153",
+    "branchId": "br_chumphae",
+    "drugId": "drg_053",
+    "min": 31,
+    "max": 92,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_154",
+    "branchId": "br_chumphae",
+    "drugId": "drg_054",
+    "min": 23,
+    "max": 69,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_155",
+    "branchId": "br_namphong",
+    "drugId": "drg_001",
+    "min": 315,
+    "max": 945,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_156",
+    "branchId": "br_namphong",
+    "drugId": "drg_002",
+    "min": 95,
+    "max": 284,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_157",
+    "branchId": "br_namphong",
+    "drugId": "drg_004",
+    "min": 289,
+    "max": 866,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_158",
+    "branchId": "br_namphong",
+    "drugId": "drg_005",
+    "min": 84,
+    "max": 252,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_159",
+    "branchId": "br_namphong",
+    "drugId": "drg_008",
+    "min": 252,
+    "max": 756,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_160",
+    "branchId": "br_namphong",
+    "drugId": "drg_009",
+    "min": 158,
+    "max": 473,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_161",
+    "branchId": "br_namphong",
+    "drugId": "drg_010",
+    "min": 137,
+    "max": 410,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_162",
+    "branchId": "br_namphong",
+    "drugId": "drg_011",
+    "min": 74,
+    "max": 221,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_163",
+    "branchId": "br_namphong",
+    "drugId": "drg_012",
+    "min": 63,
+    "max": 189,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_164",
+    "branchId": "br_namphong",
+    "drugId": "drg_013",
+    "min": 189,
+    "max": 567,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_165",
+    "branchId": "br_namphong",
+    "drugId": "drg_014",
+    "min": 105,
+    "max": 315,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_166",
+    "branchId": "br_namphong",
+    "drugId": "drg_015",
+    "min": 32,
+    "max": 95,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_167",
+    "branchId": "br_namphong",
+    "drugId": "drg_016",
+    "min": 210,
+    "max": 630,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_168",
+    "branchId": "br_namphong",
+    "drugId": "drg_017",
+    "min": 6,
+    "max": 17,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_169",
+    "branchId": "br_namphong",
+    "drugId": "drg_018",
+    "min": 179,
+    "max": 536,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_170",
+    "branchId": "br_namphong",
+    "drugId": "drg_019",
+    "min": 74,
+    "max": 221,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_171",
+    "branchId": "br_namphong",
+    "drugId": "drg_020",
+    "min": 26,
+    "max": 79,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_172",
+    "branchId": "br_namphong",
+    "drugId": "drg_021",
+    "min": 21,
+    "max": 63,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_173",
+    "branchId": "br_namphong",
+    "drugId": "drg_023",
+    "min": 200,
+    "max": 599,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_174",
+    "branchId": "br_namphong",
+    "drugId": "drg_024",
+    "min": 84,
+    "max": 252,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_175",
+    "branchId": "br_namphong",
+    "drugId": "drg_026",
+    "min": 116,
+    "max": 347,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_176",
+    "branchId": "br_namphong",
+    "drugId": "drg_027",
+    "min": 16,
+    "max": 47,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_177",
+    "branchId": "br_namphong",
+    "drugId": "drg_028",
+    "min": 13,
+    "max": 39,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_178",
+    "branchId": "br_namphong",
+    "drugId": "drg_029",
+    "min": 16,
+    "max": 47,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_179",
+    "branchId": "br_namphong",
+    "drugId": "drg_030",
+    "min": 6,
+    "max": 19,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_180",
+    "branchId": "br_namphong",
+    "drugId": "drg_031",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_181",
+    "branchId": "br_namphong",
+    "drugId": "drg_032",
+    "min": 158,
+    "max": 473,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_182",
+    "branchId": "br_namphong",
+    "drugId": "drg_033",
+    "min": 147,
+    "max": 441,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_183",
+    "branchId": "br_namphong",
+    "drugId": "drg_034",
+    "min": 53,
+    "max": 158,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_184",
+    "branchId": "br_namphong",
+    "drugId": "drg_035",
+    "min": 11,
+    "max": 32,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_185",
+    "branchId": "br_namphong",
+    "drugId": "drg_038",
+    "min": 3,
+    "max": 9,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_186",
+    "branchId": "br_namphong",
+    "drugId": "drg_039",
+    "min": 12,
+    "max": 35,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_187",
+    "branchId": "br_namphong",
+    "drugId": "drg_040",
+    "min": 105,
+    "max": 315,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_188",
+    "branchId": "br_namphong",
+    "drugId": "drg_041",
+    "min": 47,
+    "max": 142,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_189",
+    "branchId": "br_namphong",
+    "drugId": "drg_044",
+    "min": 158,
+    "max": 473,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_190",
+    "branchId": "br_namphong",
+    "drugId": "drg_045",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_191",
+    "branchId": "br_namphong",
+    "drugId": "drg_046",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_192",
+    "branchId": "br_namphong",
+    "drugId": "drg_047",
+    "min": 32,
+    "max": 95,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_193",
+    "branchId": "br_namphong",
+    "drugId": "drg_050",
+    "min": 21,
+    "max": 63,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_194",
+    "branchId": "br_phon",
+    "drugId": "drg_001",
+    "min": 378,
+    "max": 1134,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_195",
+    "branchId": "br_phon",
+    "drugId": "drg_002",
+    "min": 113,
+    "max": 340,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_196",
+    "branchId": "br_phon",
+    "drugId": "drg_004",
+    "min": 347,
+    "max": 1040,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_197",
+    "branchId": "br_phon",
+    "drugId": "drg_005",
+    "min": 101,
+    "max": 302,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_198",
+    "branchId": "br_phon",
+    "drugId": "drg_006",
+    "min": 8,
+    "max": 23,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_199",
+    "branchId": "br_phon",
+    "drugId": "drg_007",
+    "min": 5,
+    "max": 15,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_200",
+    "branchId": "br_phon",
+    "drugId": "drg_008",
+    "min": 302,
+    "max": 907,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_201",
+    "branchId": "br_phon",
+    "drugId": "drg_009",
+    "min": 189,
+    "max": 567,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_202",
+    "branchId": "br_phon",
+    "drugId": "drg_010",
+    "min": 164,
+    "max": 491,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_203",
+    "branchId": "br_phon",
+    "drugId": "drg_011",
+    "min": 88,
+    "max": 265,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_204",
+    "branchId": "br_phon",
+    "drugId": "drg_012",
+    "min": 76,
+    "max": 227,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_205",
+    "branchId": "br_phon",
+    "drugId": "drg_013",
+    "min": 227,
+    "max": 680,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_206",
+    "branchId": "br_phon",
+    "drugId": "drg_014",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_207",
+    "branchId": "br_phon",
+    "drugId": "drg_015",
+    "min": 38,
+    "max": 113,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_208",
+    "branchId": "br_phon",
+    "drugId": "drg_016",
+    "min": 252,
+    "max": 756,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_209",
+    "branchId": "br_phon",
+    "drugId": "drg_018",
+    "min": 214,
+    "max": 643,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_210",
+    "branchId": "br_phon",
+    "drugId": "drg_019",
+    "min": 88,
+    "max": 265,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_211",
+    "branchId": "br_phon",
+    "drugId": "drg_020",
+    "min": 32,
+    "max": 95,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_212",
+    "branchId": "br_phon",
+    "drugId": "drg_021",
+    "min": 25,
+    "max": 76,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_213",
+    "branchId": "br_phon",
+    "drugId": "drg_022",
+    "min": 44,
+    "max": 132,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_214",
+    "branchId": "br_phon",
+    "drugId": "drg_023",
+    "min": 239,
+    "max": 718,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_215",
+    "branchId": "br_phon",
+    "drugId": "drg_024",
+    "min": 101,
+    "max": 302,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_216",
+    "branchId": "br_phon",
+    "drugId": "drg_025",
+    "min": 38,
+    "max": 113,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_217",
+    "branchId": "br_phon",
+    "drugId": "drg_026",
+    "min": 139,
+    "max": 416,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_218",
+    "branchId": "br_phon",
+    "drugId": "drg_027",
+    "min": 19,
+    "max": 57,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_219",
+    "branchId": "br_phon",
+    "drugId": "drg_029",
+    "min": 19,
+    "max": 57,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_220",
+    "branchId": "br_phon",
+    "drugId": "drg_030",
+    "min": 8,
+    "max": 23,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_221",
+    "branchId": "br_phon",
+    "drugId": "drg_032",
+    "min": 189,
+    "max": 567,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_222",
+    "branchId": "br_phon",
+    "drugId": "drg_033",
+    "min": 176,
+    "max": 529,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_223",
+    "branchId": "br_phon",
+    "drugId": "drg_034",
+    "min": 63,
+    "max": 189,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_224",
+    "branchId": "br_phon",
+    "drugId": "drg_038",
+    "min": 4,
+    "max": 11,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_225",
+    "branchId": "br_phon",
+    "drugId": "drg_039",
+    "min": 14,
+    "max": 42,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_226",
+    "branchId": "br_phon",
+    "drugId": "drg_040",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_227",
+    "branchId": "br_phon",
+    "drugId": "drg_043",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_228",
+    "branchId": "br_phon",
+    "drugId": "drg_044",
+    "min": 189,
+    "max": 567,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_229",
+    "branchId": "br_phon",
+    "drugId": "drg_045",
+    "min": 202,
+    "max": 605,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_230",
+    "branchId": "br_phon",
+    "drugId": "drg_046",
+    "min": 151,
+    "max": 454,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_231",
+    "branchId": "br_phon",
+    "drugId": "drg_048",
+    "min": 32,
+    "max": 95,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_232",
+    "branchId": "br_phon",
+    "drugId": "drg_049",
+    "min": 9,
+    "max": 28,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_233",
+    "branchId": "br_phon",
+    "drugId": "drg_052",
+    "min": 44,
+    "max": 132,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_234",
+    "branchId": "br_phon",
+    "drugId": "drg_053",
+    "min": 25,
+    "max": 76,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_235",
+    "branchId": "br_phon",
+    "drugId": "drg_054",
+    "min": 19,
+    "max": 57,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_236",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_001",
+    "min": 252,
+    "max": 756,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_237",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_002",
+    "min": 76,
+    "max": 227,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_238",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_004",
+    "min": 231,
+    "max": 693,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_239",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_005",
+    "min": 67,
+    "max": 202,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_240",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_006",
+    "min": 5,
+    "max": 15,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_241",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_007",
+    "min": 3,
+    "max": 10,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_242",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_008",
+    "min": 202,
+    "max": 605,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_243",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_009",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_244",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_010",
+    "min": 109,
+    "max": 328,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_245",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_011",
+    "min": 59,
+    "max": 176,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_246",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_012",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_247",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_013",
+    "min": 151,
+    "max": 454,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_248",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_014",
+    "min": 84,
+    "max": 252,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_249",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_015",
+    "min": 25,
+    "max": 76,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_250",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_016",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_251",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_017",
+    "min": 5,
+    "max": 14,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_252",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_018",
+    "min": 143,
+    "max": 428,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_253",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_019",
+    "min": 59,
+    "max": 176,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_254",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_020",
+    "min": 21,
+    "max": 63,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_255",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_021",
+    "min": 17,
+    "max": 50,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_256",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_022",
+    "min": 29,
+    "max": 88,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_257",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_023",
+    "min": 160,
+    "max": 479,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_258",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_024",
+    "min": 67,
+    "max": 202,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_259",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_025",
+    "min": 25,
+    "max": 76,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_260",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_026",
+    "min": 92,
+    "max": 277,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_261",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_032",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_262",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_033",
+    "min": 118,
+    "max": 353,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_263",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_035",
+    "min": 8,
+    "max": 25,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_264",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_040",
+    "min": 84,
+    "max": 252,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_265",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_041",
+    "min": 38,
+    "max": 113,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_266",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_044",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_267",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_045",
+    "min": 134,
+    "max": 403,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_268",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_046",
+    "min": 101,
+    "max": 302,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_269",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_049",
+    "min": 6,
+    "max": 19,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_270",
+    "branchId": "br_phuwiang",
+    "drugId": "drg_050",
+    "min": 17,
+    "max": 50,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_271",
+    "branchId": "br_sarakham",
+    "drugId": "drg_001",
+    "min": 483,
+    "max": 1449,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_272",
+    "branchId": "br_sarakham",
+    "drugId": "drg_002",
+    "min": 145,
+    "max": 435,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_273",
+    "branchId": "br_sarakham",
+    "drugId": "drg_003",
+    "min": 48,
+    "max": 145,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_274",
+    "branchId": "br_sarakham",
+    "drugId": "drg_004",
+    "min": 443,
+    "max": 1328,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_275",
+    "branchId": "br_sarakham",
+    "drugId": "drg_005",
+    "min": 129,
+    "max": 386,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_276",
+    "branchId": "br_sarakham",
+    "drugId": "drg_008",
+    "min": 386,
+    "max": 1159,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_277",
+    "branchId": "br_sarakham",
+    "drugId": "drg_009",
+    "min": 241,
+    "max": 725,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_278",
+    "branchId": "br_sarakham",
+    "drugId": "drg_010",
+    "min": 209,
+    "max": 628,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_279",
+    "branchId": "br_sarakham",
+    "drugId": "drg_011",
+    "min": 113,
+    "max": 338,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_280",
+    "branchId": "br_sarakham",
+    "drugId": "drg_012",
+    "min": 97,
+    "max": 290,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_281",
+    "branchId": "br_sarakham",
+    "drugId": "drg_013",
+    "min": 290,
+    "max": 869,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_282",
+    "branchId": "br_sarakham",
+    "drugId": "drg_014",
+    "min": 161,
+    "max": 483,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_283",
+    "branchId": "br_sarakham",
+    "drugId": "drg_015",
+    "min": 48,
+    "max": 145,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_284",
+    "branchId": "br_sarakham",
+    "drugId": "drg_016",
+    "min": 322,
+    "max": 966,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_285",
+    "branchId": "br_sarakham",
+    "drugId": "drg_018",
+    "min": 274,
+    "max": 821,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_286",
+    "branchId": "br_sarakham",
+    "drugId": "drg_019",
+    "min": 113,
+    "max": 338,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_287",
+    "branchId": "br_sarakham",
+    "drugId": "drg_020",
+    "min": 40,
+    "max": 121,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_288",
+    "branchId": "br_sarakham",
+    "drugId": "drg_021",
+    "min": 32,
+    "max": 97,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_289",
+    "branchId": "br_sarakham",
+    "drugId": "drg_022",
+    "min": 56,
+    "max": 169,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_290",
+    "branchId": "br_sarakham",
+    "drugId": "drg_023",
+    "min": 306,
+    "max": 918,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_291",
+    "branchId": "br_sarakham",
+    "drugId": "drg_024",
+    "min": 129,
+    "max": 386,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_292",
+    "branchId": "br_sarakham",
+    "drugId": "drg_025",
+    "min": 48,
+    "max": 145,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_293",
+    "branchId": "br_sarakham",
+    "drugId": "drg_026",
+    "min": 177,
+    "max": 531,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_294",
+    "branchId": "br_sarakham",
+    "drugId": "drg_027",
+    "min": 24,
+    "max": 72,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_295",
+    "branchId": "br_sarakham",
+    "drugId": "drg_028",
+    "min": 20,
+    "max": 60,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_296",
+    "branchId": "br_sarakham",
+    "drugId": "drg_029",
+    "min": 24,
+    "max": 72,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_297",
+    "branchId": "br_sarakham",
+    "drugId": "drg_031",
+    "min": 64,
+    "max": 193,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_298",
+    "branchId": "br_sarakham",
+    "drugId": "drg_032",
+    "min": 241,
+    "max": 725,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_299",
+    "branchId": "br_sarakham",
+    "drugId": "drg_033",
+    "min": 225,
+    "max": 676,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_300",
+    "branchId": "br_sarakham",
+    "drugId": "drg_034",
+    "min": 81,
+    "max": 241,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_301",
+    "branchId": "br_sarakham",
+    "drugId": "drg_036",
+    "min": 6,
+    "max": 19,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_302",
+    "branchId": "br_sarakham",
+    "drugId": "drg_037",
+    "min": 2,
+    "max": 7,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_303",
+    "branchId": "br_sarakham",
+    "drugId": "drg_038",
+    "min": 5,
+    "max": 14,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_304",
+    "branchId": "br_sarakham",
+    "drugId": "drg_039",
+    "min": 18,
+    "max": 53,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_305",
+    "branchId": "br_sarakham",
+    "drugId": "drg_040",
+    "min": 161,
+    "max": 483,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_306",
+    "branchId": "br_sarakham",
+    "drugId": "drg_042",
+    "min": 40,
+    "max": 121,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_307",
+    "branchId": "br_sarakham",
+    "drugId": "drg_044",
+    "min": 241,
+    "max": 725,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_308",
+    "branchId": "br_sarakham",
+    "drugId": "drg_045",
+    "min": 258,
+    "max": 773,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_309",
+    "branchId": "br_sarakham",
+    "drugId": "drg_046",
+    "min": 193,
+    "max": 580,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_310",
+    "branchId": "br_sarakham",
+    "drugId": "drg_047",
+    "min": 48,
+    "max": 145,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_311",
+    "branchId": "br_sarakham",
+    "drugId": "drg_049",
+    "min": 12,
+    "max": 36,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_312",
+    "branchId": "br_sarakham",
+    "drugId": "drg_050",
+    "min": 32,
+    "max": 97,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_313",
+    "branchId": "br_sarakham",
+    "drugId": "drg_051",
+    "min": 40,
+    "max": 121,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_314",
+    "branchId": "br_sarakham",
+    "drugId": "drg_052",
+    "min": 56,
+    "max": 169,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_315",
+    "branchId": "br_sarakham",
+    "drugId": "drg_053",
+    "min": 32,
+    "max": 97,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_316",
+    "branchId": "br_sarakham",
+    "drugId": "drg_054",
+    "min": 24,
+    "max": 72,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_317",
+    "branchId": "br_kalasin",
+    "drugId": "drg_001",
+    "min": 336,
+    "max": 1008,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_318",
+    "branchId": "br_kalasin",
+    "drugId": "drg_002",
+    "min": 101,
+    "max": 302,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_319",
+    "branchId": "br_kalasin",
+    "drugId": "drg_004",
+    "min": 308,
+    "max": 924,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_320",
+    "branchId": "br_kalasin",
+    "drugId": "drg_005",
+    "min": 90,
+    "max": 269,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_321",
+    "branchId": "br_kalasin",
+    "drugId": "drg_006",
+    "min": 7,
+    "max": 20,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_322",
+    "branchId": "br_kalasin",
+    "drugId": "drg_007",
+    "min": 4,
+    "max": 13,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_323",
+    "branchId": "br_kalasin",
+    "drugId": "drg_008",
+    "min": 269,
+    "max": 806,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_324",
+    "branchId": "br_kalasin",
+    "drugId": "drg_009",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_325",
+    "branchId": "br_kalasin",
+    "drugId": "drg_010",
+    "min": 146,
+    "max": 437,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_326",
+    "branchId": "br_kalasin",
+    "drugId": "drg_011",
+    "min": 78,
+    "max": 235,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_327",
+    "branchId": "br_kalasin",
+    "drugId": "drg_012",
+    "min": 67,
+    "max": 202,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_328",
+    "branchId": "br_kalasin",
+    "drugId": "drg_013",
+    "min": 202,
+    "max": 605,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_329",
+    "branchId": "br_kalasin",
+    "drugId": "drg_014",
+    "min": 112,
+    "max": 336,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_330",
+    "branchId": "br_kalasin",
+    "drugId": "drg_015",
+    "min": 34,
+    "max": 101,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_331",
+    "branchId": "br_kalasin",
+    "drugId": "drg_016",
+    "min": 224,
+    "max": 672,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_332",
+    "branchId": "br_kalasin",
+    "drugId": "drg_017",
+    "min": 6,
+    "max": 18,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_333",
+    "branchId": "br_kalasin",
+    "drugId": "drg_018",
+    "min": 190,
+    "max": 571,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_334",
+    "branchId": "br_kalasin",
+    "drugId": "drg_019",
+    "min": 78,
+    "max": 235,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_335",
+    "branchId": "br_kalasin",
+    "drugId": "drg_020",
+    "min": 28,
+    "max": 84,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_336",
+    "branchId": "br_kalasin",
+    "drugId": "drg_021",
+    "min": 22,
+    "max": 67,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_337",
+    "branchId": "br_kalasin",
+    "drugId": "drg_022",
+    "min": 39,
+    "max": 118,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_338",
+    "branchId": "br_kalasin",
+    "drugId": "drg_023",
+    "min": 213,
+    "max": 638,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_339",
+    "branchId": "br_kalasin",
+    "drugId": "drg_024",
+    "min": 90,
+    "max": 269,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_340",
+    "branchId": "br_kalasin",
+    "drugId": "drg_025",
+    "min": 34,
+    "max": 101,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_341",
+    "branchId": "br_kalasin",
+    "drugId": "drg_026",
+    "min": 123,
+    "max": 370,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_342",
+    "branchId": "br_kalasin",
+    "drugId": "drg_027",
+    "min": 17,
+    "max": 50,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_343",
+    "branchId": "br_kalasin",
+    "drugId": "drg_028",
+    "min": 14,
+    "max": 42,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_344",
+    "branchId": "br_kalasin",
+    "drugId": "drg_030",
+    "min": 7,
+    "max": 20,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_345",
+    "branchId": "br_kalasin",
+    "drugId": "drg_032",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_346",
+    "branchId": "br_kalasin",
+    "drugId": "drg_033",
+    "min": 157,
+    "max": 470,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_347",
+    "branchId": "br_kalasin",
+    "drugId": "drg_034",
+    "min": 56,
+    "max": 168,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_348",
+    "branchId": "br_kalasin",
+    "drugId": "drg_035",
+    "min": 11,
+    "max": 34,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_349",
+    "branchId": "br_kalasin",
+    "drugId": "drg_038",
+    "min": 3,
+    "max": 10,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_350",
+    "branchId": "br_kalasin",
+    "drugId": "drg_040",
+    "min": 112,
+    "max": 336,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_351",
+    "branchId": "br_kalasin",
+    "drugId": "drg_041",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_352",
+    "branchId": "br_kalasin",
+    "drugId": "drg_043",
+    "min": 45,
+    "max": 134,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_353",
+    "branchId": "br_kalasin",
+    "drugId": "drg_044",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_354",
+    "branchId": "br_kalasin",
+    "drugId": "drg_045",
+    "min": 179,
+    "max": 538,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_355",
+    "branchId": "br_kalasin",
+    "drugId": "drg_046",
+    "min": 134,
+    "max": 403,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_356",
+    "branchId": "br_kalasin",
+    "drugId": "drg_048",
+    "min": 28,
+    "max": 84,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_357",
+    "branchId": "br_kalasin",
+    "drugId": "drg_049",
+    "min": 8,
+    "max": 25,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_358",
+    "branchId": "br_kalasin",
+    "drugId": "drg_051",
+    "min": 28,
+    "max": 84,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_359",
+    "branchId": "br_kalasin",
+    "drugId": "drg_052",
+    "min": 39,
+    "max": 118,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_360",
+    "branchId": "br_kalasin",
+    "drugId": "drg_054",
+    "min": 17,
+    "max": 50,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_361",
+    "branchId": "br_nongruea",
+    "drugId": "drg_001",
+    "min": 357,
+    "max": 1071,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_362",
+    "branchId": "br_nongruea",
+    "drugId": "drg_002",
+    "min": 107,
+    "max": 321,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_363",
+    "branchId": "br_nongruea",
+    "drugId": "drg_004",
+    "min": 327,
+    "max": 982,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_364",
+    "branchId": "br_nongruea",
+    "drugId": "drg_005",
+    "min": 95,
+    "max": 286,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_365",
+    "branchId": "br_nongruea",
+    "drugId": "drg_006",
+    "min": 7,
+    "max": 21,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_366",
+    "branchId": "br_nongruea",
+    "drugId": "drg_007",
+    "min": 5,
+    "max": 14,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_367",
+    "branchId": "br_nongruea",
+    "drugId": "drg_008",
+    "min": 286,
+    "max": 857,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_368",
+    "branchId": "br_nongruea",
+    "drugId": "drg_009",
+    "min": 179,
+    "max": 536,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_369",
+    "branchId": "br_nongruea",
+    "drugId": "drg_010",
+    "min": 155,
+    "max": 464,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_370",
+    "branchId": "br_nongruea",
+    "drugId": "drg_011",
+    "min": 83,
+    "max": 250,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_371",
+    "branchId": "br_nongruea",
+    "drugId": "drg_012",
+    "min": 71,
+    "max": 214,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_372",
+    "branchId": "br_nongruea",
+    "drugId": "drg_013",
+    "min": 214,
+    "max": 643,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_373",
+    "branchId": "br_nongruea",
+    "drugId": "drg_014",
+    "min": 119,
+    "max": 357,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_374",
+    "branchId": "br_nongruea",
+    "drugId": "drg_015",
+    "min": 36,
+    "max": 107,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_375",
+    "branchId": "br_nongruea",
+    "drugId": "drg_016",
+    "min": 238,
+    "max": 714,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_376",
+    "branchId": "br_nongruea",
+    "drugId": "drg_017",
+    "min": 7,
+    "max": 20,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_377",
+    "branchId": "br_nongruea",
+    "drugId": "drg_018",
+    "min": 202,
+    "max": 607,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_378",
+    "branchId": "br_nongruea",
+    "drugId": "drg_019",
+    "min": 83,
+    "max": 250,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_379",
+    "branchId": "br_nongruea",
+    "drugId": "drg_020",
+    "min": 30,
+    "max": 89,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_380",
+    "branchId": "br_nongruea",
+    "drugId": "drg_021",
+    "min": 24,
+    "max": 71,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_381",
+    "branchId": "br_nongruea",
+    "drugId": "drg_022",
+    "min": 42,
+    "max": 125,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_382",
+    "branchId": "br_nongruea",
+    "drugId": "drg_023",
+    "min": 226,
+    "max": 678,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_383",
+    "branchId": "br_nongruea",
+    "drugId": "drg_024",
+    "min": 95,
+    "max": 286,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_384",
+    "branchId": "br_nongruea",
+    "drugId": "drg_025",
+    "min": 36,
+    "max": 107,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_385",
+    "branchId": "br_nongruea",
+    "drugId": "drg_026",
+    "min": 131,
+    "max": 393,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_386",
+    "branchId": "br_nongruea",
+    "drugId": "drg_028",
+    "min": 15,
+    "max": 45,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_387",
+    "branchId": "br_nongruea",
+    "drugId": "drg_029",
+    "min": 18,
+    "max": 54,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_388",
+    "branchId": "br_nongruea",
+    "drugId": "drg_032",
+    "min": 179,
+    "max": 536,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_389",
+    "branchId": "br_nongruea",
+    "drugId": "drg_033",
+    "min": 167,
+    "max": 500,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_390",
+    "branchId": "br_nongruea",
+    "drugId": "drg_034",
+    "min": 60,
+    "max": 179,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_391",
+    "branchId": "br_nongruea",
+    "drugId": "drg_035",
+    "min": 12,
+    "max": 36,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_392",
+    "branchId": "br_nongruea",
+    "drugId": "drg_038",
+    "min": 4,
+    "max": 11,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_393",
+    "branchId": "br_nongruea",
+    "drugId": "drg_039",
+    "min": 13,
+    "max": 39,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_394",
+    "branchId": "br_nongruea",
+    "drugId": "drg_040",
+    "min": 119,
+    "max": 357,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_395",
+    "branchId": "br_nongruea",
+    "drugId": "drg_041",
+    "min": 54,
+    "max": 161,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_396",
+    "branchId": "br_nongruea",
+    "drugId": "drg_044",
+    "min": 179,
+    "max": 536,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_397",
+    "branchId": "br_nongruea",
+    "drugId": "drg_045",
+    "min": 190,
+    "max": 571,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_398",
+    "branchId": "br_nongruea",
+    "drugId": "drg_046",
+    "min": 143,
+    "max": 428,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_399",
+    "branchId": "br_nongruea",
+    "drugId": "drg_047",
+    "min": 36,
+    "max": 107,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_400",
+    "branchId": "br_nongruea",
+    "drugId": "drg_048",
+    "min": 30,
+    "max": 89,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_401",
+    "branchId": "br_nongruea",
+    "drugId": "drg_049",
+    "min": 9,
+    "max": 27,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_402",
+    "branchId": "br_nongruea",
+    "drugId": "drg_050",
+    "min": 24,
+    "max": 71,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_403",
+    "branchId": "br_nongruea",
+    "drugId": "drg_051",
+    "min": 30,
+    "max": 89,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_404",
+    "branchId": "br_nongruea",
+    "drugId": "drg_052",
+    "min": 42,
+    "max": 125,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_405",
+    "branchId": "br_nongruea",
+    "drugId": "drg_053",
+    "min": 24,
+    "max": 71,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_406",
+    "branchId": "br_nongruea",
+    "drugId": "drg_054",
+    "min": 18,
+    "max": 54,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_407",
+    "branchId": "br_kranuan",
+    "drugId": "drg_001",
+    "min": 378,
+    "max": 1134,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_408",
+    "branchId": "br_kranuan",
+    "drugId": "drg_002",
+    "min": 113,
+    "max": 340,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_409",
+    "branchId": "br_kranuan",
+    "drugId": "drg_004",
+    "min": 347,
+    "max": 1040,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_410",
+    "branchId": "br_kranuan",
+    "drugId": "drg_005",
+    "min": 101,
+    "max": 302,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_411",
+    "branchId": "br_kranuan",
+    "drugId": "drg_006",
+    "min": 8,
+    "max": 23,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_412",
+    "branchId": "br_kranuan",
+    "drugId": "drg_007",
+    "min": 5,
+    "max": 15,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_413",
+    "branchId": "br_kranuan",
+    "drugId": "drg_008",
+    "min": 302,
+    "max": 907,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_414",
+    "branchId": "br_kranuan",
+    "drugId": "drg_009",
+    "min": 189,
+    "max": 567,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_415",
+    "branchId": "br_kranuan",
+    "drugId": "drg_010",
+    "min": 164,
+    "max": 491,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_416",
+    "branchId": "br_kranuan",
+    "drugId": "drg_011",
+    "min": 88,
+    "max": 265,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_417",
+    "branchId": "br_kranuan",
+    "drugId": "drg_012",
+    "min": 76,
+    "max": 227,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_418",
+    "branchId": "br_kranuan",
+    "drugId": "drg_013",
+    "min": 227,
+    "max": 680,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_419",
+    "branchId": "br_kranuan",
+    "drugId": "drg_014",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_420",
+    "branchId": "br_kranuan",
+    "drugId": "drg_016",
+    "min": 252,
+    "max": 756,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_421",
+    "branchId": "br_kranuan",
+    "drugId": "drg_017",
+    "min": 7,
+    "max": 21,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_422",
+    "branchId": "br_kranuan",
+    "drugId": "drg_018",
+    "min": 214,
+    "max": 643,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_423",
+    "branchId": "br_kranuan",
+    "drugId": "drg_019",
+    "min": 88,
+    "max": 265,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_424",
+    "branchId": "br_kranuan",
+    "drugId": "drg_021",
+    "min": 25,
+    "max": 76,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_425",
+    "branchId": "br_kranuan",
+    "drugId": "drg_022",
+    "min": 44,
+    "max": 132,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_426",
+    "branchId": "br_kranuan",
+    "drugId": "drg_023",
+    "min": 239,
+    "max": 718,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_427",
+    "branchId": "br_kranuan",
+    "drugId": "drg_024",
+    "min": 101,
+    "max": 302,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_428",
+    "branchId": "br_kranuan",
+    "drugId": "drg_026",
+    "min": 139,
+    "max": 416,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_429",
+    "branchId": "br_kranuan",
+    "drugId": "drg_027",
+    "min": 19,
+    "max": 57,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_430",
+    "branchId": "br_kranuan",
+    "drugId": "drg_028",
+    "min": 16,
+    "max": 47,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_431",
+    "branchId": "br_kranuan",
+    "drugId": "drg_029",
+    "min": 19,
+    "max": 57,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_432",
+    "branchId": "br_kranuan",
+    "drugId": "drg_030",
+    "min": 8,
+    "max": 23,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_433",
+    "branchId": "br_kranuan",
+    "drugId": "drg_032",
+    "min": 189,
+    "max": 567,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_434",
+    "branchId": "br_kranuan",
+    "drugId": "drg_033",
+    "min": 176,
+    "max": 529,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_435",
+    "branchId": "br_kranuan",
+    "drugId": "drg_034",
+    "min": 63,
+    "max": 189,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_436",
+    "branchId": "br_kranuan",
+    "drugId": "drg_035",
+    "min": 13,
+    "max": 38,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_437",
+    "branchId": "br_kranuan",
+    "drugId": "drg_038",
+    "min": 4,
+    "max": 11,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_438",
+    "branchId": "br_kranuan",
+    "drugId": "drg_040",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_439",
+    "branchId": "br_kranuan",
+    "drugId": "drg_041",
+    "min": 57,
+    "max": 170,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_440",
+    "branchId": "br_kranuan",
+    "drugId": "drg_043",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_441",
+    "branchId": "br_kranuan",
+    "drugId": "drg_044",
+    "min": 189,
+    "max": 567,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_442",
+    "branchId": "br_kranuan",
+    "drugId": "drg_045",
+    "min": 202,
+    "max": 605,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_443",
+    "branchId": "br_kranuan",
+    "drugId": "drg_046",
+    "min": 151,
+    "max": 454,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_444",
+    "branchId": "br_kranuan",
+    "drugId": "drg_047",
+    "min": 38,
+    "max": 113,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_445",
+    "branchId": "br_kranuan",
+    "drugId": "drg_048",
+    "min": 32,
+    "max": 95,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_446",
+    "branchId": "br_kranuan",
+    "drugId": "drg_049",
+    "min": 9,
+    "max": 28,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_447",
+    "branchId": "br_kranuan",
+    "drugId": "drg_050",
+    "min": 25,
+    "max": 76,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_448",
+    "branchId": "br_kranuan",
+    "drugId": "drg_051",
+    "min": 32,
+    "max": 95,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_449",
+    "branchId": "br_mancha",
+    "drugId": "drg_001",
+    "min": 252,
+    "max": 756,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_450",
+    "branchId": "br_mancha",
+    "drugId": "drg_002",
+    "min": 76,
+    "max": 227,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_451",
+    "branchId": "br_mancha",
+    "drugId": "drg_004",
+    "min": 231,
+    "max": 693,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_452",
+    "branchId": "br_mancha",
+    "drugId": "drg_005",
+    "min": 67,
+    "max": 202,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_453",
+    "branchId": "br_mancha",
+    "drugId": "drg_006",
+    "min": 5,
+    "max": 15,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_454",
+    "branchId": "br_mancha",
+    "drugId": "drg_008",
+    "min": 202,
+    "max": 605,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_455",
+    "branchId": "br_mancha",
+    "drugId": "drg_009",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_456",
+    "branchId": "br_mancha",
+    "drugId": "drg_010",
+    "min": 109,
+    "max": 328,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_457",
+    "branchId": "br_mancha",
+    "drugId": "drg_011",
+    "min": 59,
+    "max": 176,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_458",
+    "branchId": "br_mancha",
+    "drugId": "drg_012",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_459",
+    "branchId": "br_mancha",
+    "drugId": "drg_013",
+    "min": 151,
+    "max": 454,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_460",
+    "branchId": "br_mancha",
+    "drugId": "drg_014",
+    "min": 84,
+    "max": 252,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_461",
+    "branchId": "br_mancha",
+    "drugId": "drg_015",
+    "min": 25,
+    "max": 76,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_462",
+    "branchId": "br_mancha",
+    "drugId": "drg_016",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_463",
+    "branchId": "br_mancha",
+    "drugId": "drg_017",
+    "min": 5,
+    "max": 14,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_464",
+    "branchId": "br_mancha",
+    "drugId": "drg_018",
+    "min": 143,
+    "max": 428,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_465",
+    "branchId": "br_mancha",
+    "drugId": "drg_019",
+    "min": 59,
+    "max": 176,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_466",
+    "branchId": "br_mancha",
+    "drugId": "drg_021",
+    "min": 17,
+    "max": 50,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_467",
+    "branchId": "br_mancha",
+    "drugId": "drg_022",
+    "min": 29,
+    "max": 88,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_468",
+    "branchId": "br_mancha",
+    "drugId": "drg_023",
+    "min": 160,
+    "max": 479,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_469",
+    "branchId": "br_mancha",
+    "drugId": "drg_024",
+    "min": 67,
+    "max": 202,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_470",
+    "branchId": "br_mancha",
+    "drugId": "drg_025",
+    "min": 25,
+    "max": 76,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_471",
+    "branchId": "br_mancha",
+    "drugId": "drg_026",
+    "min": 92,
+    "max": 277,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_472",
+    "branchId": "br_mancha",
+    "drugId": "drg_027",
+    "min": 13,
+    "max": 38,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_473",
+    "branchId": "br_mancha",
+    "drugId": "drg_028",
+    "min": 11,
+    "max": 32,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_474",
+    "branchId": "br_mancha",
+    "drugId": "drg_029",
+    "min": 13,
+    "max": 38,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_475",
+    "branchId": "br_mancha",
+    "drugId": "drg_031",
+    "min": 34,
+    "max": 101,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_476",
+    "branchId": "br_mancha",
+    "drugId": "drg_032",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_477",
+    "branchId": "br_mancha",
+    "drugId": "drg_033",
+    "min": 118,
+    "max": 353,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_478",
+    "branchId": "br_mancha",
+    "drugId": "drg_034",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_479",
+    "branchId": "br_mancha",
+    "drugId": "drg_035",
+    "min": 8,
+    "max": 25,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_480",
+    "branchId": "br_mancha",
+    "drugId": "drg_038",
+    "min": 3,
+    "max": 8,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_481",
+    "branchId": "br_mancha",
+    "drugId": "drg_039",
+    "min": 9,
+    "max": 28,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_482",
+    "branchId": "br_mancha",
+    "drugId": "drg_040",
+    "min": 84,
+    "max": 252,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_483",
+    "branchId": "br_mancha",
+    "drugId": "drg_043",
+    "min": 34,
+    "max": 101,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_484",
+    "branchId": "br_mancha",
+    "drugId": "drg_044",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_485",
+    "branchId": "br_mancha",
+    "drugId": "drg_045",
+    "min": 134,
+    "max": 403,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_486",
+    "branchId": "br_mancha",
+    "drugId": "drg_046",
+    "min": 101,
+    "max": 302,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_487",
+    "branchId": "br_mancha",
+    "drugId": "drg_047",
+    "min": 25,
+    "max": 76,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_488",
+    "branchId": "br_mancha",
+    "drugId": "drg_049",
+    "min": 6,
+    "max": 19,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_489",
+    "branchId": "br_mancha",
+    "drugId": "drg_051",
+    "min": 21,
+    "max": 63,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_490",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_001",
+    "min": 294,
+    "max": 882,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_491",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_002",
+    "min": 88,
+    "max": 265,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_492",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_004",
+    "min": 270,
+    "max": 809,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_493",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_005",
+    "min": 78,
+    "max": 235,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_494",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_006",
+    "min": 6,
+    "max": 18,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_495",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_007",
+    "min": 4,
+    "max": 12,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_496",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_008",
+    "min": 235,
+    "max": 706,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_497",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_009",
+    "min": 147,
+    "max": 441,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_498",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_010",
+    "min": 127,
+    "max": 382,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_499",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_011",
+    "min": 69,
+    "max": 206,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_500",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_012",
+    "min": 59,
+    "max": 176,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_501",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_013",
+    "min": 176,
+    "max": 529,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_502",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_014",
+    "min": 98,
+    "max": 294,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_503",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_015",
+    "min": 29,
+    "max": 88,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_504",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_016",
+    "min": 196,
+    "max": 588,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_505",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_018",
+    "min": 167,
+    "max": 500,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_506",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_019",
+    "min": 69,
+    "max": 206,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_507",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_020",
+    "min": 25,
+    "max": 74,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_508",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_021",
+    "min": 20,
+    "max": 59,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_509",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_022",
+    "min": 34,
+    "max": 103,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_510",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_023",
+    "min": 186,
+    "max": 559,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_511",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_024",
+    "min": 78,
+    "max": 235,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_512",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_026",
+    "min": 108,
+    "max": 323,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_513",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_027",
+    "min": 15,
+    "max": 44,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_514",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_029",
+    "min": 15,
+    "max": 44,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_515",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_032",
+    "min": 147,
+    "max": 441,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_516",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_033",
+    "min": 137,
+    "max": 412,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_517",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_038",
+    "min": 3,
+    "max": 9,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_518",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_040",
+    "min": 98,
+    "max": 294,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_519",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_041",
+    "min": 44,
+    "max": 132,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_520",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_043",
+    "min": 39,
+    "max": 118,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_521",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_044",
+    "min": 147,
+    "max": 441,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_522",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_045",
+    "min": 157,
+    "max": 470,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_523",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_046",
+    "min": 118,
+    "max": 353,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_524",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_047",
+    "min": 29,
+    "max": 88,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_525",
+    "branchId": "br_nongsonghong",
+    "drugId": "drg_051",
+    "min": 25,
+    "max": 74,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_526",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_001",
+    "min": 231,
+    "max": 693,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_527",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_002",
+    "min": 69,
+    "max": 208,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_528",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_004",
+    "min": 212,
+    "max": 635,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_529",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_005",
+    "min": 62,
+    "max": 185,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_530",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_006",
+    "min": 5,
+    "max": 14,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_531",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_007",
+    "min": 3,
+    "max": 9,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_532",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_008",
+    "min": 185,
+    "max": 554,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_533",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_009",
+    "min": 116,
+    "max": 347,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_534",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_010",
+    "min": 100,
+    "max": 300,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_535",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_011",
+    "min": 54,
+    "max": 162,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_536",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_012",
+    "min": 46,
+    "max": 139,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_537",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_013",
+    "min": 139,
+    "max": 416,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_538",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_014",
+    "min": 77,
+    "max": 231,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_539",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_016",
+    "min": 154,
+    "max": 462,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_540",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_018",
+    "min": 131,
+    "max": 393,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_541",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_019",
+    "min": 54,
+    "max": 162,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_542",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_020",
+    "min": 19,
+    "max": 58,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_543",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_021",
+    "min": 15,
+    "max": 46,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_544",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_022",
+    "min": 27,
+    "max": 81,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_545",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_023",
+    "min": 146,
+    "max": 439,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_546",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_024",
+    "min": 62,
+    "max": 185,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_547",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_026",
+    "min": 85,
+    "max": 254,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_548",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_027",
+    "min": 12,
+    "max": 35,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_549",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_028",
+    "min": 10,
+    "max": 29,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_550",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_029",
+    "min": 12,
+    "max": 35,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_551",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_030",
+    "min": 5,
+    "max": 14,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_552",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_031",
+    "min": 31,
+    "max": 92,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_553",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_032",
+    "min": 116,
+    "max": 347,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_554",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_033",
+    "min": 108,
+    "max": 323,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_555",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_034",
+    "min": 39,
+    "max": 116,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_556",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_035",
+    "min": 8,
+    "max": 23,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_557",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_038",
+    "min": 2,
+    "max": 7,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_558",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_040",
+    "min": 77,
+    "max": 231,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_559",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_043",
+    "min": 31,
+    "max": 92,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_560",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_044",
+    "min": 116,
+    "max": 347,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_561",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_045",
+    "min": 123,
+    "max": 370,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_562",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_046",
+    "min": 92,
+    "max": 277,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_563",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_047",
+    "min": 23,
+    "max": 69,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_564",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_048",
+    "min": 19,
+    "max": 58,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_565",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_050",
+    "min": 15,
+    "max": 46,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_566",
+    "branchId": "br_ubolratana",
+    "drugId": "drg_051",
+    "min": 19,
+    "max": 58,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_567",
+    "branchId": "br_roiet",
+    "drugId": "drg_001",
+    "min": 441,
+    "max": 1323,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_568",
+    "branchId": "br_roiet",
+    "drugId": "drg_002",
+    "min": 132,
+    "max": 397,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_569",
+    "branchId": "br_roiet",
+    "drugId": "drg_003",
+    "min": 44,
+    "max": 132,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_570",
+    "branchId": "br_roiet",
+    "drugId": "drg_004",
+    "min": 404,
+    "max": 1213,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_571",
+    "branchId": "br_roiet",
+    "drugId": "drg_005",
+    "min": 118,
+    "max": 353,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_572",
+    "branchId": "br_roiet",
+    "drugId": "drg_006",
+    "min": 9,
+    "max": 26,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_573",
+    "branchId": "br_roiet",
+    "drugId": "drg_008",
+    "min": 353,
+    "max": 1058,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_574",
+    "branchId": "br_roiet",
+    "drugId": "drg_009",
+    "min": 221,
+    "max": 662,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_575",
+    "branchId": "br_roiet",
+    "drugId": "drg_010",
+    "min": 191,
+    "max": 573,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_576",
+    "branchId": "br_roiet",
+    "drugId": "drg_011",
+    "min": 103,
+    "max": 309,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_577",
+    "branchId": "br_roiet",
+    "drugId": "drg_012",
+    "min": 88,
+    "max": 265,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_578",
+    "branchId": "br_roiet",
+    "drugId": "drg_013",
+    "min": 265,
+    "max": 794,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_579",
+    "branchId": "br_roiet",
+    "drugId": "drg_014",
+    "min": 147,
+    "max": 441,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_580",
+    "branchId": "br_roiet",
+    "drugId": "drg_016",
+    "min": 294,
+    "max": 882,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_581",
+    "branchId": "br_roiet",
+    "drugId": "drg_017",
+    "min": 8,
+    "max": 24,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_582",
+    "branchId": "br_roiet",
+    "drugId": "drg_018",
+    "min": 250,
+    "max": 750,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_583",
+    "branchId": "br_roiet",
+    "drugId": "drg_019",
+    "min": 103,
+    "max": 309,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_584",
+    "branchId": "br_roiet",
+    "drugId": "drg_021",
+    "min": 29,
+    "max": 88,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_585",
+    "branchId": "br_roiet",
+    "drugId": "drg_022",
+    "min": 51,
+    "max": 154,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_586",
+    "branchId": "br_roiet",
+    "drugId": "drg_023",
+    "min": 279,
+    "max": 838,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_587",
+    "branchId": "br_roiet",
+    "drugId": "drg_024",
+    "min": 118,
+    "max": 353,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_588",
+    "branchId": "br_roiet",
+    "drugId": "drg_025",
+    "min": 44,
+    "max": 132,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_589",
+    "branchId": "br_roiet",
+    "drugId": "drg_026",
+    "min": 162,
+    "max": 485,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_590",
+    "branchId": "br_roiet",
+    "drugId": "drg_027",
+    "min": 22,
+    "max": 66,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_591",
+    "branchId": "br_roiet",
+    "drugId": "drg_029",
+    "min": 22,
+    "max": 66,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_592",
+    "branchId": "br_roiet",
+    "drugId": "drg_030",
+    "min": 9,
+    "max": 26,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_593",
+    "branchId": "br_roiet",
+    "drugId": "drg_032",
+    "min": 221,
+    "max": 662,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_594",
+    "branchId": "br_roiet",
+    "drugId": "drg_033",
+    "min": 206,
+    "max": 617,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_595",
+    "branchId": "br_roiet",
+    "drugId": "drg_034",
+    "min": 74,
+    "max": 221,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_596",
+    "branchId": "br_roiet",
+    "drugId": "drg_035",
+    "min": 15,
+    "max": 44,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_597",
+    "branchId": "br_roiet",
+    "drugId": "drg_036",
+    "min": 6,
+    "max": 18,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_598",
+    "branchId": "br_roiet",
+    "drugId": "drg_037",
+    "min": 2,
+    "max": 7,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_599",
+    "branchId": "br_roiet",
+    "drugId": "drg_038",
+    "min": 4,
+    "max": 13,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_600",
+    "branchId": "br_roiet",
+    "drugId": "drg_040",
+    "min": 147,
+    "max": 441,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_601",
+    "branchId": "br_roiet",
+    "drugId": "drg_041",
+    "min": 66,
+    "max": 198,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_602",
+    "branchId": "br_roiet",
+    "drugId": "drg_042",
+    "min": 37,
+    "max": 110,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_603",
+    "branchId": "br_roiet",
+    "drugId": "drg_043",
+    "min": 59,
+    "max": 176,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_604",
+    "branchId": "br_roiet",
+    "drugId": "drg_044",
+    "min": 221,
+    "max": 662,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_605",
+    "branchId": "br_roiet",
+    "drugId": "drg_045",
+    "min": 235,
+    "max": 706,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_606",
+    "branchId": "br_roiet",
+    "drugId": "drg_046",
+    "min": 176,
+    "max": 529,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_607",
+    "branchId": "br_roiet",
+    "drugId": "drg_047",
+    "min": 44,
+    "max": 132,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_608",
+    "branchId": "br_roiet",
+    "drugId": "drg_048",
+    "min": 37,
+    "max": 110,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_609",
+    "branchId": "br_roiet",
+    "drugId": "drg_049",
+    "min": 11,
+    "max": 33,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_610",
+    "branchId": "br_roiet",
+    "drugId": "drg_053",
+    "min": 29,
+    "max": 88,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_611",
+    "branchId": "br_roiet",
+    "drugId": "drg_054",
+    "min": 22,
+    "max": 66,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_612",
+    "branchId": "br_udon",
+    "drugId": "drg_001",
+    "min": 504,
+    "max": 1512,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_613",
+    "branchId": "br_udon",
+    "drugId": "drg_002",
+    "min": 151,
+    "max": 454,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_614",
+    "branchId": "br_udon",
+    "drugId": "drg_003",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_615",
+    "branchId": "br_udon",
+    "drugId": "drg_004",
+    "min": 462,
+    "max": 1386,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_616",
+    "branchId": "br_udon",
+    "drugId": "drg_005",
+    "min": 134,
+    "max": 403,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_617",
+    "branchId": "br_udon",
+    "drugId": "drg_006",
+    "min": 10,
+    "max": 30,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_618",
+    "branchId": "br_udon",
+    "drugId": "drg_007",
+    "min": 7,
+    "max": 20,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_619",
+    "branchId": "br_udon",
+    "drugId": "drg_008",
+    "min": 403,
+    "max": 1210,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_620",
+    "branchId": "br_udon",
+    "drugId": "drg_009",
+    "min": 252,
+    "max": 756,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_621",
+    "branchId": "br_udon",
+    "drugId": "drg_010",
+    "min": 218,
+    "max": 655,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_622",
+    "branchId": "br_udon",
+    "drugId": "drg_011",
+    "min": 118,
+    "max": 353,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_623",
+    "branchId": "br_udon",
+    "drugId": "drg_012",
+    "min": 101,
+    "max": 302,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_624",
+    "branchId": "br_udon",
+    "drugId": "drg_013",
+    "min": 302,
+    "max": 907,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_625",
+    "branchId": "br_udon",
+    "drugId": "drg_014",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_626",
+    "branchId": "br_udon",
+    "drugId": "drg_016",
+    "min": 336,
+    "max": 1008,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_627",
+    "branchId": "br_udon",
+    "drugId": "drg_017",
+    "min": 9,
+    "max": 28,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_628",
+    "branchId": "br_udon",
+    "drugId": "drg_018",
+    "min": 286,
+    "max": 857,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_629",
+    "branchId": "br_udon",
+    "drugId": "drg_019",
+    "min": 118,
+    "max": 353,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_630",
+    "branchId": "br_udon",
+    "drugId": "drg_020",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_631",
+    "branchId": "br_udon",
+    "drugId": "drg_022",
+    "min": 59,
+    "max": 176,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_632",
+    "branchId": "br_udon",
+    "drugId": "drg_023",
+    "min": 319,
+    "max": 958,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_633",
+    "branchId": "br_udon",
+    "drugId": "drg_024",
+    "min": 134,
+    "max": 403,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_634",
+    "branchId": "br_udon",
+    "drugId": "drg_025",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_635",
+    "branchId": "br_udon",
+    "drugId": "drg_026",
+    "min": 185,
+    "max": 554,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_636",
+    "branchId": "br_udon",
+    "drugId": "drg_027",
+    "min": 25,
+    "max": 76,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_637",
+    "branchId": "br_udon",
+    "drugId": "drg_028",
+    "min": 21,
+    "max": 63,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_638",
+    "branchId": "br_udon",
+    "drugId": "drg_029",
+    "min": 25,
+    "max": 76,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_639",
+    "branchId": "br_udon",
+    "drugId": "drg_030",
+    "min": 10,
+    "max": 30,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_640",
+    "branchId": "br_udon",
+    "drugId": "drg_032",
+    "min": 252,
+    "max": 756,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_641",
+    "branchId": "br_udon",
+    "drugId": "drg_033",
+    "min": 235,
+    "max": 706,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_642",
+    "branchId": "br_udon",
+    "drugId": "drg_034",
+    "min": 84,
+    "max": 252,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_643",
+    "branchId": "br_udon",
+    "drugId": "drg_035",
+    "min": 17,
+    "max": 50,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_644",
+    "branchId": "br_udon",
+    "drugId": "drg_037",
+    "min": 3,
+    "max": 8,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_645",
+    "branchId": "br_udon",
+    "drugId": "drg_038",
+    "min": 5,
+    "max": 15,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_646",
+    "branchId": "br_udon",
+    "drugId": "drg_039",
+    "min": 18,
+    "max": 55,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_647",
+    "branchId": "br_udon",
+    "drugId": "drg_040",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_648",
+    "branchId": "br_udon",
+    "drugId": "drg_041",
+    "min": 76,
+    "max": 227,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_649",
+    "branchId": "br_udon",
+    "drugId": "drg_042",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_650",
+    "branchId": "br_udon",
+    "drugId": "drg_043",
+    "min": 67,
+    "max": 202,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_651",
+    "branchId": "br_udon",
+    "drugId": "drg_044",
+    "min": 252,
+    "max": 756,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_652",
+    "branchId": "br_udon",
+    "drugId": "drg_045",
+    "min": 269,
+    "max": 806,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_653",
+    "branchId": "br_udon",
+    "drugId": "drg_046",
+    "min": 202,
+    "max": 605,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_654",
+    "branchId": "br_udon",
+    "drugId": "drg_048",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_655",
+    "branchId": "br_udon",
+    "drugId": "drg_050",
+    "min": 34,
+    "max": 101,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_656",
+    "branchId": "br_udon",
+    "drugId": "drg_051",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_657",
+    "branchId": "br_udon",
+    "drugId": "drg_052",
+    "min": 59,
+    "max": 176,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_658",
+    "branchId": "br_udon",
+    "drugId": "drg_053",
+    "min": 34,
+    "max": 101,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_659",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_001",
+    "min": 336,
+    "max": 1008,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_660",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_002",
+    "min": 101,
+    "max": 302,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_661",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_004",
+    "min": 308,
+    "max": 924,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_662",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_005",
+    "min": 90,
+    "max": 269,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_663",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_006",
+    "min": 7,
+    "max": 20,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_664",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_007",
+    "min": 4,
+    "max": 13,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_665",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_008",
+    "min": 269,
+    "max": 806,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_666",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_009",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_667",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_010",
+    "min": 146,
+    "max": 437,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_668",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_011",
+    "min": 78,
+    "max": 235,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_669",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_012",
+    "min": 67,
+    "max": 202,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_670",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_013",
+    "min": 202,
+    "max": 605,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_671",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_014",
+    "min": 112,
+    "max": 336,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_672",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_016",
+    "min": 224,
+    "max": 672,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_673",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_017",
+    "min": 6,
+    "max": 18,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_674",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_018",
+    "min": 190,
+    "max": 571,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_675",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_019",
+    "min": 78,
+    "max": 235,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_676",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_020",
+    "min": 28,
+    "max": 84,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_677",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_022",
+    "min": 39,
+    "max": 118,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_678",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_023",
+    "min": 213,
+    "max": 638,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_679",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_024",
+    "min": 90,
+    "max": 269,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_680",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_025",
+    "min": 34,
+    "max": 101,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_681",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_026",
+    "min": 123,
+    "max": 370,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_682",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_028",
+    "min": 14,
+    "max": 42,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_683",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_031",
+    "min": 45,
+    "max": 134,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_684",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_032",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_685",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_033",
+    "min": 157,
+    "max": 470,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_686",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_034",
+    "min": 56,
+    "max": 168,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_687",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_035",
+    "min": 11,
+    "max": 34,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_688",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_038",
+    "min": 3,
+    "max": 10,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_689",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_039",
+    "min": 12,
+    "max": 37,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_690",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_040",
+    "min": 112,
+    "max": 336,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_691",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_041",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_692",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_043",
+    "min": 45,
+    "max": 134,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_693",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_044",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_694",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_045",
+    "min": 179,
+    "max": 538,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_695",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_046",
+    "min": 134,
+    "max": 403,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_696",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_049",
+    "min": 8,
+    "max": 25,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_697",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_050",
+    "min": 22,
+    "max": 67,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_698",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_051",
+    "min": 28,
+    "max": 84,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_699",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_052",
+    "min": 39,
+    "max": 118,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_700",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_053",
+    "min": 22,
+    "max": 67,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_701",
+    "branchId": "br_chaiyaphum",
+    "drugId": "drg_054",
+    "min": 17,
+    "max": 50,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_702",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_001",
+    "min": 12192,
+    "max": 40640,
+    "location": "A-01-2"
+  },
+  {
+    "id": "bi_703",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_002",
+    "min": 3658,
+    "max": 12192,
+    "location": "A-02-4"
+  },
+  {
+    "id": "bi_704",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_003",
+    "min": 1110,
+    "max": 3700,
+    "location": "A-03-1"
+  },
+  {
+    "id": "bi_705",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_004",
+    "min": 1829,
+    "max": 6096,
+    "location": "A-04-3"
+  },
+  {
+    "id": "bi_706",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_005",
+    "min": 738,
+    "max": 2460,
+    "location": "A-05-3"
+  },
+  {
+    "id": "bi_707",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_006",
+    "min": 1269,
+    "max": 4230,
+    "location": "A-06-4"
+  },
+  {
+    "id": "bi_708",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_007",
+    "min": 4572,
+    "max": 15240,
+    "location": "A-07-2"
+  },
+  {
+    "id": "bi_709",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_008",
+    "min": 3353,
+    "max": 11176,
+    "location": "A-08-3"
+  },
+  {
+    "id": "bi_710",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_009",
+    "min": 1080,
+    "max": 3600,
+    "location": "A-09-2"
+  },
+  {
+    "id": "bi_711",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_010",
+    "min": 2743,
+    "max": 9144,
+    "location": "A-10-4"
+  },
+  {
+    "id": "bi_712",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_011",
+    "min": 2438,
+    "max": 8128,
+    "location": "B-01-2"
+  },
+  {
+    "id": "bi_713",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_012",
+    "min": 1308,
+    "max": 4360,
+    "location": "B-02-2"
+  },
+  {
+    "id": "bi_714",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_013",
+    "min": 773,
+    "max": 2576,
+    "location": "B-03-4"
+  },
+  {
+    "id": "bi_715",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_014",
+    "min": 191,
+    "max": 635,
+    "location": "B-04-1"
+  },
+  {
+    "id": "bi_716",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_015",
+    "min": 723,
+    "max": 2410,
+    "location": "B-05-3"
+  },
+  {
+    "id": "bi_717",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_016",
+    "min": 3962,
+    "max": 13208,
+    "location": "B-06-2"
+  },
+  {
+    "id": "bi_718",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_017",
+    "min": 2134,
+    "max": 7112,
+    "location": "B-07-4"
+  },
+  {
+    "id": "bi_719",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_018",
+    "min": 848,
+    "max": 2826,
+    "location": "B-08-3"
+  },
+  {
+    "id": "bi_720",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_019",
+    "min": 3658,
+    "max": 12192,
+    "location": "B-09-3"
+  },
+  {
+    "id": "bi_721",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_020",
+    "min": 738,
+    "max": 2460,
+    "location": "B-10-4"
+  },
+  {
+    "id": "bi_722",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_021",
+    "min": 1066,
+    "max": 3552,
+    "location": "C-01-4"
+  },
+  {
+    "id": "bi_723",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_022",
+    "min": 1314,
+    "max": 4380,
+    "location": "C-02-1"
+  },
+  {
+    "id": "bi_724",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_023",
+    "min": 3048,
+    "max": 10160,
+    "location": "C-03-3"
+  },
+  {
+    "id": "bi_725",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_024",
+    "min": 696,
+    "max": 2320,
+    "location": "C-04-2"
+  },
+  {
+    "id": "bi_726",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_025",
+    "min": 749,
+    "max": 2496,
+    "location": "C-05-4"
+  },
+  {
+    "id": "bi_727",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_026",
+    "min": 4267,
+    "max": 14224,
+    "location": "C-06-3"
+  },
+  {
+    "id": "bi_728",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_027",
+    "min": 2743,
+    "max": 9144,
+    "location": "C-07-1"
+  },
+  {
+    "id": "bi_729",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_028",
+    "min": 4572,
+    "max": 15240,
+    "location": "C-08-2"
+  },
+  {
+    "id": "bi_730",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_029",
+    "min": 61,
+    "max": 204,
+    "location": "C-09-2"
+  },
+  {
+    "id": "bi_731",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_030",
+    "min": 3048,
+    "max": 10160,
+    "location": "C-10-1"
+  },
+  {
+    "id": "bi_732",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_031",
+    "min": 2134,
+    "max": 7112,
+    "location": "D-01-2"
+  },
+  {
+    "id": "bi_733",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_032",
+    "min": 2743,
+    "max": 9144,
+    "location": "D-02-4"
+  },
+  {
+    "id": "bi_734",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_033",
+    "min": 702,
+    "max": 2340,
+    "location": "D-03-4"
+  },
+  {
+    "id": "bi_735",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_034",
+    "min": 744,
+    "max": 2480,
+    "location": "D-04-3"
+  },
+  {
+    "id": "bi_736",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_035",
+    "min": 3962,
+    "max": 13208,
+    "location": "D-05-2"
+  },
+  {
+    "id": "bi_737",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_036",
+    "min": 2438,
+    "max": 8128,
+    "location": "D-06-2"
+  },
+  {
+    "id": "bi_738",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_037",
+    "min": 2134,
+    "max": 7112,
+    "location": "D-07-1"
+  },
+  {
+    "id": "bi_739",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_038",
+    "min": 1829,
+    "max": 6096,
+    "location": "D-08-3"
+  },
+  {
+    "id": "bi_740",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_039",
+    "min": 1428,
+    "max": 4760,
+    "location": "D-09-2"
+  },
+  {
+    "id": "bi_741",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_040",
+    "min": 1152,
+    "max": 3840,
+    "location": "D-10-2"
+  },
+  {
+    "id": "bi_742",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_041",
+    "min": 680,
+    "max": 2268,
+    "location": "E-01-2"
+  },
+  {
+    "id": "bi_743",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_042",
+    "min": 495,
+    "max": 1650,
+    "location": "E-02-2"
+  },
+  {
+    "id": "bi_744",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_043",
+    "min": 308,
+    "max": 1026,
+    "location": "E-03-2"
+  },
+  {
+    "id": "bi_745",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_044",
+    "min": 886,
+    "max": 2954,
+    "location": "E-04-1"
+  },
+  {
+    "id": "bi_746",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_045",
+    "min": 432,
+    "max": 1440,
+    "location": "E-05-3"
+  },
+  {
+    "id": "bi_747",
+    "branchId": "br_wn_dc",
+    "drugId": "drg_wn_046",
+    "min": 169,
+    "max": 564,
+    "location": "E-06-3"
+  },
+  {
+    "id": "bi_748",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_001",
+    "min": 728,
+    "max": 2184,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_749",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_002",
+    "min": 218,
+    "max": 655,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_750",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_003",
+    "min": 91,
+    "max": 273,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_751",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_004",
+    "min": 109,
+    "max": 328,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_752",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_005",
+    "min": 55,
+    "max": 164,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_753",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_006",
+    "min": 82,
+    "max": 246,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_754",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_007",
+    "min": 273,
+    "max": 819,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_755",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_008",
+    "min": 200,
+    "max": 601,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_756",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_009",
+    "min": 82,
+    "max": 246,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_757",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_010",
+    "min": 164,
+    "max": 491,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_758",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_011",
+    "min": 146,
+    "max": 437,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_759",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_012",
+    "min": 91,
+    "max": 273,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_760",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_013",
+    "min": 64,
+    "max": 191,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_761",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_015",
+    "min": 46,
+    "max": 137,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_762",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_016",
+    "min": 237,
+    "max": 710,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_763",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_017",
+    "min": 127,
+    "max": 382,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_764",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_019",
+    "min": 218,
+    "max": 655,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_765",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_020",
+    "min": 55,
+    "max": 164,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_766",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_021",
+    "min": 73,
+    "max": 218,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_767",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_022",
+    "min": 91,
+    "max": 273,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_768",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_023",
+    "min": 182,
+    "max": 546,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_769",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_024",
+    "min": 46,
+    "max": 137,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_770",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_025",
+    "min": 55,
+    "max": 164,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_771",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_026",
+    "min": 255,
+    "max": 764,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_772",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_027",
+    "min": 164,
+    "max": 491,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_773",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_028",
+    "min": 273,
+    "max": 819,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_774",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_029",
+    "min": 5,
+    "max": 16,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_775",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_030",
+    "min": 182,
+    "max": 546,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_776",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_031",
+    "min": 127,
+    "max": 382,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_777",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_032",
+    "min": 164,
+    "max": 491,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_778",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_034",
+    "min": 73,
+    "max": 218,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_779",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_035",
+    "min": 237,
+    "max": 710,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_780",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_036",
+    "min": 146,
+    "max": 437,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_781",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_037",
+    "min": 127,
+    "max": 382,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_782",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_038",
+    "min": 109,
+    "max": 328,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_783",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_039",
+    "min": 91,
+    "max": 273,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_784",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_040",
+    "min": 73,
+    "max": 218,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_785",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_042",
+    "min": 46,
+    "max": 137,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_786",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_044",
+    "min": 64,
+    "max": 191,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_787",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_045",
+    "min": 27,
+    "max": 82,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_788",
+    "branchId": "br_wn_siam",
+    "drugId": "drg_wn_046",
+    "min": 14,
+    "max": 41,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_789",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_001",
+    "min": 560,
+    "max": 1680,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_790",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_002",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_791",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_003",
+    "min": 70,
+    "max": 210,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_792",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_004",
+    "min": 84,
+    "max": 252,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_793",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_005",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_794",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_006",
+    "min": 63,
+    "max": 189,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_795",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_007",
+    "min": 210,
+    "max": 630,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_796",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_008",
+    "min": 154,
+    "max": 462,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_797",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_009",
+    "min": 63,
+    "max": 189,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_798",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_010",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_799",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_011",
+    "min": 112,
+    "max": 336,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_800",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_014",
+    "min": 18,
+    "max": 53,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_801",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_015",
+    "min": 35,
+    "max": 105,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_802",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_016",
+    "min": 182,
+    "max": 546,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_803",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_017",
+    "min": 98,
+    "max": 294,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_804",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_019",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_805",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_020",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_806",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_021",
+    "min": 56,
+    "max": 168,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_807",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_022",
+    "min": 70,
+    "max": 210,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_808",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_023",
+    "min": 140,
+    "max": 420,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_809",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_024",
+    "min": 35,
+    "max": 105,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_810",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_025",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_811",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_026",
+    "min": 196,
+    "max": 588,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_812",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_027",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_813",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_028",
+    "min": 210,
+    "max": 630,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_814",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_029",
+    "min": 4,
+    "max": 13,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_815",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_030",
+    "min": 140,
+    "max": 420,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_816",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_031",
+    "min": 98,
+    "max": 294,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_817",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_032",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_818",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_033",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_819",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_035",
+    "min": 182,
+    "max": 546,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_820",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_036",
+    "min": 112,
+    "max": 336,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_821",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_037",
+    "min": 98,
+    "max": 294,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_822",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_038",
+    "min": 84,
+    "max": 252,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_823",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_039",
+    "min": 70,
+    "max": 210,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_824",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_040",
+    "min": 56,
+    "max": 168,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_825",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_041",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_826",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_043",
+    "min": 21,
+    "max": 63,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_827",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_044",
+    "min": 49,
+    "max": 147,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_828",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_045",
+    "min": 21,
+    "max": 63,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_829",
+    "branchId": "br_wn_ari",
+    "drugId": "drg_wn_046",
+    "min": 11,
+    "max": 32,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_830",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_001",
+    "min": 616,
+    "max": 1848,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_831",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_002",
+    "min": 185,
+    "max": 554,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_832",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_003",
+    "min": 77,
+    "max": 231,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_833",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_004",
+    "min": 92,
+    "max": 277,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_834",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_005",
+    "min": 46,
+    "max": 139,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_835",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_006",
+    "min": 69,
+    "max": 208,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_836",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_007",
+    "min": 231,
+    "max": 693,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_837",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_008",
+    "min": 169,
+    "max": 508,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_838",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_009",
+    "min": 69,
+    "max": 208,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_839",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_010",
+    "min": 139,
+    "max": 416,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_840",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_011",
+    "min": 123,
+    "max": 370,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_841",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_012",
+    "min": 77,
+    "max": 231,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_842",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_013",
+    "min": 54,
+    "max": 162,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_843",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_014",
+    "min": 19,
+    "max": 58,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_844",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_015",
+    "min": 39,
+    "max": 116,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_845",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_016",
+    "min": 200,
+    "max": 601,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_846",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_017",
+    "min": 108,
+    "max": 323,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_847",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_018",
+    "min": 69,
+    "max": 208,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_848",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_019",
+    "min": 185,
+    "max": 554,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_849",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_021",
+    "min": 62,
+    "max": 185,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_850",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_022",
+    "min": 77,
+    "max": 231,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_851",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_023",
+    "min": 154,
+    "max": 462,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_852",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_025",
+    "min": 46,
+    "max": 139,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_853",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_026",
+    "min": 216,
+    "max": 647,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_854",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_027",
+    "min": 139,
+    "max": 416,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_855",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_028",
+    "min": 231,
+    "max": 693,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_856",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_029",
+    "min": 5,
+    "max": 14,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_857",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_030",
+    "min": 154,
+    "max": 462,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_858",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_031",
+    "min": 108,
+    "max": 323,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_859",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_032",
+    "min": 139,
+    "max": 416,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_860",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_033",
+    "min": 46,
+    "max": 139,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_861",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_034",
+    "min": 62,
+    "max": 185,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_862",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_035",
+    "min": 200,
+    "max": 601,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_863",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_036",
+    "min": 123,
+    "max": 370,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_864",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_037",
+    "min": 108,
+    "max": 323,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_865",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_038",
+    "min": 92,
+    "max": 277,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_866",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_039",
+    "min": 77,
+    "max": 231,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_867",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_040",
+    "min": 62,
+    "max": 185,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_868",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_042",
+    "min": 39,
+    "max": 116,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_869",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_044",
+    "min": 54,
+    "max": 162,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_870",
+    "branchId": "br_wn_thonglor",
+    "drugId": "drg_wn_045",
+    "min": 23,
+    "max": 69,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_871",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_001",
+    "min": 504,
+    "max": 1512,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_872",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_002",
+    "min": 151,
+    "max": 454,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_873",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_003",
+    "min": 63,
+    "max": 189,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_874",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_004",
+    "min": 76,
+    "max": 227,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_875",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_005",
+    "min": 38,
+    "max": 113,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_876",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_006",
+    "min": 57,
+    "max": 170,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_877",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_007",
+    "min": 189,
+    "max": 567,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_878",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_008",
+    "min": 139,
+    "max": 416,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_879",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_009",
+    "min": 57,
+    "max": 170,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_880",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_010",
+    "min": 113,
+    "max": 340,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_881",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_011",
+    "min": 101,
+    "max": 302,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_882",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_012",
+    "min": 63,
+    "max": 189,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_883",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_013",
+    "min": 44,
+    "max": 132,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_884",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_015",
+    "min": 32,
+    "max": 95,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_885",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_016",
+    "min": 164,
+    "max": 491,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_886",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_017",
+    "min": 88,
+    "max": 265,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_887",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_019",
+    "min": 151,
+    "max": 454,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_888",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_020",
+    "min": 38,
+    "max": 113,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_889",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_023",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_890",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_024",
+    "min": 32,
+    "max": 95,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_891",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_025",
+    "min": 38,
+    "max": 113,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_892",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_026",
+    "min": 176,
+    "max": 529,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_893",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_027",
+    "min": 113,
+    "max": 340,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_894",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_028",
+    "min": 189,
+    "max": 567,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_895",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_030",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_896",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_031",
+    "min": 88,
+    "max": 265,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_897",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_032",
+    "min": 113,
+    "max": 340,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_898",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_033",
+    "min": 38,
+    "max": 113,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_899",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_034",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_900",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_035",
+    "min": 164,
+    "max": 491,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_901",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_036",
+    "min": 101,
+    "max": 302,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_902",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_037",
+    "min": 88,
+    "max": 265,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_903",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_038",
+    "min": 76,
+    "max": 227,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_904",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_039",
+    "min": 63,
+    "max": 189,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_905",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_040",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_906",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_041",
+    "min": 38,
+    "max": 113,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_907",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_044",
+    "min": 44,
+    "max": 132,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_908",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_045",
+    "min": 19,
+    "max": 57,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_909",
+    "branchId": "br_wn_ngamwong",
+    "drugId": "drg_wn_046",
+    "min": 9,
+    "max": 28,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_910",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_001",
+    "min": 448,
+    "max": 1344,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_911",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_002",
+    "min": 134,
+    "max": 403,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_912",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_004",
+    "min": 67,
+    "max": 202,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_913",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_006",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_914",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_007",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_915",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_008",
+    "min": 123,
+    "max": 370,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_916",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_009",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_917",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_010",
+    "min": 101,
+    "max": 302,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_918",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_011",
+    "min": 90,
+    "max": 269,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_919",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_015",
+    "min": 28,
+    "max": 84,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_920",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_016",
+    "min": 146,
+    "max": 437,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_921",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_017",
+    "min": 78,
+    "max": 235,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_922",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_018",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_923",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_019",
+    "min": 134,
+    "max": 403,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_924",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_020",
+    "min": 34,
+    "max": 101,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_925",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_021",
+    "min": 45,
+    "max": 134,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_926",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_022",
+    "min": 56,
+    "max": 168,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_927",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_023",
+    "min": 112,
+    "max": 336,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_928",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_024",
+    "min": 28,
+    "max": 84,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_929",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_025",
+    "min": 34,
+    "max": 101,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_930",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_026",
+    "min": 157,
+    "max": 470,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_931",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_027",
+    "min": 101,
+    "max": 302,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_932",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_028",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_933",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_029",
+    "min": 3,
+    "max": 10,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_934",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_030",
+    "min": 112,
+    "max": 336,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_935",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_031",
+    "min": 78,
+    "max": 235,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_936",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_032",
+    "min": 101,
+    "max": 302,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_937",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_033",
+    "min": 34,
+    "max": 101,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_938",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_035",
+    "min": 146,
+    "max": 437,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_939",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_036",
+    "min": 90,
+    "max": 269,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_940",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_037",
+    "min": 78,
+    "max": 235,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_941",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_038",
+    "min": 67,
+    "max": 202,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_942",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_039",
+    "min": 56,
+    "max": 168,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_943",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_040",
+    "min": 45,
+    "max": 134,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_944",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_041",
+    "min": 34,
+    "max": 101,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_945",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_043",
+    "min": 17,
+    "max": 50,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_946",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_045",
+    "min": 17,
+    "max": 50,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_947",
+    "branchId": "br_wn_bangkae",
+    "drugId": "drg_wn_046",
+    "min": 8,
+    "max": 25,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_948",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_001",
+    "min": 392,
+    "max": 1176,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_949",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_002",
+    "min": 118,
+    "max": 353,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_950",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_003",
+    "min": 49,
+    "max": 147,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_951",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_004",
+    "min": 59,
+    "max": 176,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_952",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_005",
+    "min": 29,
+    "max": 88,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_953",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_006",
+    "min": 44,
+    "max": 132,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_954",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_007",
+    "min": 147,
+    "max": 441,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_955",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_008",
+    "min": 108,
+    "max": 323,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_956",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_009",
+    "min": 44,
+    "max": 132,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_957",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_010",
+    "min": 88,
+    "max": 265,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_958",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_011",
+    "min": 78,
+    "max": 235,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_959",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_012",
+    "min": 49,
+    "max": 147,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_960",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_013",
+    "min": 34,
+    "max": 103,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_961",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_014",
+    "min": 12,
+    "max": 37,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_962",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_015",
+    "min": 25,
+    "max": 74,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_963",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_016",
+    "min": 127,
+    "max": 382,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_964",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_017",
+    "min": 69,
+    "max": 206,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_965",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_019",
+    "min": 118,
+    "max": 353,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_966",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_022",
+    "min": 49,
+    "max": 147,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_967",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_023",
+    "min": 98,
+    "max": 294,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_968",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_024",
+    "min": 25,
+    "max": 74,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_969",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_025",
+    "min": 29,
+    "max": 88,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_970",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_026",
+    "min": 137,
+    "max": 412,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_971",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_027",
+    "min": 88,
+    "max": 265,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_972",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_028",
+    "min": 147,
+    "max": 441,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_973",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_030",
+    "min": 98,
+    "max": 294,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_974",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_031",
+    "min": 69,
+    "max": 206,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_975",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_032",
+    "min": 88,
+    "max": 265,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_976",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_033",
+    "min": 29,
+    "max": 88,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_977",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_034",
+    "min": 39,
+    "max": 118,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_978",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_035",
+    "min": 127,
+    "max": 382,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_979",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_036",
+    "min": 78,
+    "max": 235,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_980",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_037",
+    "min": 69,
+    "max": 206,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_981",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_038",
+    "min": 59,
+    "max": 176,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_982",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_039",
+    "min": 49,
+    "max": 147,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_983",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_041",
+    "min": 29,
+    "max": 88,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_984",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_042",
+    "min": 25,
+    "max": 74,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_985",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_043",
+    "min": 15,
+    "max": 44,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_986",
+    "branchId": "br_wn_rangsit",
+    "drugId": "drg_wn_046",
+    "min": 7,
+    "max": 22,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_987",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_001",
+    "min": 672,
+    "max": 2016,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_988",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_002",
+    "min": 202,
+    "max": 605,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_989",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_004",
+    "min": 101,
+    "max": 302,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_990",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_005",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_991",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_006",
+    "min": 76,
+    "max": 227,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_992",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_007",
+    "min": 252,
+    "max": 756,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_993",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_008",
+    "min": 185,
+    "max": 554,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_994",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_009",
+    "min": 76,
+    "max": 227,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_995",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_010",
+    "min": 151,
+    "max": 454,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_996",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_011",
+    "min": 134,
+    "max": 403,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_997",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_012",
+    "min": 84,
+    "max": 252,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_998",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_013",
+    "min": 59,
+    "max": 176,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_999",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_014",
+    "min": 21,
+    "max": 63,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_1000",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_015",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_1001",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_016",
+    "min": 218,
+    "max": 655,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_1002",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_017",
+    "min": 118,
+    "max": 353,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_1003",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_018",
+    "min": 76,
+    "max": 227,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_1004",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_019",
+    "min": 202,
+    "max": 605,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_1005",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_020",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_1006",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_021",
+    "min": 67,
+    "max": 202,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_1007",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_022",
+    "min": 84,
+    "max": 252,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_1008",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_023",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_1009",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_024",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_1010",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_025",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_1011",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_026",
+    "min": 235,
+    "max": 706,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_1012",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_027",
+    "min": 151,
+    "max": 454,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_1013",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_028",
+    "min": 252,
+    "max": 756,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_1014",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_029",
+    "min": 5,
+    "max": 15,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_1015",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_030",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_1016",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_031",
+    "min": 118,
+    "max": 353,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_1017",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_032",
+    "min": 151,
+    "max": 454,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_1018",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_033",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_1019",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_034",
+    "min": 67,
+    "max": 202,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_1020",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_035",
+    "min": 218,
+    "max": 655,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_1021",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_036",
+    "min": 134,
+    "max": 403,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_1022",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_037",
+    "min": 118,
+    "max": 353,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_1023",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_038",
+    "min": 101,
+    "max": 302,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_1024",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_039",
+    "min": 84,
+    "max": 252,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_1025",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_040",
+    "min": 67,
+    "max": 202,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_1026",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_041",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_1027",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_042",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_1028",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_043",
+    "min": 25,
+    "max": 76,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_1029",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_044",
+    "min": 59,
+    "max": 176,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_1030",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_045",
+    "min": 25,
+    "max": 76,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_1031",
+    "branchId": "br_wn_silom",
+    "drugId": "drg_wn_046",
+    "min": 13,
+    "max": 38,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_1032",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_001",
+    "min": 560,
+    "max": 1680,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_1033",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_002",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_1034",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_003",
+    "min": 70,
+    "max": 210,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_1035",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_004",
+    "min": 84,
+    "max": 252,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_1036",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_006",
+    "min": 63,
+    "max": 189,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_1037",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_007",
+    "min": 210,
+    "max": 630,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_1038",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_008",
+    "min": 154,
+    "max": 462,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_1039",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_010",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_1040",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_011",
+    "min": 112,
+    "max": 336,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_1041",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_012",
+    "min": 70,
+    "max": 210,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_1042",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_013",
+    "min": 49,
+    "max": 147,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_1043",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_014",
+    "min": 18,
+    "max": 53,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_1044",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_015",
+    "min": 35,
+    "max": 105,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_1045",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_016",
+    "min": 182,
+    "max": 546,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_1046",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_017",
+    "min": 98,
+    "max": 294,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_1047",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_018",
+    "min": 63,
+    "max": 189,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_1048",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_019",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_1049",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_020",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_1050",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_021",
+    "min": 56,
+    "max": 168,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_1051",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_022",
+    "min": 70,
+    "max": 210,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_1052",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_023",
+    "min": 140,
+    "max": 420,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_1053",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_024",
+    "min": 35,
+    "max": 105,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_1054",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_025",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_1055",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_026",
+    "min": 196,
+    "max": 588,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_1056",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_027",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_1057",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_028",
+    "min": 210,
+    "max": 630,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_1058",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_030",
+    "min": 140,
+    "max": 420,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_1059",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_031",
+    "min": 98,
+    "max": 294,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_1060",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_032",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_1061",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_033",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_1062",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_034",
+    "min": 56,
+    "max": 168,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_1063",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_035",
+    "min": 182,
+    "max": 546,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_1064",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_036",
+    "min": 112,
+    "max": 336,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_1065",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_037",
+    "min": 98,
+    "max": 294,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_1066",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_038",
+    "min": 84,
+    "max": 252,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_1067",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_039",
+    "min": 70,
+    "max": 210,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_1068",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_040",
+    "min": 56,
+    "max": 168,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_1069",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_041",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_1070",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_042",
+    "min": 35,
+    "max": 105,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_1071",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_043",
+    "min": 21,
+    "max": 63,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_1072",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_044",
+    "min": 49,
+    "max": 147,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_1073",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_045",
+    "min": 21,
+    "max": 63,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_1074",
+    "branchId": "br_wn_ladprao",
+    "drugId": "drg_wn_046",
+    "min": 11,
+    "max": 32,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_1075",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_001",
+    "min": 448,
+    "max": 1344,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_1076",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_002",
+    "min": 134,
+    "max": 403,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_1077",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_004",
+    "min": 67,
+    "max": 202,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_1078",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_005",
+    "min": 34,
+    "max": 101,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_1079",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_006",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_1080",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_007",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_1081",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_008",
+    "min": 123,
+    "max": 370,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_1082",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_009",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_1083",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_010",
+    "min": 101,
+    "max": 302,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_1084",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_011",
+    "min": 90,
+    "max": 269,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_1085",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_012",
+    "min": 56,
+    "max": 168,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_1086",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_013",
+    "min": 39,
+    "max": 118,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_1087",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_015",
+    "min": 28,
+    "max": 84,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_1088",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_016",
+    "min": 146,
+    "max": 437,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_1089",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_017",
+    "min": 78,
+    "max": 235,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_1090",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_018",
+    "min": 50,
+    "max": 151,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_1091",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_019",
+    "min": 134,
+    "max": 403,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_1092",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_020",
+    "min": 34,
+    "max": 101,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_1093",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_021",
+    "min": 45,
+    "max": 134,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_1094",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_022",
+    "min": 56,
+    "max": 168,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_1095",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_023",
+    "min": 112,
+    "max": 336,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_1096",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_024",
+    "min": 28,
+    "max": 84,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_1097",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_025",
+    "min": 34,
+    "max": 101,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_1098",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_026",
+    "min": 157,
+    "max": 470,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_1099",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_027",
+    "min": 101,
+    "max": 302,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_1100",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_028",
+    "min": 168,
+    "max": 504,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_1101",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_029",
+    "min": 3,
+    "max": 10,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_1102",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_030",
+    "min": 112,
+    "max": 336,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_1103",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_031",
+    "min": 78,
+    "max": 235,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_1104",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_032",
+    "min": 101,
+    "max": 302,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_1105",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_034",
+    "min": 45,
+    "max": 134,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_1106",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_035",
+    "min": 146,
+    "max": 437,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_1107",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_036",
+    "min": 90,
+    "max": 269,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_1108",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_037",
+    "min": 78,
+    "max": 235,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_1109",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_038",
+    "min": 67,
+    "max": 202,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_1110",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_040",
+    "min": 45,
+    "max": 134,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_1111",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_041",
+    "min": 34,
+    "max": 101,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_1112",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_043",
+    "min": 17,
+    "max": 50,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_1113",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_044",
+    "min": 39,
+    "max": 118,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_1114",
+    "branchId": "br_wn_onnut",
+    "drugId": "drg_wn_045",
+    "min": 17,
+    "max": 50,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_1115",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_001",
+    "min": 532,
+    "max": 1596,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_1116",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_002",
+    "min": 160,
+    "max": 479,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_1117",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_003",
+    "min": 67,
+    "max": 200,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_1118",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_004",
+    "min": 80,
+    "max": 239,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_1119",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_005",
+    "min": 40,
+    "max": 120,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_1120",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_007",
+    "min": 200,
+    "max": 599,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_1121",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_008",
+    "min": 146,
+    "max": 439,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_1122",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_010",
+    "min": 120,
+    "max": 359,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_1123",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_011",
+    "min": 106,
+    "max": 319,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_1124",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_012",
+    "min": 67,
+    "max": 200,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_1125",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_015",
+    "min": 33,
+    "max": 100,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_1126",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_016",
+    "min": 173,
+    "max": 519,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_1127",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_017",
+    "min": 93,
+    "max": 279,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_1128",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_019",
+    "min": 160,
+    "max": 479,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_1129",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_020",
+    "min": 40,
+    "max": 120,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_1130",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_021",
+    "min": 53,
+    "max": 160,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_1131",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_022",
+    "min": 67,
+    "max": 200,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_1132",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_023",
+    "min": 133,
+    "max": 399,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_1133",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_024",
+    "min": 33,
+    "max": 100,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_1134",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_025",
+    "min": 40,
+    "max": 120,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_1135",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_026",
+    "min": 186,
+    "max": 559,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_1136",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_027",
+    "min": 120,
+    "max": 359,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_1137",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_028",
+    "min": 200,
+    "max": 599,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_1138",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_029",
+    "min": 4,
+    "max": 12,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_1139",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_030",
+    "min": 133,
+    "max": 399,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_1140",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_031",
+    "min": 93,
+    "max": 279,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_1141",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_032",
+    "min": 120,
+    "max": 359,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_1142",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_033",
+    "min": 40,
+    "max": 120,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_1143",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_035",
+    "min": 173,
+    "max": 519,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_1144",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_036",
+    "min": 106,
+    "max": 319,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_1145",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_037",
+    "min": 93,
+    "max": 279,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_1146",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_038",
+    "min": 80,
+    "max": 239,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_1147",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_039",
+    "min": 67,
+    "max": 200,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_1148",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_040",
+    "min": 53,
+    "max": 160,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_1149",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_041",
+    "min": 40,
+    "max": 120,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_1150",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_043",
+    "min": 20,
+    "max": 60,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_1151",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_044",
+    "min": 47,
+    "max": 140,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_1152",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_045",
+    "min": 20,
+    "max": 60,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_1153",
+    "branchId": "br_wn_ratchada",
+    "drugId": "drg_wn_046",
+    "min": 10,
+    "max": 30,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_1154",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_001",
+    "min": 476,
+    "max": 1428,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_1155",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_002",
+    "min": 143,
+    "max": 428,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_1156",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_003",
+    "min": 60,
+    "max": 179,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_1157",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_004",
+    "min": 71,
+    "max": 214,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_1158",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_005",
+    "min": 36,
+    "max": 107,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_1159",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_006",
+    "min": 54,
+    "max": 161,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_1160",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_007",
+    "min": 179,
+    "max": 536,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_1161",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_008",
+    "min": 131,
+    "max": 393,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_1162",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_009",
+    "min": 54,
+    "max": 161,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_1163",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_010",
+    "min": 107,
+    "max": 321,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_1164",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_011",
+    "min": 95,
+    "max": 286,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_1165",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_012",
+    "min": 60,
+    "max": 179,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_1166",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_013",
+    "min": 42,
+    "max": 125,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_1167",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_015",
+    "min": 30,
+    "max": 89,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_1168",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_016",
+    "min": 155,
+    "max": 464,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_1169",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_017",
+    "min": 83,
+    "max": 250,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_1170",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_018",
+    "min": 54,
+    "max": 161,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_1171",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_019",
+    "min": 143,
+    "max": 428,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_1172",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_020",
+    "min": 36,
+    "max": 107,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_1173",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_021",
+    "min": 48,
+    "max": 143,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_1174",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_023",
+    "min": 119,
+    "max": 357,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_1175",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_024",
+    "min": 30,
+    "max": 89,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_1176",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_026",
+    "min": 167,
+    "max": 500,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_1177",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_027",
+    "min": 107,
+    "max": 321,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_1178",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_028",
+    "min": 179,
+    "max": 536,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_1179",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_030",
+    "min": 119,
+    "max": 357,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_1180",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_031",
+    "min": 83,
+    "max": 250,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_1181",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_032",
+    "min": 107,
+    "max": 321,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_1182",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_035",
+    "min": 155,
+    "max": 464,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_1183",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_036",
+    "min": 95,
+    "max": 286,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_1184",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_037",
+    "min": 83,
+    "max": 250,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_1185",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_038",
+    "min": 71,
+    "max": 214,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_1186",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_039",
+    "min": 60,
+    "max": 179,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_1187",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_040",
+    "min": 48,
+    "max": 143,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_1188",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_042",
+    "min": 30,
+    "max": 89,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_1189",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_044",
+    "min": 42,
+    "max": 125,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_1190",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_045",
+    "min": 18,
+    "max": 54,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_1191",
+    "branchId": "br_wn_pinklao",
+    "drugId": "drg_wn_046",
+    "min": 9,
+    "max": 27,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_1192",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_001",
+    "min": 364,
+    "max": 1092,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_1193",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_002",
+    "min": 109,
+    "max": 328,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_1194",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_004",
+    "min": 55,
+    "max": 164,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_1195",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_006",
+    "min": 41,
+    "max": 123,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_1196",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_007",
+    "min": 137,
+    "max": 410,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_1197",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_008",
+    "min": 100,
+    "max": 300,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_1198",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_009",
+    "min": 41,
+    "max": 123,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_1199",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_010",
+    "min": 82,
+    "max": 246,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_1200",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_011",
+    "min": 73,
+    "max": 218,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_1201",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_012",
+    "min": 46,
+    "max": 137,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_1202",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_013",
+    "min": 32,
+    "max": 96,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_1203",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_014",
+    "min": 11,
+    "max": 34,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_1204",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_016",
+    "min": 118,
+    "max": 355,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_1205",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_017",
+    "min": 64,
+    "max": 191,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_1206",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_018",
+    "min": 41,
+    "max": 123,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_1207",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_019",
+    "min": 109,
+    "max": 328,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_1208",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_021",
+    "min": 36,
+    "max": 109,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_1209",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_022",
+    "min": 46,
+    "max": 137,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_1210",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_023",
+    "min": 91,
+    "max": 273,
+    "location": "ช่อง 13"
+  },
+  {
+    "id": "bi_1211",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_024",
+    "min": 23,
+    "max": 68,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_1212",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_025",
+    "min": 27,
+    "max": 82,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_1213",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_026",
+    "min": 127,
+    "max": 382,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_1214",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_027",
+    "min": 82,
+    "max": 246,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_1215",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_028",
+    "min": 137,
+    "max": 410,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_1216",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_029",
+    "min": 3,
+    "max": 8,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_1217",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_030",
+    "min": 91,
+    "max": 273,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_1218",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_031",
+    "min": 64,
+    "max": 191,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_1219",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_032",
+    "min": 82,
+    "max": 246,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_1220",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_033",
+    "min": 27,
+    "max": 82,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_1221",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_035",
+    "min": 118,
+    "max": 355,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_1222",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_036",
+    "min": 73,
+    "max": 218,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_1223",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_037",
+    "min": 64,
+    "max": 191,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_1224",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_038",
+    "min": 55,
+    "max": 164,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_1225",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_039",
+    "min": 46,
+    "max": 137,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_1226",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_040",
+    "min": 36,
+    "max": 109,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_1227",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_041",
+    "min": 27,
+    "max": 82,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_1228",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_042",
+    "min": 23,
+    "max": 68,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_1229",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_043",
+    "min": 14,
+    "max": 41,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_1230",
+    "branchId": "br_wn_minburi",
+    "drugId": "drg_wn_045",
+    "min": 14,
+    "max": 41,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_1231",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_001",
+    "min": 420,
+    "max": 1260,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_1232",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_002",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_1233",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_003",
+    "min": 53,
+    "max": 158,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_1234",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_004",
+    "min": 63,
+    "max": 189,
+    "location": "ช่อง 8"
+  },
+  {
+    "id": "bi_1235",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_005",
+    "min": 32,
+    "max": 95,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_1236",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_006",
+    "min": 47,
+    "max": 142,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_1237",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_007",
+    "min": 158,
+    "max": 473,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_1238",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_008",
+    "min": 116,
+    "max": 347,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_1239",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_010",
+    "min": 95,
+    "max": 284,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_1240",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_011",
+    "min": 84,
+    "max": 252,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_1241",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_012",
+    "min": 53,
+    "max": 158,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_1242",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_015",
+    "min": 26,
+    "max": 79,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_1243",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_016",
+    "min": 137,
+    "max": 410,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_1244",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_017",
+    "min": 74,
+    "max": 221,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_1245",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_018",
+    "min": 47,
+    "max": 142,
+    "location": "ช่อง 3"
+  },
+  {
+    "id": "bi_1246",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_019",
+    "min": 126,
+    "max": 378,
+    "location": "ช่อง 14"
+  },
+  {
+    "id": "bi_1247",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_020",
+    "min": 32,
+    "max": 95,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_1248",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_021",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_1249",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_022",
+    "min": 53,
+    "max": 158,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_1250",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_023",
+    "min": 105,
+    "max": 315,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_1251",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_024",
+    "min": 26,
+    "max": 79,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_1252",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_026",
+    "min": 147,
+    "max": 441,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_1253",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_027",
+    "min": 95,
+    "max": 284,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_1254",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_028",
+    "min": 158,
+    "max": 473,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_1255",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_030",
+    "min": 105,
+    "max": 315,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_1256",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_031",
+    "min": 74,
+    "max": 221,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_1257",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_032",
+    "min": 95,
+    "max": 284,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_1258",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_033",
+    "min": 32,
+    "max": 95,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_1259",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_034",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_1260",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_035",
+    "min": 137,
+    "max": 410,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_1261",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_036",
+    "min": 84,
+    "max": 252,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_1262",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_037",
+    "min": 74,
+    "max": 221,
+    "location": "ช่อง 25"
+  },
+  {
+    "id": "bi_1263",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_038",
+    "min": 63,
+    "max": 189,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_1264",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_039",
+    "min": 53,
+    "max": 158,
+    "location": "ช่อง 2"
+  },
+  {
+    "id": "bi_1265",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_040",
+    "min": 42,
+    "max": 126,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_1266",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_041",
+    "min": 32,
+    "max": 95,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_1267",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_042",
+    "min": 26,
+    "max": 79,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_1268",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_043",
+    "min": 16,
+    "max": 47,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_1269",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_044",
+    "min": 37,
+    "max": 110,
+    "location": "ช่อง 19"
+  },
+  {
+    "id": "bi_1270",
+    "branchId": "br_wn_pakkret",
+    "drugId": "drg_wn_045",
+    "min": 16,
+    "max": 47,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_1271",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_001",
+    "min": 392,
+    "max": 1176,
+    "location": "ช่อง 16"
+  },
+  {
+    "id": "bi_1272",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_002",
+    "min": 118,
+    "max": 353,
+    "location": "ช่อง 21"
+  },
+  {
+    "id": "bi_1273",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_003",
+    "min": 49,
+    "max": 147,
+    "location": "ช่อง 7"
+  },
+  {
+    "id": "bi_1274",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_004",
+    "min": 59,
+    "max": 176,
+    "location": "ช่อง 30"
+  },
+  {
+    "id": "bi_1275",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_005",
+    "min": 29,
+    "max": 88,
+    "location": "ช่อง 17"
+  },
+  {
+    "id": "bi_1276",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_006",
+    "min": 44,
+    "max": 132,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_1277",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_007",
+    "min": 147,
+    "max": 441,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_1278",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_008",
+    "min": 108,
+    "max": 323,
+    "location": "ช่อง 27"
+  },
+  {
+    "id": "bi_1279",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_009",
+    "min": 44,
+    "max": 132,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_1280",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_010",
+    "min": 88,
+    "max": 265,
+    "location": "ช่อง 23"
+  },
+  {
+    "id": "bi_1281",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_011",
+    "min": 78,
+    "max": 235,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_1282",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_012",
+    "min": 49,
+    "max": 147,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_1283",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_013",
+    "min": 34,
+    "max": 103,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_1284",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_014",
+    "min": 12,
+    "max": 37,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_1285",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_015",
+    "min": 25,
+    "max": 74,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_1286",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_016",
+    "min": 127,
+    "max": 382,
+    "location": "ช่อง 29"
+  },
+  {
+    "id": "bi_1287",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_017",
+    "min": 69,
+    "max": 206,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_1288",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_018",
+    "min": 44,
+    "max": 132,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_1289",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_019",
+    "min": 118,
+    "max": 353,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_1290",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_020",
+    "min": 29,
+    "max": 88,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_1291",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_021",
+    "min": 39,
+    "max": 118,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_1292",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_022",
+    "min": 49,
+    "max": 147,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_1293",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_023",
+    "min": 98,
+    "max": 294,
+    "location": "ช่อง 26"
+  },
+  {
+    "id": "bi_1294",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_024",
+    "min": 25,
+    "max": 74,
+    "location": "ช่อง 28"
+  },
+  {
+    "id": "bi_1295",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_026",
+    "min": 137,
+    "max": 412,
+    "location": "ช่อง 1"
+  },
+  {
+    "id": "bi_1296",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_027",
+    "min": 88,
+    "max": 265,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_1297",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_028",
+    "min": 147,
+    "max": 441,
+    "location": "ช่อง 24"
+  },
+  {
+    "id": "bi_1298",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_029",
+    "min": 3,
+    "max": 9,
+    "location": "ช่อง 9"
+  },
+  {
+    "id": "bi_1299",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_030",
+    "min": 98,
+    "max": 294,
+    "location": "ช่อง 15"
+  },
+  {
+    "id": "bi_1300",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_031",
+    "min": 69,
+    "max": 206,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_1301",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_032",
+    "min": 88,
+    "max": 265,
+    "location": "ช่อง 20"
+  },
+  {
+    "id": "bi_1302",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_033",
+    "min": 29,
+    "max": 88,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_1303",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_035",
+    "min": 127,
+    "max": 382,
+    "location": "ช่อง 5"
+  },
+  {
+    "id": "bi_1304",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_036",
+    "min": 78,
+    "max": 235,
+    "location": "ช่อง 10"
+  },
+  {
+    "id": "bi_1305",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_037",
+    "min": 69,
+    "max": 206,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_1306",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_038",
+    "min": 59,
+    "max": 176,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_1307",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_039",
+    "min": 49,
+    "max": 147,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_1308",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_040",
+    "min": 39,
+    "max": 118,
+    "location": "ช่อง 18"
+  },
+  {
+    "id": "bi_1309",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_041",
+    "min": 29,
+    "max": 88,
+    "location": "ช่อง 12"
+  },
+  {
+    "id": "bi_1310",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_042",
+    "min": 25,
+    "max": 74,
+    "location": "ช่อง 22"
+  },
+  {
+    "id": "bi_1311",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_043",
+    "min": 15,
+    "max": 44,
+    "location": "ช่อง 4"
+  },
+  {
+    "id": "bi_1312",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_044",
+    "min": 34,
+    "max": 103,
+    "location": "ช่อง 11"
+  },
+  {
+    "id": "bi_1313",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_045",
+    "min": 15,
+    "max": 44,
+    "location": "ช่อง 6"
+  },
+  {
+    "id": "bi_1314",
+    "branchId": "br_wn_samutprakan",
+    "drugId": "drg_wn_046",
+    "min": 7,
+    "max": 22,
+    "location": "ช่อง 9"
+  }
+]

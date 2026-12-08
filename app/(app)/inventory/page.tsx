@@ -6,14 +6,18 @@ import { useMemo, useState } from "react"
 import {
   AlertTriangle,
   ArrowDownToLine,
+  ArrowRight,
   Boxes,
   CalendarClock,
+  Check,
   CircleDollarSign,
   FilterX,
   MapPin,
+  Minus,
   MoreHorizontal,
   PackageOpen,
   PackageSearch,
+  Plus,
   Search,
   SlidersHorizontal,
   Trash,
@@ -26,7 +30,6 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { TablePagination } from "@/components/app/table-pagination"
@@ -523,104 +526,227 @@ function ReceiveDialog({ branchId, initialDrugId, onClose }: { branchId: string;
   )
 }
 
+const ADJUST_MODES = [
+  { v: "minus", label: "ปรับลด", hint: "นับได้น้อยกว่า", icon: Minus, reasons: ["นับสต็อกประจำเดือน", "ยาสูญหาย", "บันทึกผิดพลาด"] },
+  { v: "plus", label: "ปรับเพิ่ม", hint: "นับได้มากกว่า", icon: Plus, reasons: ["นับสต็อกประจำเดือน", "พบยาเพิ่ม", "บันทึกผิดพลาด"] },
+  { v: "dispose", label: "ตัดจำหน่าย", hint: "หมดอายุ / ชำรุด", icon: Trash, reasons: ["ยาหมดอายุ ส่งทำลาย", "ยาชำรุด / เสื่อมสภาพ", "บรรจุภัณฑ์เสียหาย"] },
+] as const
+type AdjustMode = (typeof ADJUST_MODES)[number]["v"]
+
+function expiryTone(d: number) {
+  if (d < 0) return { text: "หมดอายุแล้ว", cls: "bg-rose-50 text-rose-700 ring-rose-200" }
+  if (d <= 90) return { text: `อีก ${num(d)} วัน`, cls: "bg-amber-50 text-amber-700 ring-amber-200" }
+  return { text: `อีก ${num(d)} วัน`, cls: "bg-muted text-muted-foreground ring-border" }
+}
+
 function AdjustDialog({ row, onClose }: { row: StockRow; onClose: () => void }) {
   const commit = useDB((s) => s.commit)
   const { user } = useCurrent()
+  const unit = row.drug.unit
   const [lotId, setLotId] = useState(row.lots[0]?.id ?? "")
-  const [mode, setMode] = useState<"minus" | "plus" | "dispose">(row.lots[0] && daysUntil(row.lots[0].expiryDate) < 0 ? "dispose" : "minus")
+  const [mode, setMode] = useState<AdjustMode>(row.lots[0] && daysUntil(row.lots[0].expiryDate) < 0 ? "dispose" : "minus")
   const [qty, setQty] = useState("")
   const [note, setNote] = useState("")
   const lot = row.lots.find((l) => l.id === lotId)
   const n = Math.round(Number(qty))
-  const tooMuch = mode !== "plus" && lot && n > lot.qty
-  const valid = lot && n > 0 && !tooMuch && note.trim().length > 0
+  const hasQty = Number.isFinite(n) && n > 0
+  const tooMuch = mode !== "plus" && !!lot && n > lot.qty
+  const valid = !!lot && hasQty && !tooMuch && note.trim().length > 0
+  const after = lot ? lot.qty + (mode === "plus" ? n : -n) : 0
+  const isDispose = mode === "dispose"
+  const current = ADJUST_MODES.find((m) => m.v === mode)!
+  const single = row.lots.length === 1
 
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="sm:max-w-3xl">
-        <DialogHeader>
-          <DialogTitle>ปรับยอด / ตัดจำหน่าย</DialogTitle>
-          <DialogDescription>
-            {row.drug.genericName} {row.drug.strength} · คงเหลือ {num(row.qty)} {row.drug.unit}
-          </DialogDescription>
+      <DialogContent className="gap-5 sm:max-w-xl">
+        <DialogHeader className="flex-row items-center gap-3 pr-8">
+          <DrugImage drug={row.drug} variant="thumb" className="size-11 shrink-0" />
+          <div className="grid min-w-0 gap-1">
+            <DialogTitle>ปรับยอด / ตัดจำหน่าย</DialogTitle>
+            <DialogDescription className="truncate">
+              {row.drug.genericName} {row.drug.strength}
+            </DialogDescription>
+          </div>
+          <div className="ml-auto shrink-0 text-right">
+            <div className="text-[11px] text-muted-foreground">คงเหลือรวม</div>
+            <div className="num text-base font-semibold leading-tight">
+              {num(row.qty)} <span className="text-xs font-normal text-muted-foreground">{unit}</span>
+            </div>
+          </div>
         </DialogHeader>
-        <div className="grid gap-4 md:grid-cols-2 md:gap-5">
-          <div className="grid content-start gap-1.5">
-            <Label>เลือกล็อต</Label>
-            <div className="grid max-h-48 content-start gap-1.5 overflow-auto md:max-h-80">
-              {row.lots.map((l) => {
-                const d = daysUntil(l.expiryDate)
-                return (
-                  <button
-                    key={l.id}
-                    type="button"
-                    onClick={() => setLotId(l.id)}
-                    className={cn("flex items-center justify-between rounded-lg px-3 py-2 text-left text-sm ring-1 transition", lotId === l.id ? "bg-primary/5 ring-primary" : "ring-border hover:bg-muted/50")}
-                  >
-                    <span className="font-mono">{l.lotNo}</span>
-                    <span className={cn("text-xs", d < 0 ? "text-rose-600" : "text-muted-foreground")}>
-                      หมดอายุ {dateShort(l.expiryDate)} {d < 0 && "(หมดอายุ)"}
-                    </span>
-                    <span className="num font-medium">{num(l.qty)}</span>
-                  </button>
-                )
-              })}
-            </div>
+
+        {/* Lot */}
+        <section className="grid gap-2">
+          <div className="flex items-baseline justify-between">
+            <Label>{single ? "ล็อต" : "เลือกล็อต"}</Label>
+            <span className="text-xs text-muted-foreground">{num(row.lots.length)} ล็อต</span>
           </div>
-          <div className="grid content-start gap-4">
-            <RadioGroup value={mode} onValueChange={(v) => setMode(v as typeof mode)} className="grid grid-cols-3 gap-2">
-              {[
-                { v: "minus", label: "ปรับลด", hint: "นับได้น้อยกว่า" },
-                { v: "plus", label: "ปรับเพิ่ม", hint: "นับได้มากกว่า" },
-                { v: "dispose", label: "ตัดจำหน่าย", hint: "หมดอายุ/ชำรุด" },
-              ].map((o) => (
-                <Label
-                  key={o.v}
-                  htmlFor={`m-${o.v}`}
-                  className={cn("flex cursor-pointer flex-col items-start gap-0.5 rounded-lg p-3 ring-1 transition", mode === o.v ? (o.v === "dispose" ? "bg-rose-50 ring-rose-400" : "bg-primary/5 ring-primary") : "ring-border")}
+          <div className={cn("grid gap-1.5", !single && "max-h-[11.25rem] overflow-y-auto p-0.5 -m-0.5")}>
+            {row.lots.map((l) => {
+              const d = daysUntil(l.expiryDate)
+              const tone = expiryTone(d)
+              const active = lotId === l.id
+              return (
+                <button
+                  key={l.id}
+                  type="button"
+                  disabled={single}
+                  onClick={() => setLotId(l.id)}
+                  className={cn(
+                    "grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-xl px-3 py-2.5 text-left ring-1 transition disabled:cursor-default",
+                    single ? "bg-muted/40 ring-border" : active ? "bg-primary/5 ring-primary" : "ring-border hover:bg-muted/50"
+                  )}
                 >
-                  <span className="flex items-center gap-2">
-                    <RadioGroupItem id={`m-${o.v}`} value={o.v} />
-                    {o.v === "dispose" && <Trash className="size-3.5 text-rose-500" />}
-                    {o.label}
+                  <span
+                    className={cn(
+                      "grid size-5 place-items-center rounded-full ring-1 transition",
+                      single || active ? "bg-primary text-primary-foreground ring-primary" : "ring-border"
+                    )}
+                  >
+                    {(single || active) && <Check className="size-3" strokeWidth={3} />}
                   </span>
-                  <span className="text-[11px] font-normal text-muted-foreground">{o.hint}</span>
-                </Label>
-              ))}
-            </RadioGroup>
-            <div className="grid gap-1.5">
-              <Label htmlFor="aq">จำนวน ({row.drug.unit})</Label>
-              <div className="flex gap-2">
-                <Input id="aq" type="number" min={1} value={qty} onChange={(e) => setQty(e.target.value)} />
-                {mode !== "plus" && lot && (
-                  <Button type="button" variant="outline" onClick={() => setQty(String(lot.qty))}>
-                    ทั้งล็อต
-                  </Button>
-                )}
+                  <span className="grid min-w-0 gap-0.5">
+                    <span className="truncate font-mono text-sm font-medium">{l.lotNo}</span>
+                    <span className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+                      <CalendarClock className="size-3" />
+                      หมดอายุ {dateShort(l.expiryDate)}
+                      <span className={cn("rounded-full px-1.5 py-px text-[10px] font-medium ring-1", tone.cls)}>{tone.text}</span>
+                    </span>
+                  </span>
+                  <span className="text-right">
+                    <span className="num block text-base font-semibold leading-tight">{num(l.qty)}</span>
+                    <span className="text-[11px] text-muted-foreground">{unit}</span>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* Mode */}
+        <section className="grid gap-2">
+          <Label>ประเภทรายการ</Label>
+          <div role="radiogroup" className="grid grid-cols-3 gap-2">
+            {ADJUST_MODES.map((o) => {
+              const active = mode === o.v
+              const danger = o.v === "dispose"
+              const Icon = o.icon
+              return (
+                <button
+                  key={o.v}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => {
+                    setMode(o.v)
+                    if (ADJUST_MODES.some((m) => (m.reasons as readonly string[]).includes(note))) setNote("")
+                  }}
+                  className={cn(
+                    "flex flex-col items-center gap-1.5 rounded-xl px-2 py-3 text-center ring-1 transition",
+                    active ? (danger ? "bg-rose-50 ring-rose-400" : "bg-primary/5 ring-primary") : "ring-border hover:bg-muted/50"
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "grid size-8 place-items-center rounded-full transition",
+                      active ? (danger ? "bg-rose-500 text-white" : "bg-primary text-primary-foreground") : danger ? "bg-rose-50 text-rose-500" : "bg-muted text-muted-foreground"
+                    )}
+                  >
+                    <Icon className="size-4" />
+                  </span>
+                  <span className={cn("whitespace-nowrap text-sm font-medium", active && danger && "text-rose-700")}>{o.label}</span>
+                  <span className="whitespace-nowrap text-[11px] text-muted-foreground">{o.hint}</span>
+                </button>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* Quantity + preview */}
+        <section className="grid gap-3 sm:grid-cols-2">
+          <div className="grid content-start gap-2">
+            <Label htmlFor="aq">จำนวน</Label>
+            <div className="flex gap-2">
+              <div className="relative flex-1">
+                <Input
+                  id="aq"
+                  type="number"
+                  min={1}
+                  inputMode="numeric"
+                  value={qty}
+                  onChange={(e) => setQty(e.target.value)}
+                  placeholder="0"
+                  aria-invalid={tooMuch || undefined}
+                  className="num pr-12"
+                />
+                <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-muted-foreground">{unit}</span>
               </div>
-              {tooMuch && <span className="text-xs text-rose-600">เกินจำนวนคงเหลือในล็อต</span>}
+              {mode !== "plus" && lot && (
+                <Button type="button" variant="outline" onClick={() => setQty(String(lot.qty))}>
+                  ทั้งล็อต
+                </Button>
+              )}
             </div>
-            <div className="grid gap-1.5">
-              <Label htmlFor="an">เหตุผล (จำเป็น)</Label>
-              <Textarea id="an" value={note} onChange={(e) => setNote(e.target.value)} rows={2} placeholder={mode === "dispose" ? "เช่น ยาหมดอายุ ส่งทำลาย" : "เช่น นับสต็อกประจำเดือน"} />
+            {tooMuch && <span className="text-xs text-rose-600">เกินจำนวนคงเหลือในล็อต ({num(lot.qty)} {unit})</span>}
+          </div>
+          <div className="grid content-start gap-2">
+            <Label className="text-muted-foreground">คงเหลือในล็อตหลังบันทึก</Label>
+            <div
+              className={cn(
+                "flex h-9 items-center justify-between rounded-lg px-3 ring-1",
+                !hasQty || tooMuch ? "bg-muted/40 ring-border" : isDispose ? "bg-rose-50 ring-rose-200" : "bg-primary/5 ring-primary/20"
+              )}
+            >
+              <span className="num text-muted-foreground">{num(lot?.qty ?? 0)}</span>
+              <ArrowRight className="size-3.5 text-muted-foreground" />
+              <span className={cn("num font-semibold", hasQty && !tooMuch ? (isDispose ? "text-rose-700" : "text-foreground") : "text-muted-foreground")}>
+                {hasQty && !tooMuch ? num(after) : "—"}
+                <span className="ml-1 text-xs font-normal text-muted-foreground">{unit}</span>
+              </span>
             </div>
           </div>
-        </div>
+        </section>
+
+        {/* Reason */}
+        <section className="grid gap-2">
+          <Label htmlFor="an">
+            เหตุผล <span className="text-rose-500">*</span>
+          </Label>
+          <div className="flex flex-wrap gap-1.5">
+            {current.reasons.map((r) => (
+              <button
+                key={r}
+                type="button"
+                onClick={() => setNote(r)}
+                className={cn(
+                  "rounded-full px-2.5 py-1 text-xs ring-1 transition",
+                  note === r ? (isDispose ? "bg-rose-50 text-rose-700 ring-rose-300" : "bg-primary/10 text-primary ring-primary/40") : "text-muted-foreground ring-border hover:bg-muted/60"
+                )}
+              >
+                {r}
+              </button>
+            ))}
+          </div>
+          <Textarea id="an" value={note} onChange={(e) => setNote(e.target.value)} rows={2} className="min-h-16 resize-none" placeholder="หรือระบุเหตุผลเพิ่มเติม" />
+        </section>
+
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
             ยกเลิก
           </Button>
           <Button
-            variant={mode === "dispose" ? "destructive" : "default"}
+            variant={isDispose ? "destructive" : "default"}
             disabled={!valid}
             onClick={() => {
               if (!lot) return
-              commit((d) => adjustLot(d, { lotId: lot.id, delta: mode === "plus" ? n : -n, type: mode === "dispose" ? "dispose" : "adjust", note: note.trim() }, user.id))
-              toast.success(mode === "dispose" ? `ตัดจำหน่าย ${num(n)} ${row.drug.unit} แล้ว` : "ปรับยอดเรียบร้อย")
+              commit((d) => adjustLot(d, { lotId: lot.id, delta: mode === "plus" ? n : -n, type: isDispose ? "dispose" : "adjust", note: note.trim() }, user.id))
+              toast.success(isDispose ? `ตัดจำหน่าย ${num(n)} ${unit} แล้ว` : "ปรับยอดเรียบร้อย")
               onClose()
             }}
           >
-            บันทึก
+            {isDispose ? <Trash /> : <Check />}
+            {isDispose ? "ยืนยันตัดจำหน่าย" : "บันทึกปรับยอด"}
           </Button>
         </DialogFooter>
       </DialogContent>

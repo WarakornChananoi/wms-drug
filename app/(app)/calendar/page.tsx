@@ -41,6 +41,7 @@ import { branchMap, branchStock, dayKey, daysUntil, drugMap, userName } from "@/
 import { useDatabase } from "@/lib/store"
 import type { Drug, ReqEvent } from "@/lib/types"
 import { cn } from "@/lib/utils"
+import { drugName } from "@/lib/drug-meta"
 
 export default function CalendarPage() {
   const { can } = useCurrent()
@@ -166,13 +167,13 @@ function useBranchEvents(drug: Drug | null): DayEvent[] {
     for (const r of branchStock(db, branch.id)) {
       if (drug && r.drug.id !== drug.id) continue
       for (const l of r.lots) {
-        if (l.qty <= 0) continue
+        if (l.qty <= 0 || !l.expiryDate) continue
         out.push({
           id: `exp-${l.id}`,
           date: l.expiryDate.slice(0, 10),
           at: null,
           kind: "expiry",
-          title: `${r.drug.genericName} ${r.drug.strength}`,
+          title: drugName(r.drug),
           step: "หมดอายุ",
           meta: [
             {
@@ -534,7 +535,7 @@ function WarehouseCalendar() {
                 <div className="grid size-12 place-items-center rounded-2xl bg-indigo-50 text-primary">
                   <CalendarDays className="size-5" />
                 </div>
-                <div className="mt-3 text-sm font-semibold">{drug ? `ไม่มีกิจกรรมของ ${drug.genericName} ในวันที่เลือก` : "ไม่มีกิจกรรมในวันที่เลือก"}</div>
+                <div className="mt-3 text-sm font-semibold">{drug ? `ไม่มีกิจกรรมของ ${drugName(drug)} ในวันที่เลือก` : "ไม่มีกิจกรรมในวันที่เลือก"}</div>
                 <p className="mt-1 text-xs text-muted-foreground">ใบเบิก การจัดส่ง การรับยา และยาที่หมดอายุจะแสดงที่นี่</p>
                 {nextBusy && (
                   <Button variant="outline" size="sm" className="mt-4 rounded-lg" onClick={() => setSelected(nextBusy)}>
@@ -590,7 +591,7 @@ function DrugFilter({ drug, onClear }: { drug: Drug; onClear: () => void }) {
       <div className="leading-tight">
         <div className="text-[10px] text-indigo-500">กรองเฉพาะยา</div>
         <Link href={`/drugs/${drug.id}`} className="block max-w-[180px] truncate text-[13px] font-medium text-slate-900 hover:text-primary">
-          {drug.genericName} {drug.strength}
+          {drugName(drug)}
         </Link>
       </div>
       <Button variant="ghost" size="icon-sm" aria-label="ล้างตัวกรองยา" title="แสดงทุกยา" className="text-indigo-500 hover:bg-indigo-100" onClick={onClear}>
@@ -606,7 +607,7 @@ function DrugStack({ drugs, max = 4 }: { drugs: Drug[]; max?: number }) {
   return (
     <div className="flex items-center -space-x-2">
       {shown.map((d) => (
-        <div key={d.id} title={`${d.genericName} ${d.strength}`} className="size-8 overflow-hidden rounded-full bg-white ring-2 ring-white">
+        <div key={d.id} title={drugName(d)} className="size-8 overflow-hidden rounded-full bg-white ring-2 ring-white">
           <DrugImage drug={d} variant="card" className="size-8" />
         </div>
       ))}
@@ -795,7 +796,7 @@ function useTasks(drug: Drug | null): Task[] {
             id: a.id,
             title: `คัดแยกยาหมดอายุ: ${a.message.split(" Lot")[0]}`,
             detail: a.message,
-            deadline: l ? `หมดอายุแล้ว ${dateMed(l.expiryDate)}` : "หมดอายุแล้ว",
+            deadline: l?.expiryDate ? `หมดอายุแล้ว ${dateMed(l.expiryDate)}` : "หมดอายุแล้ว",
             overdue: true,
             critical: true,
             href: a.link,
@@ -812,7 +813,7 @@ function useTasks(drug: Drug | null): Task[] {
             id: a.id,
             title: `จัดการยาใกล้หมดอายุ: ${a.message.split(" Lot")[0]}`,
             detail: a.message,
-            deadline: l ? `หมดอายุ ${dateMed(l.expiryDate)}` : a.title,
+            deadline: l?.expiryDate ? `หมดอายุ ${dateMed(l.expiryDate)}` : a.title,
             critical: true,
             href: a.link,
           })

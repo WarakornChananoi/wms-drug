@@ -69,7 +69,7 @@ function mainIcon(b: Branch, selected: boolean, showLabel: boolean) {
         </div>
         ${
           showLabel
-            ? `<div class="absolute top-[58px] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-indigo-600 px-2.5 py-1 text-[11px] font-semibold text-white shadow-lg">${escapeHtml(b.shortName)} · สาขาหลัก</div>`
+            ? `<div class="absolute top-[58px] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-indigo-600 px-2.5 py-1 text-[11px] font-semibold text-white shadow-lg">${escapeHtml(b.shortName.includes("คลังกลาง") ? b.shortName : `${b.shortName} · คลังกลาง`)}</div>`
             : ""
         }
       </div>`,

@@ -70,7 +70,7 @@ function TabsTrigger({
       data-slot="tabs-trigger"
       className={cn(
         // base
-        "group/tab relative inline-flex h-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-medium whitespace-nowrap transition-[color,background-color,box-shadow] duration-200 outline-none select-none group-data-vertical/tabs:h-9 group-data-vertical/tabs:justify-start disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "group/tab relative inline-flex h-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[calc(var(--radius-xl)-4px)] px-3 text-sm font-medium whitespace-nowrap transition-[color,background-color,box-shadow] duration-200 outline-none select-none group-data-vertical/tabs:h-9 group-data-vertical/tabs:justify-start disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         "focus-visible:ring-2 focus-visible:ring-primary/35 focus-visible:ring-offset-2 focus-visible:ring-offset-white",
         // default (segmented) variant
         "group-data-[variant=default]/tabs-list:text-slate-600 group-data-[variant=default]/tabs-list:hover:bg-slate-100 group-data-[variant=default]/tabs-list:hover:text-slate-900",

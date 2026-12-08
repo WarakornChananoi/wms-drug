@@ -43,6 +43,7 @@ export function useNetwork() {
       let expired = 0
       for (const r of rows)
         for (const l of r.lots) {
+          if (!l.expiryDate) continue
           const d = daysUntil(l.expiryDate, now)
           if (d < 0) expired++
           else if (d <= db.settings.expiryWarnDays) expiring++

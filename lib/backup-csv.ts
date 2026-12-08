@@ -4,8 +4,8 @@
  * Layout — one block per table, separated by a blank line:
  *
  *   #table,drugs
- *   id,code,genericName,packSize:number,highAlert:boolean,image:json,...
- *   d1,PARA500,Paracetamol,10,false,null,...
+ *   id,code,tradeName,price:json,active:boolean,...
+ *   d1,1100001,ANTACIL 10'S,13,true,...
  *
  * Header cells carry a type tag so the file round-trips losslessly:
  *   (none) string · :number · :boolean · :json (JSON-encoded: null, arrays, objects, mixed)
@@ -18,6 +18,9 @@ const TABLES = [
   "pharmacies",
   "branches",
   "drugs",
+  "prices",
+  "branchPrices",
+  "importLogs",
   "branchItems",
   "lots",
   "transactions",

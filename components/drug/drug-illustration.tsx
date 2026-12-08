@@ -2,10 +2,10 @@
 
 import { useId } from "react"
 import { luminance, mix, shade, tint } from "@/lib/color"
-import type { DosageForm } from "@/lib/types"
+import type { FormKind } from "@/lib/drug-meta"
 
 interface Props {
-  form: DosageForm
+  form: FormKind
   color: string
   className?: string
 }
@@ -118,7 +118,7 @@ function Tablet({ cx, cy, r = 18, url, c2, c3 }: { cx: number; cy: number; r?: n
   )
 }
 
-const ART: Record<DosageForm, (p: ArtProps) => React.ReactElement> = {
+const ART: Record<FormKind, (p: ArtProps) => React.ReactElement> = {
   tablet: ({ url, c2, c3 }) => (
     <g>
       <g transform="rotate(-9 100 75)" filter={url("soft")}>

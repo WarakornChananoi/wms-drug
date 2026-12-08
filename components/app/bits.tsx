@@ -319,7 +319,7 @@ export function ReqStatusPill({ status }: { status: ReqStatus }) {
 
 export function BranchTypeBadge({ type, className }: { type: Branch["type"]; className?: string }) {
   return type === "main" ? (
-    <Pill className={cn("bg-indigo-600 text-white ring-indigo-600", className)}>สาขาหลัก</Pill>
+    <Pill className={cn("bg-indigo-600 text-white ring-indigo-600", className)}>คลังกลาง</Pill>
   ) : (
     <Pill className={cn("bg-sky-50 text-sky-700 ring-sky-200", className)}>สาขาย่อย</Pill>
   )

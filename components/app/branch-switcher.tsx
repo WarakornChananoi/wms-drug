@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { ChevronRight, ChevronsUpDown } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ChevronRight, ChevronsUpDown, Globe } from "lucide-react";
 import { toast } from "sonner";
 import {
   Command,
@@ -22,6 +23,15 @@ import { useDatabase, useSession } from "@/lib/store";
 import type { Branch, Pharmacy } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
+/** pages that work on the whole pharmacy, not one branch: the switcher shows (and switches) the pharmacy there */
+const PHARMACY_SCOPED = ["/admin/branches", "/admin/users"];
+/** system-wide pages (all pharmacies, shared roles, whole-database settings): no pharmacy or branch applies,
+ *  so a static "whole system" chip stands in for the switcher */
+const SYSTEM_SCOPED = ["/admin/pharmacies", "/admin/roles", "/settings"];
+
+const onPage = (pathname: string, pages: string[]) =>
+  pages.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+
 const sortBranches = (a: Branch, b: Branch) =>
   a.type === b.type ? a.code.localeCompare(b.code) : a.type === "main" ? -1 : 1;
 
@@ -37,9 +47,13 @@ export function BranchSwitcher() {
   const [viewId, setViewId] = useState<string | null>(pharmacy?.id ?? null);
   const [branchQuery, setBranchQuery] = useState("");
   const branchInputRef = useRef<HTMLInputElement>(null);
+  const pharmacyInputRef = useRef<HTMLInputElement>(null);
+  const pathname = usePathname();
 
   const showPharmacies = isSystem && pharmacies.length > 1;
-  const canSwitch = multiBranch || showPharmacies;
+  const systemPage = SYSTEM_SCOPED.find((p) => onPage(pathname, [p]));
+  const pharmacyMode = !!pharmacy && onPage(pathname, PHARMACY_SCOPED);
+  const canSwitch = pharmacyMode ? showPharmacies : multiBranch || showPharmacies;
 
   /** active branch count per pharmacy */
   const branchCount = useMemo(() => {
@@ -70,16 +84,18 @@ export function BranchSwitcher() {
           "cursor-pointer hover:bg-white hover:shadow-sm data-[state=open]:bg-white data-[state=open]:shadow-sm",
       )}
     >
-      {branch?.logo || !pharmacy ? (
+      {pharmacyMode && pharmacy ? (
+        <PharmacyLogo pharmacy={pharmacy} className="size-8 rounded-[calc(var(--radius-2xl)-6px)]" />
+      ) : branch?.logo || !pharmacy ? (
         <BranchLogo
           branch={branch ?? { type: "main", name: "" }}
-          className="size-8 rounded-xl"
+          className="size-8 rounded-[calc(var(--radius-2xl)-6px)]"
           iconClassName="size-4"
         />
       ) : (
         // branch without its own logo: the pharmacy's, badged with the branch type
         <div className="relative shrink-0">
-          <PharmacyLogo pharmacy={pharmacy} className="size-8 rounded-xl" />
+          <PharmacyLogo pharmacy={pharmacy} className="size-8 rounded-[calc(var(--radius-2xl)-6px)]" />
           <BranchLogo
             branch={{ type: branch?.type ?? "main", name: "" }}
             className="absolute -right-1 -bottom-1 size-4 rounded-md ring-2 ring-white"
@@ -89,11 +105,17 @@ export function BranchSwitcher() {
       )}
       <div className="min-w-0 leading-tight">
         <div className="max-w-[180px] truncate text-[13px] font-semibold sm:max-w-[280px]">
-          {branch?.name ?? "ไม่มีสาขา"}
+          {pharmacyMode && pharmacy ? pharmacy.name : (branch?.name ?? "ไม่มีสาขา")}
         </div>
         <div className="max-w-[180px] truncate text-[11px] text-muted-foreground sm:max-w-[280px]">
-          {isMain ? "สาขาหลัก · คลังยา" : "สาขาย่อย"}{" "}
-          {pharmacy ? `· ${pharmacy.shortName}` : ""}
+          {pharmacyMode && pharmacy ? (
+            `ร้านยา · ${branchCount.get(pharmacy.id) ?? 0} สาขา`
+          ) : (
+            <>
+              {isMain ? "คลังกลาง" : "สาขาย่อย"}{" "}
+              {pharmacy ? `· ${pharmacy.shortName}` : ""}
+            </>
+          )}
         </div>
       </div>
       {canSwitch && (
@@ -102,6 +124,30 @@ export function BranchSwitcher() {
     </button>
   );
 
+  if (systemPage) {
+    const note =
+      systemPage === "/admin/pharmacies"
+        ? `ทุกร้านยา · ${db.pharmacies.length} ร้าน`
+        : systemPage === "/admin/roles"
+          ? "ใช้ร่วมกันทุกร้านยาและสาขา"
+          : "มีผลกับข้อมูลทั้งระบบ";
+    return (
+      <div
+        className="flex h-11 items-center gap-2.5 rounded-2xl bg-white/85 py-1.5 pr-4 pl-1.5 ring-1 ring-slate-900/5"
+        title="หน้านี้ไม่ขึ้นกับร้านยาหรือสาขาที่เลือก"
+      >
+        <div className="grid size-8 shrink-0 place-items-center rounded-[calc(var(--radius-2xl)-6px)] bg-primary/10 text-primary">
+          <Globe className="size-4" />
+        </div>
+        <div className="min-w-0 leading-tight">
+          <div className="text-[13px] font-semibold">ทั้งระบบ</div>
+          <div className="max-w-[180px] truncate text-[11px] text-muted-foreground sm:max-w-[280px]">
+            {note}
+          </div>
+        </div>
+      </div>
+    );
+  }
   if (!canSwitch) return trigger;
 
   function handleOpenChange(next: boolean) {
@@ -116,13 +162,18 @@ export function BranchSwitcher() {
   function switchPharmacy(p: Pharmacy) {
     setViewId(p.id);
     setBranchQuery("");
+    if (pharmacyMode) setOpen(false);
     if (p.id === pharmacy?.id) return;
     setPharmacy(p.id);
     const main = db.branches.find(
       (b) => b.pharmacyId === p.id && b.active && b.type === "main",
     );
     toast.success(`สลับไปที่ ${p.name}`, {
-      description: main ? `${main.shortName} · แดชบอร์ดสาขาหลัก` : undefined,
+      description: pharmacyMode
+        ? `${branchCount.get(p.id) ?? 0} สาขา`
+        : main
+          ? `${main.shortName} · แดชบอร์ดคลังกลาง`
+          : undefined,
     });
   }
 
@@ -134,7 +185,7 @@ export function BranchSwitcher() {
     toast.success(`สลับไปที่ ${b.shortName}`, {
       description: [
         p && p.id !== pharmacy?.id ? p.name : null,
-        b.type === "main" ? "แดชบอร์ดสาขาหลัก" : "แดชบอร์ดสาขาย่อย",
+        b.type === "main" ? "แดชบอร์ดคลังกลาง" : "แดชบอร์ดสาขาย่อย",
       ]
         .filter(Boolean)
         .join(" · "),
@@ -150,7 +201,7 @@ export function BranchSwitcher() {
         data-checked={current}
         onSelect={() => selectBranch(b)}
         className={cn(
-          "cursor-pointer gap-2.5 rounded-lg py-1.5 [&>svg:last-child]:text-primary",
+          "cursor-pointer gap-2.5 py-1.5 [&>svg:last-child]:text-primary",
           current && "bg-primary/5",
         )}
       >
@@ -170,7 +221,7 @@ export function BranchSwitcher() {
           </div>
           <div className="truncate text-[11px] text-muted-foreground">
             {b.type === "main"
-              ? "สาขาหลัก (คลังยา)"
+              ? `คลังกลาง · ${b.province}`
               : `${b.district} · ${b.province}`}
           </div>
         </div>
@@ -182,10 +233,10 @@ export function BranchSwitcher() {
   };
 
   const branchPane = (
-    <Command className="rounded-none! bg-transparent p-0" loop>
+    <Command className="rounded-none! bg-transparent p-0 [--cmd-radius:var(--radius-2xl)]" loop>
       {showPharmacies && viewPharmacy && (
         <div className="flex items-center gap-2.5 border-b px-3 py-2.5">
-          <PharmacyLogo pharmacy={viewPharmacy} className="size-8 rounded-xl" />
+          <PharmacyLogo pharmacy={viewPharmacy} className="size-8 rounded-[calc(var(--radius-2xl)-6px)]" />
           <div className="min-w-0 flex-1 leading-tight">
             <div className="truncate text-[13px] font-semibold">
               {viewPharmacy.name}
@@ -197,7 +248,7 @@ export function BranchSwitcher() {
           </div>
         </div>
       )}
-      <div className="px-0.5 pt-1">
+      <div className="px-1 pt-1">
         <CommandInput
           ref={branchInputRef}
           value={branchQuery}
@@ -205,12 +256,12 @@ export function BranchSwitcher() {
           placeholder="ค้นหาสาขา ชื่อ รหัส หรืออำเภอ…"
         />
       </div>
-      <CommandList className="max-h-[min(380px,50vh)] px-1.5 pb-1.5">
+      <CommandList className="max-h-[min(380px,50vh)] px-1 pb-1">
         <CommandEmpty className="text-muted-foreground">
           {viewBranches.length === 0 ? "ร้านยานี้ยังไม่มีสาขา" : "ไม่พบสาขาที่ค้นหา"}
         </CommandEmpty>
         {mainBranches.length > 0 && (
-          <CommandGroup heading="สาขาหลัก">
+          <CommandGroup heading="คลังกลาง">
             {mainBranches.map(renderBranch)}
           </CommandGroup>
         )}
@@ -222,6 +273,92 @@ export function BranchSwitcher() {
       </CommandList>
     </Command>
   );
+
+  const pharmacyPane = (
+    <Command className="h-auto rounded-none! bg-transparent p-0 [--cmd-radius:var(--radius-2xl)]" loop>
+      <div className="px-1 pt-1">
+        <CommandInput ref={pharmacyInputRef} placeholder="ค้นหาร้านยา…" />
+      </div>
+      <CommandList
+        className={cn(
+          "px-1 pb-1",
+          pharmacyMode
+            ? "max-h-[min(440px,55vh)]"
+            : "max-h-40 sm:max-h-[min(440px,55vh)]",
+        )}
+      >
+        <CommandEmpty className="text-muted-foreground">
+          ไม่พบร้านยา
+        </CommandEmpty>
+        <CommandGroup heading={`ร้านยา (${pharmacies.length})`}>
+          {pharmacies.map((p) => {
+            const viewing = p.id === viewPharmacy?.id;
+            const current = p.id === pharmacy?.id;
+            return (
+              <CommandItem
+                key={p.id}
+                value={`${p.id} ${p.code} ${p.name} ${p.shortName}`}
+                onSelect={() => {
+                  switchPharmacy(p);
+                  if (!pharmacyMode) branchInputRef.current?.focus();
+                }}
+                className={cn(
+                  "cursor-pointer gap-2.5 py-1.5 [&>svg:last-child]:hidden",
+                  viewing &&
+                    "bg-white! shadow-sm ring-1 ring-slate-900/5",
+                )}
+              >
+                <PharmacyLogo pharmacy={p} className="size-7 rounded-lg" />
+                <div className="min-w-0 flex-1 leading-tight">
+                  <div
+                    className={cn(
+                      "truncate text-[13px] font-medium",
+                      viewing && "text-primary",
+                    )}
+                  >
+                    {p.name}
+                  </div>
+                  <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                    <span>{branchCount.get(p.id) ?? 0} สาขา</span>
+                    {current && (
+                      <span className="inline-flex items-center gap-1 text-emerald-600">
+                        <span className="size-1.5 rounded-full bg-emerald-500" />
+                        ปัจจุบัน
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <ChevronRight
+                  className={cn(
+                    "size-3.5! text-muted-foreground",
+                    (!viewing || pharmacyMode) && "opacity-0",
+                  )}
+                />
+              </CommandItem>
+            );
+          })}
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  );
+
+  if (pharmacyMode) {
+    return (
+      <Popover open={open} onOpenChange={handleOpenChange}>
+        <PopoverTrigger asChild>{trigger}</PopoverTrigger>
+        <PopoverContent
+          align="start"
+          className="w-[min(320px,calc(100vw-1.5rem))] gap-0 overflow-hidden rounded-2xl p-0"
+          onOpenAutoFocus={(e) => {
+            e.preventDefault();
+            pharmacyInputRef.current?.focus();
+          }}
+        >
+          {pharmacyPane}
+        </PopoverContent>
+      </Popover>
+    );
+  }
 
   return (
     <Popover open={open} onOpenChange={handleOpenChange}>
@@ -248,64 +385,7 @@ export function BranchSwitcher() {
           {showPharmacies && (
             // wrapper div stretches to the full popover height so the tinted background fills the column
             <div className="border-b bg-slate-50 sm:w-64 sm:shrink-0 sm:border-r sm:border-b-0">
-              <Command className="h-auto rounded-none! bg-transparent p-0" loop>
-                <div className="px-0.5 pt-1">
-                  <CommandInput placeholder="ค้นหาร้านยา…" />
-                </div>
-                <CommandList className="max-h-40 px-1.5 pb-1.5 sm:max-h-[min(440px,55vh)]">
-                  <CommandEmpty className="text-muted-foreground">
-                    ไม่พบร้านยา
-                  </CommandEmpty>
-                  <CommandGroup heading={`ร้านยา (${pharmacies.length})`}>
-                    {pharmacies.map((p) => {
-                      const viewing = p.id === viewPharmacy?.id;
-                      const current = p.id === pharmacy?.id;
-                      return (
-                        <CommandItem
-                          key={p.id}
-                          value={`${p.id} ${p.code} ${p.name} ${p.shortName}`}
-                          onSelect={() => {
-                            switchPharmacy(p);
-                            branchInputRef.current?.focus();
-                          }}
-                          className={cn(
-                            "cursor-pointer gap-2.5 rounded-lg py-1.5 [&>svg:last-child]:hidden",
-                            viewing &&
-                              "bg-white! shadow-sm ring-1 ring-slate-900/5",
-                          )}
-                        >
-                          <PharmacyLogo pharmacy={p} className="size-7 rounded-lg" />
-                          <div className="min-w-0 flex-1 leading-tight">
-                            <div
-                              className={cn(
-                                "truncate text-[13px] font-medium",
-                                viewing && "text-primary",
-                              )}
-                            >
-                              {p.name}
-                            </div>
-                            <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                              <span>{branchCount.get(p.id) ?? 0} สาขา</span>
-                              {current && (
-                                <span className="inline-flex items-center gap-1 text-emerald-600">
-                                  <span className="size-1.5 rounded-full bg-emerald-500" />
-                                  ปัจจุบัน
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                          <ChevronRight
-                            className={cn(
-                              "size-3.5! text-muted-foreground",
-                              !viewing && "opacity-0",
-                            )}
-                          />
-                        </CommandItem>
-                      );
-                    })}
-                  </CommandGroup>
-                </CommandList>
-              </Command>
+              {pharmacyPane}
             </div>
           )}
           <div className="min-w-0 flex-1">{branchPane}</div>

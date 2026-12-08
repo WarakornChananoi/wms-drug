@@ -1,4 +1,5 @@
 import type { StockStatus } from "./constants"
+import { drugName } from "./drug-meta"
 import type {
   Branch,
   BranchItem,
@@ -21,10 +22,24 @@ export function daysUntil(date: string, now = new Date()) {
 
 export function stockStatus(qty: number, min: number, max: number): StockStatus {
   if (qty <= 0) return "out"
+  // no reorder point set (e.g. stock imported from a file): only "out" and "over" apply
+  if (min <= 0) return max > 0 && qty > max * 1.25 ? "over" : "healthy"
   if (qty <= Math.max(1, Math.floor(min * 0.5))) return "critical"
   if (qty <= min) return "low"
   if (max > 0 && qty > max * 1.25) return "over"
   return "healthy"
+}
+
+/** FEFO order; lots without an expiry date go last */
+export function byExpiry(a: StockLot, b: StockLot) {
+  const ea = a.expiryDate ?? "9999-12-31"
+  const eb = b.expiryDate ?? "9999-12-31"
+  return ea === eb ? a.receivedAt.localeCompare(b.receivedAt) : ea.localeCompare(eb)
+}
+
+/** value of one unit of a drug: the central base-unit selling price */
+export function unitValue(drug: Drug | undefined) {
+  return drug?.price ?? 0
 }
 
 // ---------- memoized indexes (keyed by array identity) ----------
@@ -40,7 +55,7 @@ export function lotIndex(lots: StockLot[]) {
       if (arr) arr.push(l)
       else idx.set(k, [l])
     }
-    for (const arr of idx.values()) arr.sort((a, b) => a.expiryDate.localeCompare(b.expiryDate))
+    for (const arr of idx.values()) arr.sort(byExpiry)
     lotIndexCache.set(lots, idx)
   }
   return idx
@@ -115,9 +130,9 @@ export function branchStock(db: Database, branchId: ID, now = new Date()): Stock
     const lots = idx.get(`${branchId}|${drug.id}`) ?? []
     const qty = lots.reduce((s, l) => s + l.qty, 0)
     const value = lots.reduce((s, l) => s + l.qty * l.cost, 0)
-    const min = item?.min ?? drug.reorderPoint
-    const max = item?.max ?? drug.maxStock
-    const nextExpiry = lots[0]?.expiryDate ?? null
+    const min = item?.min ?? 0
+    const max = item?.max ?? 0
+    const nextExpiry = lots.find((l) => l.expiryDate)?.expiryDate ?? null
     rows.push({
       drug,
       item,
@@ -201,7 +216,7 @@ export function dailySeries(
     const k = dayKey(new Date(t.at))
     if (!base[k]) continue
     base[k][t.type] += Math.abs(t.qty)
-    value[k] += Math.abs(t.qty) * (dm.get(t.drugId)?.cost ?? 0)
+    value[k] += Math.abs(t.qty) * unitValue(dm.get(t.drugId))
   }
   return keys.map((k) => ({ date: k, ...base[k], value: Math.round(value[k]) })) as Array<
     { date: string; value: number } & Record<string, string | number>
@@ -231,7 +246,7 @@ export function stockHistory(db: Database, branchId: ID, rows: StockRow[], days:
   const byDrug = new Map<ID, StockRow>()
   for (const r of rows) {
     qty.set(r.drug.id, r.qty)
-    cost.set(r.drug.id, r.qty > 0 ? r.value / r.qty : r.drug.cost)
+    cost.set(r.drug.id, r.qty > 0 ? r.value / r.qty : unitValue(r.drug))
     byDrug.set(r.drug.id, r)
   }
   const from = new Date(`${keys[0]}T00:00:00`).getTime()
@@ -398,7 +413,7 @@ export function topDrugs(
     sum.set(t.drugId, (sum.get(t.drugId) ?? 0) + Math.abs(t.qty))
   }
   return [...sum.entries()]
-    .map(([id, qty]) => ({ drug: dm.get(id)!, qty, value: qty * (dm.get(id)?.cost ?? 0) }))
+    .map(([id, qty]) => ({ drug: dm.get(id)!, qty, value: qty * unitValue(dm.get(id)) }))
     .filter((x) => x.drug)
     .sort((a, b) => b.value - a.value)
     .slice(0, limit)
@@ -436,13 +451,14 @@ export function computeAlerts(db: Database, branchIds: ID[], now = new Date()): 
     if (!branch) continue
     const rows = branchStock(db, bid, now)
     for (const r of rows) {
-      const name = `${r.drug.genericName} ${r.drug.strength}`
+      const name = drugName(r.drug)
       if (r.status === "out") {
         out.push({ id: `out:${bid}:${r.drug.id}`, kind: "out", level: "critical", branchId: bid, drugId: r.drug.id, title: "ยาหมดสต็อก", message: `${name} หมดที่${branch.shortName}`, link: `/inventory?branch=${bid}&status=out`, sortKey: 0 })
       } else if (r.status === "critical" || r.status === "low") {
         out.push({ id: `low:${bid}:${r.drug.id}`, kind: "low", level: r.status === "critical" ? "critical" : "warning", branchId: bid, drugId: r.drug.id, title: r.status === "critical" ? "ยาใกล้หมด (วิกฤต)" : "ยาต่ำกว่าจุดสั่งซื้อ", message: `${name} เหลือ ${r.qty.toLocaleString()} ${r.drug.unit} (ขั้นต่ำ ${r.min.toLocaleString()})`, link: `/inventory?branch=${bid}&status=low`, sortKey: r.status === "critical" ? 1 : 3 })
       }
       for (const l of r.lots) {
+        if (!l.expiryDate) continue
         const d = daysUntil(l.expiryDate, now)
         if (d < 0) {
           out.push({ id: `exp:${l.id}`, kind: "expired", level: "critical", branchId: bid, drugId: r.drug.id, title: "ยาหมดอายุ", message: `${name} Lot ${l.lotNo} หมดอายุแล้ว (${l.qty.toLocaleString()} ${r.drug.unit})`, link: `/inventory?branch=${bid}&status=expiring`, sortKey: 0.5 })
@@ -452,6 +468,7 @@ export function computeAlerts(db: Database, branchIds: ID[], now = new Date()): 
       }
     }
     if (branch.type === "main") {
+      const carries = new Set(db.branchItems.map((i) => i.branchId))
       for (const r of db.requisitions) {
         if (r.toBranchId !== bid) continue
         const from = bm.get(r.fromBranchId)?.shortName ?? ""
@@ -462,6 +479,7 @@ export function computeAlerts(db: Database, branchIds: ID[], now = new Date()): 
       }
       for (const b of db.branches) {
         if (b.pharmacyId !== branch.pharmacyId || b.type !== "sub" || !b.active) continue
+        if (!carries.has(b.id)) continue // nothing stocked yet: nothing to update
         const days = b.lastStockUpdateAt ? -daysUntil(b.lastStockUpdateAt, now) : Infinity
         if (days >= staleUpdateDays)
           out.push({ id: `stale:${b.id}`, kind: "stale", level: "warning", branchId: bid, title: "สาขาไม่ได้อัปเดตสต็อก", message: `${b.shortName} ไม่ได้อัปเดตสต็อกมา ${Number.isFinite(days) ? `${days} วัน` : "นาน"}`, link: `/monitor?branch=${b.id}`, sortKey: 3 })
@@ -478,11 +496,16 @@ export function computeAlerts(db: Database, branchIds: ID[], now = new Date()): 
 }
 
 // ---------- requisitions ----------
-/** value of a requisition at cost, using the most advanced quantity known */
+/** value of a requisition at the central selling price, using the most advanced quantity known */
 export function reqValue(db: Database, r: Requisition) {
   const dm = drugMap(db.drugs)
   return r.items.reduce(
-    (s, it) => s + (it.receivedQty ?? it.shippedQty ?? it.approvedQty ?? it.requestedQty) * (dm.get(it.drugId)?.cost ?? 0),
+    (s, it) => s + (it.receivedQty ?? it.shippedQty ?? it.approvedQty ?? it.requestedQty) * unitValue(dm.get(it.drugId)),
     0
   )
+}
+
+/** lots that have an expiry date (stock imported from a file has none) */
+export function hasExpiry(l: StockLot): l is StockLot & { expiryDate: string } {
+  return l.expiryDate !== null
 }

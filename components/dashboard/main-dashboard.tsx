@@ -20,14 +20,14 @@ import { NetworkMap } from "@/components/map"
 import { NetworkMapLegend } from "@/components/map/map-legend"
 import { useCurrent } from "@/hooks/use-current"
 import { useNetwork } from "@/hooks/use-network"
-import { CATEGORIES } from "@/lib/constants"
 import { baht, compactBaht, dateMed, num, timeAgo } from "@/lib/format"
-import { branchMap, bucketSum, dailySeries, dayKey, daysUntil, expiryBuckets, lastNDays, pctChange, stockHistory, stockMovement, topDrugs, type MovementPeriod } from "@/lib/selectors"
+import { branchMap, bucketSum, dailySeries, dayKey, daysUntil, expiryBuckets, lastNDays, pctChange, stockHistory, stockMovement, topDrugs, type MovementPeriod, hasExpiry } from "@/lib/selectors"
 import { useDatabase } from "@/lib/store"
 import { cn } from "@/lib/utils"
 import { DashboardCalendar, expiryEvents, requisitionEvents, stockUpdateEvents } from "./dashboard-calendar"
 import { ExpirySummary } from "./expiry-summary"
 import { BarList, MOVEMENT_PERIODS, MovementPeriodToggle, StockMovementLine } from "./charts"
+import { drugName } from "@/lib/drug-meta"
 
 export function MainDashboard() {
   const db = useDatabase()
@@ -45,11 +45,14 @@ export function MainDashboard() {
     const shipped = reqs.filter((r) => r.status === "shipped")
     const approved = reqs.filter((r) => r.status === "approved")
     const byCat = new Map<string, number>()
-    for (const r of main.rows) byCat.set(r.drug.category, (byCat.get(r.drug.category) ?? 0) + r.value)
+    for (const r of main.rows) {
+      const k = r.drug.drugType || "ไม่ระบุประเภท"
+      byCat.set(k, (byCat.get(k) ?? 0) + r.value)
+    }
     const cats = [...byCat.entries()].sort((a, b) => b[1] - a[1])
     const top = topDrugs(db, ids, 30, "transfer_out", 6)
     const expiring = main.rows
-      .flatMap((r) => r.lots.map((l) => ({ row: r, lot: l, days: daysUntil(l.expiryDate) })))
+      .flatMap((r) => r.lots.filter(hasExpiry).map((l) => ({ row: r, lot: l, days: daysUntil(l.expiryDate) })))
       .filter((x) => x.days <= db.settings.expiryWarnDays)
       .sort((a, b) => a.days - b.days)
     const lowRows = main.rows.filter((r) => r.status === "low" || r.status === "critical" || r.status === "out").sort((a, b) => a.qty / Math.max(1, a.min) - b.qty / Math.max(1, b.min))
@@ -228,12 +231,12 @@ export function MainDashboard() {
         >
           <StockMovementLine data={movement} period={period} />
         </Panel>
-        <Panel title="มูลค่าคงคลังตามหมวดยา" description="5 หมวดแรก มูลค่าตามต้นทุน">
+        <Panel title="มูลค่าคงคลังตามประเภทยา" description="5 ประเภทแรก มูลค่าตามราคาขายคลังกลาง">
           <BarList
             format={compactBaht}
             items={[
-              ...stats.cats.slice(0, 5).map(([k, v]) => ({ key: k, label: CATEGORIES[k as keyof typeof CATEGORIES]?.label ?? k, value: v })),
-              ...(stats.cats.length > 5 ? [{ key: "other", label: <span className="text-muted-foreground">อื่นๆ ({stats.cats.length - 5} หมวด)</span>, value: stats.cats.slice(5).reduce((s, [, v]) => s + v, 0), color: "#a5b4fc" }] : []),
+              ...stats.cats.slice(0, 5).map(([k, v]) => ({ key: k, label: k, value: v })),
+              ...(stats.cats.length > 5 ? [{ key: "other", label: <span className="text-muted-foreground">อื่นๆ ({stats.cats.length - 5} ประเภท)</span>, value: stats.cats.slice(5).reduce((s, [, v]) => s + v, 0), color: "#a5b4fc" }] : []),
             ]}
           />
         </Panel>
@@ -275,7 +278,7 @@ export function MainDashboard() {
               label: (
                 <span className="flex items-center gap-2">
                   <DrugImage drug={t.drug} variant="thumb" className="size-6" />
-                  {t.drug.genericName} <span className="text-muted-foreground">{t.drug.strength}</span>
+                  {drugName(t.drug)}
                 </span>
               ),
               value: t.value,
@@ -308,7 +311,7 @@ export function MainDashboard() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-[13px] font-medium">
-                      {row.drug.genericName} {row.drug.strength}
+                      {drugName(row.drug)}
                     </div>
                     <div className="truncate text-[11px] text-muted-foreground">
                       Lot {lot.lotNo} · หมดอายุ {dateMed(lot.expiryDate)} · {num(lot.qty)} {row.drug.unit}
@@ -332,7 +335,7 @@ export function MainDashboard() {
                 <DrugImage drug={r.drug} variant="thumb" className="size-10" />
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-[13px] font-medium">
-                    {r.drug.genericName} <span className="text-muted-foreground">{r.drug.strength}</span>
+                    {drugName(r.drug)}
                   </div>
                   <MeterBar value={r.qty} max={r.max} marker={r.min} className="mt-1.5" barClassName={r.status === "low" ? "bg-amber-400" : "bg-rose-500"} />
                 </div>

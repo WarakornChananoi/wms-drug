@@ -35,6 +35,7 @@ import { compactBaht, num, timeAgo } from "@/lib/format"
 import { branchMap, userName } from "@/lib/selectors"
 import { useDatabase, useSession } from "@/lib/store"
 import { cn } from "@/lib/utils"
+import { drugName } from "@/lib/drug-meta"
 
 const toneColor = { good: "#10b981", warn: "#f59e0b", bad: "#f43f5e", idle: "#94a3b8" }
 
@@ -249,7 +250,7 @@ function BranchRow({ s, active, onClick }: { s: BranchSummary; active: boolean; 
         <div className="min-w-0 flex-1 leading-tight">
           <div className="truncate text-[13px] font-medium">{s.branch.shortName}</div>
           <div className="truncate text-[11px] text-muted-foreground">
-            {isMain ? "สาขาหลัก · คลังยา" : `${s.branch.district} · อัปเดต ${s.branch.lastStockUpdateAt ? timeAgo(s.branch.lastStockUpdateAt) : "-"}`}
+            {isMain ? `คลังกลาง · ${s.branch.district}` : `${s.branch.district} · อัปเดต ${s.branch.lastStockUpdateAt ? timeAgo(s.branch.lastStockUpdateAt) : "-"}`}
           </div>
         </div>
         <div className="num text-[13px] font-semibold" style={{ color: toneColor[s.tone] }}>
@@ -347,7 +348,7 @@ function BranchDetail({ s, canOpen, onOpen }: { s: BranchSummary; canOpen: boole
                 <DrugImage drug={r.drug} variant="thumb" className="size-9" />
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-xs font-medium">
-                    {r.drug.genericName} {r.drug.strength}
+                    {drugName(r.drug)}
                   </div>
                   <MeterBar value={r.qty} max={r.max} marker={r.min} className="mt-1 h-1" barClassName={r.status === "low" ? "bg-amber-400" : "bg-rose-500"} />
                 </div>

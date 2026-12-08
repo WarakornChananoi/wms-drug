@@ -18,7 +18,8 @@ import { Brand, BrandMark } from "./brand"
 import { BranchSwitcher } from "./branch-switcher"
 import { CommandMenu } from "./command-menu"
 import { DataGate, Splash } from "./data-gate"
-import { NAV } from "./nav"
+import { priceDiffs } from "@/lib/central"
+import { NAV, navVisible } from "./nav"
 import { NotificationBell } from "./notification-bell"
 import { UserMenu } from "./user-menu"
 
@@ -99,7 +100,8 @@ function ShellLayout({ children }: { children: React.ReactNode }) {
 function SidebarContent({ onNavigate, collapsed = false }: { onNavigate?: () => void; collapsed?: boolean }) {
   const pathname = usePathname()
   const db = useDatabase()
-  const { can, branch, isMain, user, role, pharmacy } = useCurrent()
+  const current = useCurrent()
+  const { can, branch, isMain, user, role, pharmacy } = current
   const alerts = useAlerts()
 
   const reqBadge = useMemo(() => {
@@ -109,6 +111,10 @@ function SidebarContent({ onNavigate, collapsed = false }: { onNavigate?: () => 
     ).length
   }, [db.requisitions, branch, isMain])
   const alertBadge = alerts.filter((a) => a.level !== "info").length
+  const priceBadge = useMemo(
+    () => (branch && !isMain && can("price.review") ? priceDiffs(db, branch.id).length : 0),
+    [db, branch, isMain, can]
+  )
 
   return (
     <div className="glass flex h-full w-full flex-col overflow-hidden rounded-3xl">
@@ -117,7 +123,7 @@ function SidebarContent({ onNavigate, collapsed = false }: { onNavigate?: () => 
       </div>
       <nav className={cn("flex-1 space-y-4 overflow-x-hidden overflow-y-auto pb-3", collapsed ? "px-2.5" : "px-3")}>
         {NAV.map((g) => {
-          const items = g.items.filter((i) => can(i.perm) && (!i.only || (i.only === "main" ? isMain : !isMain)))
+          const items = g.items.filter((i) => navVisible(i, current))
           if (!items.length) return null
           return (
             <div key={g.label}>
@@ -129,7 +135,7 @@ function SidebarContent({ onNavigate, collapsed = false }: { onNavigate?: () => 
               <div className="space-y-0.5">
                 {items.map((item) => {
                   const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
-                  const badge = item.badge === "alerts" ? alertBadge : item.badge === "requisitions" ? reqBadge : 0
+                  const badge = item.badge === "alerts" ? alertBadge : item.badge === "requisitions" ? reqBadge : item.badge === "prices" ? priceBadge : 0
                   const badgeText = badge > 99 ? "99+" : badge
                   const badgeColor = active ? "bg-white/25 text-white" : item.badge === "alerts" ? "bg-rose-500 text-white" : "bg-indigo-100 text-indigo-700"
                   const link = (
@@ -182,7 +188,7 @@ function SidebarContent({ onNavigate, collapsed = false }: { onNavigate?: () => 
       {collapsed ? (
         <Tooltip>
           <TooltipTrigger asChild>
-            <div className="m-2.5 mt-0 grid place-items-center rounded-2xl bg-white/80 p-2 ring-1 ring-slate-900/5">
+            <div className="m-2.5 mt-0 grid place-items-center rounded-[calc(var(--radius-3xl)-10px)] bg-white/80 p-2 ring-1 ring-slate-900/5">
               <UserAvatar user={user} className="size-9" />
             </div>
           </TooltipTrigger>
@@ -191,7 +197,7 @@ function SidebarContent({ onNavigate, collapsed = false }: { onNavigate?: () => 
           </TooltipContent>
         </Tooltip>
       ) : (
-        <div className="m-3 mt-0 flex items-center gap-2.5 rounded-2xl bg-white/80 p-2.5 ring-1 ring-slate-900/5">
+        <div className="m-3 mt-0 flex items-center gap-2.5 rounded-[calc(var(--radius-3xl)-12px)] bg-white/80 p-2.5 ring-1 ring-slate-900/5">
           <UserAvatar user={user} className="size-9" />
           <div className="min-w-0 flex-1 leading-tight">
             <div className="truncate text-[13px] font-medium">{user.name}</div>

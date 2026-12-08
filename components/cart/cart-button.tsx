@@ -15,6 +15,7 @@ import { useCurrent } from "@/hooks/use-current"
 import { num } from "@/lib/format"
 import { branchStock } from "@/lib/selectors"
 import { useDatabase } from "@/lib/store"
+import { drugName } from "@/lib/drug-meta"
 
 /** Topbar cart button + side sheet. Hidden where the cart is not available. */
 export function CartButton() {
@@ -81,11 +82,11 @@ function CartPanel({ onDone }: { onDone: () => void }) {
         <EmptyState
           icon={ShoppingBasket}
           title="ตะกร้าว่าง"
-          description="กดปุ่ม 'ใส่ตะกร้า' ที่หน้ารายการยา รายละเอียดยา หรือสต็อกยา เพื่อเลือกยาเก็บไว้"
+          description="กดปุ่ม 'ใส่ตะกร้า' ที่หน้าสต็อกยาหรือรายละเอียดยา เพื่อเลือกยาเก็บไว้"
           className="flex-1"
           action={
             <Button variant="outline" asChild onClick={onDone}>
-              <Link href="/drugs">ไปหน้ารายการยา</Link>
+              <Link href="/inventory">ไปหน้าสต็อกยา</Link>
             </Button>
           }
         />
@@ -102,7 +103,7 @@ function CartPanel({ onDone }: { onDone: () => void }) {
                     <div className="flex items-start gap-2">
                       <Link href={`/drugs/${it.drugId}`} onClick={onDone} className="min-w-0 flex-1 leading-tight hover:text-primary">
                         <div className="truncate text-[13px] font-medium">
-                          {it.drug.genericName} <span className="text-muted-foreground">{it.drug.strength}</span>
+                          {drugName(it.drug)}
                         </div>
                         <div className="font-mono text-[11px] text-muted-foreground">{it.drug.code}</div>
                       </Link>
@@ -110,7 +111,7 @@ function CartPanel({ onDone }: { onDone: () => void }) {
                         variant="ghost"
                         size="icon-sm"
                         className="-mt-1 -mr-1 text-muted-foreground hover:text-rose-600"
-                        aria-label={`นำ ${it.drug.genericName} ออกจากตะกร้า`}
+                        aria-label={`นำ ${drugName(it.drug)} ออกจากตะกร้า`}
                         onClick={() => cart.remove(it.drugId)}
                       >
                         <Trash2 />
@@ -139,7 +140,7 @@ function CartPanel({ onDone }: { onDone: () => void }) {
                           }}
                           inputMode="numeric"
                           placeholder="อัตโนมัติ"
-                          aria-label={`จำนวน ${it.drug.genericName}`}
+                          aria-label={`จำนวน ${drugName(it.drug)}`}
                           className="num h-7 w-20 px-1 text-center text-xs placeholder:text-[11px]"
                         />
                         <Button variant="outline" size="icon-sm" aria-label="เพิ่ม" onClick={() => cart.setQty(it.drugId, (qty ?? 0) + 1)}>

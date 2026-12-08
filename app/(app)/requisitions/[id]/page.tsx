@@ -20,8 +20,9 @@ import {
 } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Label } from "@/components/ui/label"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { TablePagination } from "@/components/app/table-pagination"
@@ -29,6 +30,7 @@ import { PAGE_SIZE_OPTIONS, usePagination } from "@/hooks/use-pagination"
 import { Textarea } from "@/components/ui/textarea"
 import { BranchTypeBadge, ColumnFill, EmptyState, Forbidden, Panel, Pill, ReqStatusPill } from "@/components/app/bits"
 import { DrugImage } from "@/components/drug/drug-image"
+import { QtyHint, QtyInput } from "@/components/drug/qty"
 import { ReqStepper } from "@/components/requisition/req-stepper"
 import { ShipDialog } from "@/components/requisition/ship-dialog"
 import { useCurrent } from "@/hooks/use-current"
@@ -39,6 +41,7 @@ import { branchMap, drugMap, qtyAt, reqValue, userName } from "@/lib/selectors"
 import { useDatabase, useDB } from "@/lib/store"
 import type { Requisition } from "@/lib/types"
 import { cn } from "@/lib/utils"
+import { drugName } from "@/lib/drug-meta"
 
 type Mode = "view" | "approve" | "receive"
 
@@ -75,19 +78,22 @@ function RequisitionDetail() {
 function Detail({ req }: { req: Requisition }) {
   const db = useDatabase()
   const commit = useDB((s) => s.commit)
-  const { branch, user, can } = useCurrent()
+  const { branch, user, can, isSystem } = useCurrent()
   const bm = branchMap(db.branches)
   const dm = drugMap(db.drugs)
   const from = bm.get(req.fromBranchId)!
   const to = bm.get(req.toBranchId)!
-  const atMain = branch?.id === req.toBranchId
-  const atSub = branch?.id === req.fromBranchId
+  // Super Admin acts for both sides (approve, ship, receive) without switching branch
+  const atMain = isSystem || branch?.id === req.toBranchId
+  const atSub = isSystem || branch?.id === req.fromBranchId
 
   const [mode, setMode] = useState<Mode>("view")
   const [qty, setQty] = useState<Record<string, string>>({})
   const [note, setNote] = useState("")
   const [dialog, setDialog] = useState<null | "reject" | "cancel" | "ship">(null)
   const [reason, setReason] = useState("")
+  /** approve mode: off-list drugs to add to the branch's list, with min/max */
+  const [listAdd, setListAdd] = useState<Record<string, { on: boolean; min: string; max: string }>>({})
   const itemsPg = usePagination(req.items, { resetKey: req.id })
 
   const canApprove = req.status === "pending" && atMain && can("requisition.approve")
@@ -97,6 +103,7 @@ function Detail({ req }: { req: Requisition }) {
 
   const startApprove = () => {
     setQty(Object.fromEntries(req.items.map((it) => [it.drugId, String(Math.min(it.requestedQty, qtyAt(db, req.toBranchId, it.drugId)))])))
+    setListAdd(Object.fromEntries(req.items.filter((it) => it.offList).map((it) => [it.drugId, { on: false, min: "", max: "" }])))
     setMode("approve")
   }
   const startReceive = () => {
@@ -104,6 +111,19 @@ function Detail({ req }: { req: Requisition }) {
     setMode("receive")
   }
   const parsed = Object.fromEntries(Object.entries(qty).map(([k, v]) => [k, Math.max(0, Math.round(Number(v) || 0))]))
+
+  // off-list drugs still missing from the branch's list (central may have added one since)
+  const listed = new Set(db.branchItems.filter((i) => i.branchId === req.fromBranchId).map((i) => i.drugId))
+  const offItems = req.items.filter((it) => it.offList)
+  const canAddToList = (drugId: string) => !listed.has(drugId)
+  const listAdds = Object.fromEntries(
+    Object.entries(listAdd)
+      .filter(([id, a]) => a.on && canAddToList(id))
+      .map(([id, a]) => [id, { min: Math.max(0, Math.round(Number(a.min) || 0)), max: Math.max(0, Math.round(Number(a.max) || 0)) }])
+  )
+  const listAddsBad = Object.values(listAdds).some((a) => a.max > 0 && a.max < a.min)
+  const patchAdd = (id: string, p: Partial<{ on: boolean; min: string; max: string }>) =>
+    setListAdd((m) => ({ ...m, [id]: { ...(m[id] ?? { on: false, min: "", max: "" }), ...p } }))
 
   const showApproved = req.items.some((i) => i.approvedQty != null)
   const showShipped = req.items.some((i) => i.shippedQty != null)
@@ -184,6 +204,9 @@ function Detail({ req }: { req: Requisition }) {
       </section>
 
       {/* hint banners for the waiting party */}
+      {req.status === "pending" && atMain && offItems.length > 0 && (
+        <Hint tone="amber">ใบเบิกนี้มียานอกรายการของ{from.shortName} {offItems.length} รายการ — พิจารณาเหตุผลที่สาขาระบุ และเลือกเพิ่มเข้ารายการสาขาได้ตอนอนุมัติ</Hint>
+      )}
       {req.status === "pending" && atSub && <Hint tone="amber">รอคลังกลางตรวจสอบและอนุมัติ — คุณจะได้รับการแจ้งเตือนเมื่อสถานะเปลี่ยน</Hint>}
       {req.status === "approved" && atSub && <Hint tone="indigo">คลังกลางอนุมัติแล้ว กำลังจัดเตรียมยาเพื่อจัดส่ง</Hint>}
       {req.status === "shipped" && atMain && <Hint tone="sky">จัดส่งแล้ว รอ{from.shortName}ยืนยันรับยา</Hint>}
@@ -198,7 +221,7 @@ function Detail({ req }: { req: Requisition }) {
                 <div className="font-semibold">{mode === "approve" ? "กำหนดจำนวนที่อนุมัติ" : mode === "receive" ? "ตรวจรับยา" : "รายการยา"}</div>
                 <div className="text-xs text-muted-foreground">
                   {mode === "approve"
-                    ? "ค่าเริ่มต้น = จำนวนที่ขอ (ไม่เกินยอดคงเหลือในคลังกลาง) · ใส่ 0 หากไม่อนุมัติรายการนั้น"
+                    ? `ค่าเริ่มต้น = จำนวนที่ขอ (ไม่เกินยอดคงเหลือในคลังกลาง) · ใส่ 0 หากไม่อนุมัติรายการนั้น${offItems.length ? " · ยานอกรายการ: ติ๊ก 'เพิ่มเข้ารายการสาขา' เพื่อให้สาขาเบิกได้ตามปกติครั้งต่อไป" : ""}`
                     : mode === "receive"
                       ? "ตรวจนับยาที่ได้รับจริง หากไม่ตรงกับที่จัดส่ง ระบบจะแจ้งคลังกลาง"
                       : "จำนวนในแต่ละขั้นตอนของใบเบิก"}
@@ -230,25 +253,68 @@ function Detail({ req }: { req: Requisition }) {
                           <DrugImage drug={d} variant="thumb" className="size-9" />
                           <div className="leading-tight">
                             <Link href={`/drugs/${d.id}`} className="font-medium hover:text-primary">
-                              {d.genericName} <span className="text-muted-foreground">{d.strength}</span>
+                              {drugName(d)}
                             </Link>
                             <div className="text-[11px] text-muted-foreground">
                               <span className="font-mono">{d.code}</span> · {d.unit}
-                              {it.note && ` · ${it.note}`}
+                              {it.note && !it.offList && ` · ${it.note}`}
                             </div>
+                            {it.offList && (
+                              <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
+                                {it.addedToList ? (
+                                  <Pill className="h-5 bg-emerald-50 px-2 text-[10px] text-emerald-700 ring-emerald-200">เพิ่มเข้ารายการสาขาแล้ว</Pill>
+                                ) : (
+                                  <Pill className="h-5 bg-amber-50 px-2 text-[10px] text-amber-700 ring-amber-200">นอกรายการสาขา</Pill>
+                                )}
+                                {it.note && <span className="text-muted-foreground">เหตุผล: {it.note}</span>}
+                              </div>
+                            )}
                           </div>
                         </div>
+                        {mode === "approve" && it.offList && canAddToList(it.drugId) && (
+                          <div className="mt-2 ml-12 flex flex-wrap items-center gap-2 text-xs">
+                            <label className="flex cursor-pointer items-center gap-1.5">
+                              <Checkbox checked={!!listAdd[it.drugId]?.on} onCheckedChange={(v) => patchAdd(it.drugId, { on: v === true })} />
+                              เพิ่มเข้ารายการ{from.shortName}
+                            </label>
+                            {listAdd[it.drugId]?.on && (
+                              <>
+                                <Input
+                                  inputMode="numeric"
+                                  value={listAdd[it.drugId]?.min ?? ""}
+                                  onChange={(e) => patchAdd(it.drugId, { min: e.target.value })}
+                                  placeholder="min"
+                                  aria-label={`จุดสั่งซื้อ (min) ${drugName(d)}`}
+                                  className="num h-7 w-20 text-xs"
+                                />
+                                <Input
+                                  inputMode="numeric"
+                                  value={listAdd[it.drugId]?.max ?? ""}
+                                  onChange={(e) => patchAdd(it.drugId, { max: e.target.value })}
+                                  placeholder="max"
+                                  aria-label={`สต็อกสูงสุด (max) ${drugName(d)}`}
+                                  aria-invalid={(listAdds[it.drugId]?.max ?? 0) > 0 && listAdds[it.drugId].max < listAdds[it.drugId].min}
+                                  className="num h-7 w-20 text-xs"
+                                />
+                              </>
+                            )}
+                          </div>
+                        )}
                       </TableCell>
-                      <TableCell className="num text-right font-medium">{num(it.requestedQty)}</TableCell>
+                      <TableCell className="num text-right font-medium">
+                        {num(it.requestedQty)}
+                        <QtyHint qty={it.requestedQty} drug={d} />
+                      </TableCell>
                       {mode === "approve" && <TableCell className={cn("num text-right", avail < it.requestedQty && "text-amber-600")}>{num(avail)}</TableCell>}
                       {(showApproved || mode === "approve") && (
                         <TableCell className="num text-right">
                           {mode === "approve" ? (
-                            <Input
+                            <QtyInput
                               value={qty[it.drugId] ?? ""}
-                              onChange={(e) => setQty((q) => ({ ...q, [it.drugId]: e.target.value.replace(/\D/g, "") }))}
-                              inputMode="numeric"
-                              className={cn("num mx-auto h-8 w-24 text-center", (parsed[it.drugId] ?? 0) > avail && "border-amber-400")}
+                              onChange={(v) => setQty((q) => ({ ...q, [it.drugId]: v }))}
+                              drug={d}
+                              invalid={(parsed[it.drugId] ?? 0) > avail}
+                              ariaLabel={`จำนวนที่อนุมัติ ${drugName(d)}`}
                             />
                           ) : (
                             <span className={cn(it.approvedQty !== it.requestedQty && "text-amber-600")}>{num(it.approvedQty ?? 0)}</span>
@@ -259,11 +325,12 @@ function Detail({ req }: { req: Requisition }) {
                       {(showReceived || mode === "receive") && (
                         <TableCell className="num text-right">
                           {mode === "receive" ? (
-                            <Input
+                            <QtyInput
                               value={qty[it.drugId] ?? ""}
-                              onChange={(e) => setQty((q) => ({ ...q, [it.drugId]: e.target.value.replace(/\D/g, "") }))}
-                              inputMode="numeric"
-                              className={cn("num mx-auto h-8 w-24 text-center", (parsed[it.drugId] ?? 0) !== (it.shippedQty ?? 0) && "border-amber-400")}
+                              onChange={(v) => setQty((q) => ({ ...q, [it.drugId]: v }))}
+                              drug={d}
+                              invalid={(parsed[it.drugId] ?? 0) !== (it.shippedQty ?? 0)}
+                              ariaLabel={`จำนวนที่รับ ${drugName(d)}`}
                             />
                           ) : (
                             <span className={cn("font-medium", short ? "text-rose-600" : "text-emerald-600")}>
@@ -277,7 +344,7 @@ function Detail({ req }: { req: Requisition }) {
                         <TableCell className="pr-5">
                           <div className="flex flex-wrap gap-1">
                             {(it.lots ?? []).map((l) => (
-                              <span key={l.lotNo} className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[10px]" title={`หมดอายุ ${dateShort(l.expiryDate)}`}>
+                              <span key={l.lotNo} className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[10px]" title={l.expiryDate ? `หมดอายุ ${dateShort(l.expiryDate)}` : "ไม่มีข้อมูลวันหมดอายุ"}>
                                 {l.lotNo} ×{num(l.qty)}
                               </span>
                             ))}
@@ -313,9 +380,9 @@ function Detail({ req }: { req: Requisition }) {
                   </Button>
                   {mode === "approve" ? (
                     <Button
-                      disabled={Object.values(parsed).every((v) => v === 0)}
+                      disabled={Object.values(parsed).every((v) => v === 0) || listAddsBad}
                       onClick={() => {
-                        commit((d) => approveRequisition(d, req.id, parsed, note.trim(), user.id))
+                        commit((d) => approveRequisition(d, req.id, parsed, note.trim(), user.id, listAdds))
                         toast.success(`อนุมัติใบเบิก ${req.code} แล้ว`, { description: "แจ้งสาขาเรียบร้อย ขั้นต่อไป: จัดส่งยา" })
                       }}
                     >

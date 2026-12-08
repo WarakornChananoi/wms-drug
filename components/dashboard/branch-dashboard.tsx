@@ -21,12 +21,13 @@ import { ReqStepper } from "@/components/requisition/req-stepper"
 import { useCurrent } from "@/hooks/use-current"
 import { STOCK_STATUS } from "@/lib/constants"
 import { dateMed, dateTime, num, timeAgo } from "@/lib/format"
-import { branchMap, branchStock, bucketSum, dailySeries, daysUntil, expiryBuckets, pctChange, stockHistory, topDrugs, userName } from "@/lib/selectors"
+import { branchMap, branchStock, bucketSum, dailySeries, daysUntil, expiryBuckets, pctChange, stockHistory, topDrugs, userName, hasExpiry } from "@/lib/selectors"
 import { useDatabase } from "@/lib/store"
 import { cn } from "@/lib/utils"
 import { DashboardCalendar, expiryEvents, requisitionEvents, stockUpdateEvents } from "./dashboard-calendar"
 import { ExpirySummary } from "./expiry-summary"
 import { BarList, DailyBars } from "./charts"
+import { drugName } from "@/lib/drug-meta"
 
 export function BranchDashboard() {
   const db = useDatabase()
@@ -41,7 +42,7 @@ export function BranchDashboard() {
       .filter((r) => r.status === "out" || r.status === "critical" || r.status === "low")
       .sort((a, b) => a.qty / Math.max(1, a.min) - b.qty / Math.max(1, b.min))
     const expiring = rows
-      .flatMap((r) => r.lots.map((l) => ({ row: r, lot: l, days: daysUntil(l.expiryDate) })))
+      .flatMap((r) => r.lots.filter(hasExpiry).map((l) => ({ row: r, lot: l, days: daysUntil(l.expiryDate) })))
       .filter((x) => x.days <= db.settings.expiryWarnDays)
       .sort((a, b) => a.days - b.days)
     const reqs = db.requisitions.filter((r) => r.fromBranchId === branch.id)
@@ -270,7 +271,7 @@ export function BranchDashboard() {
                 <DrugImage drug={r.drug} variant="thumb" className="size-11" />
                 <Link href={`/drugs/${r.drug.id}`} className="min-w-0 flex-1">
                   <div className="truncate text-[13px] font-medium">
-                    {r.drug.genericName} <span className="text-muted-foreground">{r.drug.strength}</span>
+                    {drugName(r.drug)}
                   </div>
                   <div className="mt-1.5 flex items-center gap-2">
                     <MeterBar value={r.qty} max={r.max} marker={r.min} className="max-w-48" barClassName={STOCK_STATUS[r.status].bar} />
@@ -296,7 +297,7 @@ export function BranchDashboard() {
               label: (
                 <span className="flex items-center gap-2">
                   <DrugImage drug={t.drug} variant="thumb" className="size-6" />
-                  {t.drug.genericName} <span className="text-muted-foreground">{t.drug.strength}</span>
+                  {drugName(t.drug)}
                 </span>
               ),
               value: t.qty,
@@ -336,7 +337,7 @@ export function BranchDashboard() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-[13px] font-medium">
-                      {row.drug.genericName} {row.drug.strength}
+                      {drugName(row.drug)}
                     </div>
                     <div className="truncate text-[11px] text-muted-foreground">
                       Lot {lot.lotNo} · {days < 0 ? "หมดอายุแล้ว" : `exp ${dateMed(lot.expiryDate)}`} · {num(lot.qty)} {row.drug.unit}

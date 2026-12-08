@@ -123,12 +123,12 @@ export const MOVEMENT_PERIODS: Record<MovementPeriod, { label: string; span: str
 /** day / week / month / year switch for a panel header */
 export function MovementPeriodToggle({ value, onChange }: { value: MovementPeriod; onChange: (p: MovementPeriod) => void }) {
   return (
-    <ToggleGroup type="single" size="sm" spacing={0} value={value} onValueChange={(v) => v && onChange(v as MovementPeriod)} className="shrink-0 rounded-lg bg-muted p-0.5" aria-label="ช่วงเวลา">
+    <ToggleGroup type="single" size="sm" spacing={0.5} value={value} onValueChange={(v) => v && onChange(v as MovementPeriod)} className="shrink-0 rounded-[10px] bg-muted p-0.5" aria-label="ช่วงเวลา">
       {(Object.keys(MOVEMENT_PERIODS) as MovementPeriod[]).map((k) => (
         <ToggleGroupItem
           key={k}
           value={k}
-          className="h-7 rounded-md px-2.5 text-xs text-muted-foreground hover:bg-transparent hover:text-foreground data-[state=on]:bg-white data-[state=on]:text-foreground data-[state=on]:shadow-sm"
+          className="h-7 rounded-[8px] px-2.5 text-xs text-muted-foreground hover:bg-transparent hover:text-foreground data-[state=on]:bg-white data-[state=on]:text-foreground data-[state=on]:shadow-sm"
         >
           {MOVEMENT_PERIODS[k].label}
         </ToggleGroupItem>

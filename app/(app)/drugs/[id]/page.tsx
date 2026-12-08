@@ -14,8 +14,7 @@ import {
   PackageOpen,
   Pencil,
   Pill as PillIcon,
-  ShieldAlert,
-  Snowflake,
+  Tag,
   Trash2,
   TrendingDown,
   Warehouse,
@@ -41,13 +40,20 @@ import { DashboardCalendar, requisitionEvents, stockUpdateEvents, type CalendarE
 import { AddToCartButton } from "@/components/cart/add-to-cart-button"
 import { DrugFormDialog } from "@/components/drug/drug-form-dialog"
 import { DrugImage } from "@/components/drug/drug-image"
+import { PriceHistoryChart } from "@/components/drug/price-history-chart"
+import { QtyHint } from "@/components/drug/qty"
 import { useCurrent } from "@/hooks/use-current"
 import { deleteDrug } from "@/lib/actions"
-import { CATEGORIES, FORMS, STOCK_STATUS, STORAGE, TX_TYPES } from "@/lib/constants"
-import { baht2, dateShort, dateTime, num, time } from "@/lib/format"
-import { branchMap, branchStock, daysUntil, dayKey, pharmacyBranches, signFlow, stockMovement, userName, type MovementPeriod } from "@/lib/selectors"
+import { currentPrices, priceIndex } from "@/lib/central"
+import { packIndex, splitQty } from "@/lib/units"
+import { STOCK_STATUS, TX_TYPES } from "@/lib/constants"
+import { baht2, dateShort, dateTime, num, time, todayIso } from "@/lib/format"
+import { branchMap, branchStock, daysUntil, dayKey, hasExpiry, pharmacyBranches, signFlow, stockMovement, userName, type MovementPeriod } from "@/lib/selectors"
 import { useDatabase, useDB } from "@/lib/store"
 import { cn } from "@/lib/utils"
+import { drugName, uomLabel } from "@/lib/drug-meta"
+
+const LOT_SOURCE = { supplier: "ผู้จำหน่าย", transfer: "โอนจากคลัง", adjust: "ปรับยอด", import: "นำเข้าจากไฟล์ stock" } as const
 
 export default function DrugDetailPage() {
   const { can } = useCurrent()
@@ -108,6 +114,7 @@ function DrugDetail() {
     const row = branchStock(db, branch.id).find((r) => r.drug.id === drug.id)
     const expiries: CalendarEvent[] = (row?.lots ?? [])
       .filter((l) => l.qty > 0)
+      .filter(hasExpiry)
       .map((l) => ({
         id: `exp-${l.id}`,
         date: l.expiryDate.slice(0, 10),
@@ -135,6 +142,20 @@ function DrugDetail() {
     ]
   }, [db, drug, branch])
 
+  // central price list of this drug: what is in effect per unit, and the full history
+  const prices = useMemo(() => {
+    if (!drug) return null
+    const rows = priceIndex(db.prices).get(drug.id) ?? []
+    const today = todayIso()
+    const current = currentPrices(rows, today)
+    const units = [...new Set(rows.map((r) => r.uom))].sort((a, b) => (a === "" ? -1 : b === "" ? 1 : a.localeCompare(b)))
+    const history = [...rows].sort(
+      (a, b) => units.indexOf(a.uom) - units.indexOf(b.uom) || (b.startDate ?? "").localeCompare(a.startDate ?? "")
+    )
+    const mine = branch && branch.type === "sub" ? db.branchPrices.filter((p) => p.branchId === branch.id && p.drugId === drug.id) : []
+    return { today, current, units, history, mine }
+  }, [db.prices, db.branchPrices, drug, branch])
+
   if (!drug || !drug.active) {
     return (
       <div className="panel mx-auto mt-10 max-w-lg">
@@ -144,7 +165,7 @@ function DrugDetail() {
           description="รายการยานี้อาจถูกลบไปแล้ว หรือไม่ได้อยู่ในร้านยาที่คุณเลือก"
           action={
             <Button asChild variant="outline">
-              <Link href="/drugs">กลับรายการยา</Link>
+              <Link href="/inventory">กลับหน้าสต็อกยา</Link>
             </Button>
           }
         />
@@ -159,30 +180,36 @@ function DrugDetail() {
   const used30 = daily.reduce((s, d) => s + d.out, 0)
   const perDay = used30 / 30
   const coverDays = here && perDay > 0 ? Math.floor(here.qty / perDay) : null
-  const cat = CATEGORIES[drug.category]
   const lots = here?.lots ?? []
   const lotQty = lots.reduce((s, l) => s + l.qty, 0)
-  const margin = drug.price > 0 ? ((drug.price - drug.cost) / drug.price) * 100 : 0
 
+  const packs = packIndex(db.prices).get(drug.id) ?? []
   const info: { label: string; value: React.ReactNode }[] = [
     { label: "รหัสยา", value: <span className="font-mono">{drug.code}</span> },
-    { label: "บาร์โค้ด", value: <span className="font-mono">{drug.barcode || "-"}</span> },
-    { label: "ความแรง", value: drug.strength },
-    { label: "หน่วยนับ", value: drug.unit },
-    { label: "บรรจุภัณฑ์", value: `${num(drug.packSize)} ${drug.unit} / ${drug.packUnit}` },
+    { label: "รหัสบาร์โค้ด", value: <span className="font-mono">{drug.barcode || "-"}</span> },
+    { label: "ชื่อยาสามัญ", value: drug.genericName || "-" },
+    { label: "ประเภทยา", value: drug.drugType || "-" },
+    { label: "รูปแบบยา", value: drug.form || "-" },
+    { label: "ความแรง", value: drug.strength || "-" },
+    { label: "ขนาดบรรจุ", value: drug.packSize || "-" },
+    { label: "หน่วยนับ", value: drug.unit || "-" },
+    {
+      label: "หน่วยขายแบบแพ็ก",
+      value: packs.length ? packs.map((p) => `1 ${p.name} = ${num(p.factor)} ${drug.unit || "หน่วย"}`).join(" · ") : "-",
+    },
+    { label: "ราคาขาย/หน่วยนับ (คลังกลาง)", value: drug.price !== null ? baht2(drug.price) : "-" },
+    { label: "ผู้จัดจำหน่าย", value: drug.distributor || "-" },
     { label: "ผู้ผลิต", value: drug.manufacturer || "-" },
-    { label: "ต้นทุน/หน่วย", value: baht2(drug.cost) },
-    { label: "ราคาขาย/หน่วย", value: <>{baht2(drug.price)} <span className="text-xs text-emerald-600">({margin.toFixed(0)}%)</span></> },
-    { label: "จุดสั่งซื้อ (สาขาย่อย)", value: `${num(drug.reorderPoint)} ${drug.unit}` },
-    { label: "สต็อกสูงสุด (สาขาย่อย)", value: `${num(drug.maxStock)} ${drug.unit}` },
+    { label: "ISED", value: drug.ised || "-" },
+    { label: "สถานะ", value: drug.status || "-" },
   ]
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Button variant="ghost" size="sm" className="-ml-2 text-muted-foreground" asChild>
-          <Link href="/drugs">
-            <ArrowLeft /> รายการยาทั้งหมด
+          <Link href="/inventory">
+            <ArrowLeft /> สต็อกยา
           </Link>
         </Button>
         <div className="flex gap-2">
@@ -211,44 +238,53 @@ function DrugDetail() {
       <div className="grid gap-5 xl:grid-cols-[380px_1fr]">
         <section className="panel flex flex-col p-3">
           <div className="relative">
-            <DrugImage drug={drug} className="aspect-square w-full" />
+            <DrugImage drug={drug} className="aspect-square w-full rounded-[calc(var(--radius-2xl)-12px)]" />
             <div className="absolute top-3 left-3 flex flex-col items-start gap-1.5">
               {here ? <StockStatusPill status={here.status} /> : <Pill className="bg-white/90 text-slate-500 ring-slate-200">ไม่มีในสาขานี้</Pill>}
             </div>
           </div>
           <div className="flex-1 px-2 pt-4 pb-2">
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <span className="size-2 rounded-full" style={{ background: cat.color }} />
-              {cat.label}
-              <span>·</span>
-              {FORMS[drug.form].label}
+            <div className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+              <span className="font-mono">{drug.code}</span>
+              {drug.drugType && (
+                <>
+                  <span>·</span>
+                  {drug.drugType}
+                </>
+              )}
+              {drug.form && (
+                <>
+                  <span>·</span>
+                  {drug.form}
+                </>
+              )}
             </div>
             <h1 className="mt-1 text-2xl font-semibold tracking-tight">
-              {drug.genericName} <span className="font-normal text-muted-foreground">{drug.strength}</span>
+              {drugName(drug)}
             </h1>
-            <div className="text-sm text-muted-foreground">{drug.thaiName}</div>
+            {drug.genericName && <div className="text-sm text-muted-foreground">{drug.genericName}</div>}
             <div className="mt-3 flex flex-wrap gap-1.5">
-              <Pill className={drug.storage === "cold" ? "bg-sky-50 text-sky-700 ring-sky-200" : drug.storage === "controlled" ? "bg-violet-50 text-violet-700 ring-violet-200" : "bg-slate-50 text-slate-600 ring-slate-200"}>
-                {drug.storage === "cold" && <Snowflake className="size-3" />}
-                {STORAGE[drug.storage].label} · {STORAGE[drug.storage].hint}
-              </Pill>
-              {drug.highAlert && (
-                <Pill className="bg-rose-50 text-rose-700 ring-rose-200">
-                  <ShieldAlert className="size-3" /> High Alert Drug
+              {[drug.strength, drug.packSize, drug.unit].filter(Boolean).map((t) => (
+                <Pill key={t} className="bg-slate-50 text-slate-600 ring-slate-200">
+                  {t}
                 </Pill>
-              )}
-              {drug.controlled && <Pill className="bg-violet-50 text-violet-700 ring-violet-200">ยาควบคุมพิเศษ</Pill>}
+              ))}
+              {drug.status && drug.status !== "NORMAL" && <Pill className="bg-amber-50 text-amber-700 ring-amber-200">{drug.status}</Pill>}
             </div>
-            {drug.description && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{drug.description}</p>}
+            {drug.usage && (
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                <span className="font-medium text-foreground">วิธีใช้:</span> {drug.usage}
+              </p>
+            )}
           </div>
         </section>
 
         <div className="flex min-w-0 flex-col gap-5">
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <StatCard icon={Warehouse} tone="indigo" label={`คงเหลือที่${branch?.shortName ?? "สาขานี้"}`} value={num(here?.qty ?? 0)} unit={drug.unit}>
+            <StatCard icon={Warehouse} tone="indigo" label={`คงเหลือที่${branch?.shortName ?? "สาขานี้"}`} value={num(here?.qty ?? 0)} unit={drug.unit} hint={splitQty(here?.qty ?? 0, drug.unit, packs) ?? undefined}>
               {here && <MeterBar value={here.qty} max={Math.max(here.max, here.qty)} marker={here.min} barClassName={STOCK_STATUS[here.status].bar} />}
             </StatCard>
-            <StatCard icon={Boxes} tone="violet" label="คงเหลือทั้งเครือข่าย" value={num(network)} unit={drug.unit} hint={`มูลค่า ${baht2(networkValue)}`} />
+            <StatCard icon={Boxes} tone="violet" label="คงเหลือทั้งเครือข่าย" value={num(network)} unit={drug.unit} hint={[splitQty(network, drug.unit, packs), `มูลค่า ${baht2(networkValue)}`].filter(Boolean).join(" · ")} />
             <StatCard icon={TrendingDown} tone="amber" label="ใช้/โอนออก 30 วัน" value={num(used30)} unit={drug.unit} hint={`เฉลี่ย ${perDay.toFixed(1)} ${drug.unit}/วัน`} />
             <StatCard
               icon={CalendarClock}
@@ -256,7 +292,7 @@ function DrugDetail() {
               label="ใช้ได้อีกประมาณ"
               value={coverDays === null ? "-" : num(coverDays)}
               unit="วัน"
-              hint={here?.nextExpiry ? `ล็อตใกล้หมดอายุ ${dateShort(here.nextExpiry)}` : "ไม่มีล็อตคงเหลือ"}
+              hint={here?.nextExpiry ? `ล็อตใกล้หมดอายุ ${dateShort(here.nextExpiry)}` : lots.length ? "ไม่มีข้อมูลวันหมดอายุ" : "ไม่มีล็อตคงเหลือ"}
             />
           </div>
 
@@ -318,7 +354,10 @@ function DrugDetail() {
                   <TableCell>
                     {row ? <MeterBar value={row.qty} max={Math.max(row.max, row.qty)} marker={row.min} barClassName={STOCK_STATUS[row.status].bar} /> : <span className="text-xs text-muted-foreground">ยังไม่ได้ตั้งค่า</span>}
                   </TableCell>
-                  <TableCell className="num text-right font-medium">{num(row?.qty ?? 0)}</TableCell>
+                  <TableCell className="num text-right font-medium">
+                    {num(row?.qty ?? 0)}
+                    <QtyHint qty={row?.qty ?? 0} drug={drug} />
+                  </TableCell>
                   <TableCell className="num text-right text-xs text-muted-foreground">{row ? `${num(row.min)} / ${num(row.max)}` : "-"}</TableCell>
                   <TableCell className="text-xs">
                     {row?.nextExpiry ? (
@@ -338,6 +377,81 @@ function DrugDetail() {
         </Table>
         {seeAll && <TablePagination pagination={branchPg} unit="สาขา" className="px-5" />}
       </Panel>
+
+      {prices && (
+        <Panel
+          title="ราคาขาย"
+          description="ราคาคลังกลางที่ใช้อยู่ตอนนี้ กราฟและประวัติราคาจากไฟล์ราคายา"
+          icon={Tag}
+          bodyClassName="px-0 pb-1"
+        >
+          {prices.history.length === 0 ? (
+            <EmptyState icon={Tag} title="ยังไม่มีราคาจากไฟล์ราคายา" description={drug.price !== null ? `ราคาจากรายการยา ${baht2(drug.price)}/${drug.unit}` : undefined} className="py-6" />
+          ) : (
+            <div className="grid gap-5 px-5 lg:grid-cols-[minmax(0,320px)_1fr]">
+              <div className="space-y-2 self-start">
+                {prices.units.map((u) => {
+                  const cur = prices.current.get(u)
+                  const mine = prices.mine.find((p) => p.uom === u)
+                  return (
+                    <div key={u || "base"} className="rounded-xl px-3 py-2.5 ring-1 ring-slate-900/[0.07]">
+                      <div className="text-xs text-muted-foreground">ต่อ {uomLabel(drug, u)}</div>
+                      <div className="num text-lg font-semibold">{cur ? baht2(cur.price) : "-"}</div>
+                      {prices.mine.length > 0 || (branch?.type === "sub" && here) ? (
+                        <div className={cn("text-xs", mine && cur && mine.price !== cur.price ? "text-amber-700" : "text-muted-foreground")}>
+                          ราคา{branch?.shortName}: {mine ? baht2(mine.price) : "ยังไม่มี"}
+                          {mine && cur && mine.price !== cur.price && (
+                            <Link href="/prices" className="ml-1 underline">
+                              รอตรวจสอบ
+                            </Link>
+                          )}
+                        </div>
+                      ) : null}
+                    </div>
+                  )
+                })}
+              </div>
+              <PriceHistoryChart rows={prices.history} units={prices.units} unitLabel={(u) => uomLabel(drug, u)} today={prices.today} />
+              <div className="max-h-72 overflow-y-auto lg:col-span-2">
+                <Table>
+                  <TableHeader>
+                    <TableRow className="bg-muted/40 text-xs">
+                      <TableHead>หน่วย</TableHead>
+                      <TableHead className="text-right">ราคา</TableHead>
+                      <TableHead>เริ่ม</TableHead>
+                      <TableHead>สิ้นสุด</TableHead>
+                      <TableHead>สถานะ</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {prices.history.map((p) => {
+                      const live = prices.current.get(p.uom) === p
+                      const future = !!p.startDate && p.startDate > prices.today
+                      return (
+                        <TableRow key={p.id} className={cn("text-xs", live && "bg-emerald-50/50")}>
+                          <TableCell>{uomLabel(drug, p.uom)}</TableCell>
+                          <TableCell className="num text-right font-medium">{baht2(p.price)}</TableCell>
+                          <TableCell>{p.startDate ? dateShort(p.startDate) : "-"}</TableCell>
+                          <TableCell>{p.endDate ? dateShort(p.endDate) : "-"}</TableCell>
+                          <TableCell>
+                            {live ? (
+                              <Pill className="bg-emerald-50 text-emerald-700 ring-emerald-200">ใช้อยู่</Pill>
+                            ) : future ? (
+                              <Pill className="bg-sky-50 text-sky-700 ring-sky-200">มีผลในอนาคต</Pill>
+                            ) : (
+                              <span className="text-muted-foreground">ประวัติ</span>
+                            )}
+                          </TableCell>
+                        </TableRow>
+                      )
+                    })}
+                  </TableBody>
+                </Table>
+              </div>
+            </div>
+          )}
+        </Panel>
+      )}
 
       {/* row 3: the drug facts set the height; lots and movements share it and scroll inside when long */}
       <div className="grid gap-5 xl:grid-cols-[380px_1fr]">
@@ -376,22 +490,22 @@ function DrugDetail() {
             {lots.length ? (
               <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
                 {lots.map((l, i) => {
-                  const d = daysUntil(l.expiryDate)
+                  const d = l.expiryDate ? daysUntil(l.expiryDate) : null
                   return (
                     <div key={l.id} className="flex items-center gap-3 rounded-xl px-3 py-2.5 ring-1 ring-slate-900/[0.07]">
                       <div className={cn("grid size-8 shrink-0 place-items-center rounded-lg text-xs font-semibold", i === 0 ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>{i + 1}</div>
                       <div className="min-w-0 flex-1">
                         <div className="truncate font-mono text-sm font-medium">{l.lotNo}</div>
                         <div className="truncate text-xs text-muted-foreground">
-                          รับเข้า {dateShort(l.receivedAt)} · {l.source === "supplier" ? "ผู้จำหน่าย" : l.source === "transfer" ? "โอนจากคลัง" : "ปรับยอด"}
+                          รับเข้า {dateShort(l.receivedAt)} · {LOT_SOURCE[l.source]}
                         </div>
                       </div>
                       <div className="shrink-0 text-right">
                         <div className="num text-sm font-semibold">
                           {num(l.qty)} <span className="text-xs font-normal text-muted-foreground">{drug.unit}</span>
                         </div>
-                        <div className={cn("text-xs", d < 0 ? "text-rose-600" : d <= db.settings.expiryWarnDays ? "text-amber-600" : "text-muted-foreground")}>
-                          หมดอายุ {dateShort(l.expiryDate)}
+                        <div className={cn("text-xs", d === null ? "text-muted-foreground" : d < 0 ? "text-rose-600" : d <= db.settings.expiryWarnDays ? "text-amber-600" : "text-muted-foreground")}>
+                          {l.expiryDate ? `หมดอายุ ${dateShort(l.expiryDate)}` : "ไม่มีข้อมูลวันหมดอายุ"}
                         </div>
                       </div>
                     </div>
@@ -444,7 +558,7 @@ function DrugDetail() {
       <AlertDialog open={deleting} onOpenChange={setDeleting}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>ลบรายการยา {drug.genericName}?</AlertDialogTitle>
+            <AlertDialogTitle>ลบรายการยา {drugName(drug)}?</AlertDialogTitle>
             <AlertDialogDescription>
               รายการยาจะถูกซ่อนจากทุกสาขา ประวัติการเคลื่อนไหวและรายงานย้อนหลังยังคงอยู่
               {network > 0 && <span className="mt-2 block font-medium text-amber-700">ยังมียาคงเหลือในเครือข่าย {num(network)} {drug.unit}</span>}
@@ -456,8 +570,8 @@ function DrugDetail() {
               variant="destructive"
               onClick={() => {
                 commit((d) => deleteDrug(d, drug.id))
-                toast.success(`ลบ ${drug.genericName} แล้ว`)
-                router.push("/drugs")
+                toast.success(`ลบ ${drugName(drug)} แล้ว`)
+                router.push("/inventory?view=catalog")
               }}
             >
               ลบรายการยา

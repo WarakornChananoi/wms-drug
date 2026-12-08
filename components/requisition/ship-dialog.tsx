@@ -14,6 +14,7 @@ import { branchMap, daysUntil, drugMap, lotsAt } from "@/lib/selectors"
 import { useDatabase, useDB } from "@/lib/store"
 import type { Requisition } from "@/lib/types"
 import { cn } from "@/lib/utils"
+import { drugName } from "@/lib/drug-meta"
 
 /** lot chips shown per row before collapsing into "+N" */
 const LOTS_SHOWN = 3
@@ -56,7 +57,7 @@ function ShipBody({ req, onClose }: { req: Requisition; onClose: () => void }) {
           if (!drug) return []
           const want = it.approvedQty ?? 0
           let left = want
-          const lots: { lotNo: string; expiryDate: string; qty: number; cost: number }[] = []
+          const lots: { lotNo: string; expiryDate: string | null; qty: number; cost: number }[] = []
           for (const l of lotsAt(db, req.toBranchId, it.drugId)) {
             if (left <= 0) break
             const t = Math.min(l.qty, left)
@@ -83,7 +84,7 @@ function ShipBody({ req, onClose }: { req: Requisition; onClose: () => void }) {
   const visible = rows.filter(
     (r) =>
       (filter === "all" || r.shortage > 0) &&
-      (!q || [r.drug.genericName, r.drug.code, ...r.lots.map((l) => l.lotNo)].some((s) => s?.toLowerCase().includes(q)))
+      (!q || [drugName(r.drug), r.drug.code, ...r.lots.map((l) => l.lotNo)].some((s) => s?.toLowerCase().includes(q)))
   )
 
   const ship = () => {
@@ -155,7 +156,7 @@ function ShipBody({ req, onClose }: { req: Requisition; onClose: () => void }) {
                   key={f}
                   type="button"
                   onClick={() => setFilter(f)}
-                  className={cn("rounded-md px-2.5 py-1 font-medium transition-colors", filter === f ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")}
+                  className={cn("rounded-[calc(var(--radius-lg)-2px)] px-2.5 py-1 font-medium transition-colors", filter === f ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")}
                 >
                   {f === "all" ? `ทั้งหมด ${num(rows.length)}` : `ขาด ${num(totals.short)}`}
                 </button>
@@ -178,8 +179,8 @@ function ShipBody({ req, onClose }: { req: Requisition; onClose: () => void }) {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <div className="truncate font-medium" title={`${drug.genericName} ${drug.strength}`}>
-                          {drug.genericName} <span className="font-normal text-muted-foreground">{drug.strength}</span>
+                        <div className="truncate font-medium" title={drugName(drug)}>
+                          {drugName(drug)}
                         </div>
                         <div className="truncate text-[11px] text-muted-foreground">
                           <span className="font-mono">{drug.code}</span> · {drug.unit}
@@ -210,7 +211,7 @@ function ShipBody({ req, onClose }: { req: Requisition; onClose: () => void }) {
                           className="rounded-md bg-muted px-1.5 py-0.5 text-[11px] text-muted-foreground"
                           title={lots
                             .slice(LOTS_SHOWN)
-                            .map((l) => `${l.lotNo} · exp ${dateShort(l.expiryDate)} · ×${num(l.qty)}`)
+                            .map((l) => `${l.lotNo}${l.expiryDate ? ` · exp ${dateShort(l.expiryDate)}` : ""} · ×${num(l.qty)}`)
                             .join("\n")}
                         >
                           +{num(extra)} ล็อต
@@ -263,7 +264,13 @@ function Stat({ label, value, unit }: { label: string; value: string; unit?: str
   )
 }
 
-function LotChip({ lot, warn }: { lot: { lotNo: string; expiryDate: string; qty: number }; warn: number }) {
+function LotChip({ lot, warn }: { lot: { lotNo: string; expiryDate: string | null; qty: number }; warn: number }) {
+  if (!lot.expiryDate)
+    return (
+      <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-700" title="ไม่มีข้อมูลวันหมดอายุ">
+        {lot.lotNo} · ×{num(lot.qty)}
+      </span>
+    )
   const d = daysUntil(lot.expiryDate)
   const tone = d < 0 ? "bg-rose-50 text-rose-700" : d <= warn ? "bg-amber-50 text-amber-800" : "bg-indigo-50 text-indigo-700"
   return (

@@ -1,50 +1,21 @@
-import type {
-  CategoryKey,
-  DosageForm,
-  Permission,
-  ReqStatus,
-  StorageCondition,
-  TxType,
-} from "./types"
+import type { ImportKind, Permission, ReqStatus, TxType } from "./types"
 
-export const CATEGORIES: Record<CategoryKey, { label: string; color: string }> = {
-  analgesic: { label: "ยาแก้ปวด/ลดไข้", color: "#f97316" },
-  antibiotic: { label: "ยาปฏิชีวนะ", color: "#ef4444" },
-  antidiabetic: { label: "ยาเบาหวาน", color: "#8b5cf6" },
-  cardiovascular: { label: "ยาหัวใจและหลอดเลือด", color: "#ec4899" },
-  lipid: { label: "ยาลดไขมัน", color: "#f59e0b" },
-  respiratory: { label: "ยาระบบทางเดินหายใจ", color: "#0ea5e9" },
-  gastro: { label: "ยาระบบทางเดินอาหาร", color: "#14b8a6" },
-  anticoagulant: { label: "ยาต้านการแข็งตัวของเลือด", color: "#dc2626" },
-  vitamin: { label: "วิตามิน/เกลือแร่", color: "#eab308" },
-  derm: { label: "ยาภายนอก/ผิวหนัง", color: "#10b981" },
-  eye: { label: "ยาตา/หู", color: "#06b6d4" },
-  hormone: { label: "ฮอร์โมน/สเตียรอยด์", color: "#a855f7" },
-  cns: { label: "ยาระบบประสาท/จิตเวช", color: "#6366f1" },
-  fluid: { label: "สารน้ำ/IV", color: "#3b82f6" },
-  emergency: { label: "ยาฉุกเฉิน", color: "#e11d48" },
-  antihistamine: { label: "ยาแก้แพ้", color: "#84cc16" },
-}
-
-export const FORMS: Record<DosageForm, { label: string; unit: string }> = {
-  tablet: { label: "ยาเม็ด", unit: "เม็ด" },
-  capsule: { label: "แคปซูล", unit: "แคปซูล" },
-  syrup: { label: "ยาน้ำ", unit: "ขวด" },
-  injection: { label: "ยาฉีด", unit: "ขวด" },
-  cream: { label: "ครีม/ขี้ผึ้ง", unit: "หลอด" },
-  drops: { label: "ยาหยอด", unit: "ขวด" },
-  inhaler: { label: "ยาพ่น", unit: "หลอด" },
-  iv: { label: "สารน้ำ IV", unit: "ถุง" },
-  sachet: { label: "ผงซอง", unit: "ซอง" },
-  suppository: { label: "ยาเหน็บ", unit: "แท่ง" },
-  patch: { label: "แผ่นแปะ", unit: "แผ่น" },
-  pen: { label: "ปากกาฉีดยา", unit: "ปากกา" },
-}
-
-export const STORAGE: Record<StorageCondition, { label: string; hint: string }> = {
-  room: { label: "อุณหภูมิห้อง", hint: "ไม่เกิน 30°C" },
-  cold: { label: "ตู้เย็น", hint: "2–8°C" },
-  controlled: { label: "ตู้ยาควบคุม", hint: "ล็อกกุญแจ ทะเบียนควบคุม" },
+export const IMPORT_KINDS: Record<ImportKind, { label: string; file: string; description: string }> = {
+  drugs: {
+    label: "ข้อมูลยา",
+    file: "ข้อมูลยา",
+    description: "รหัสยา ชื่อยา ประเภท รูปแบบ หน่วยนับ บาร์โค้ด — เพิ่มเข้าสต็อกยาของคลังกลางทันที รหัสยาที่มีอยู่แล้วจะถูกอัปเดต",
+  },
+  prices: {
+    label: "ข้อมูลราคายา",
+    file: "ราคายา",
+    description: "ราคาขายทุกหน่วย พร้อมวันเริ่ม/สิ้นสุด — สาขาต้องตรวจสอบก่อนใช้ราคาใหม่",
+  },
+  stock: {
+    label: "ข้อมูล stock ยา",
+    file: "stock ยา",
+    description: "ยอดคงเหลือและตำแหน่งจัดเก็บของคลังกลาง — ยอดในไฟล์แทนที่ยอดเดิม",
+  },
 }
 
 export const TX_TYPES: Record<TxType, { label: string; color: string }> = {
@@ -109,6 +80,14 @@ export const PERMISSION_GROUPS: {
       { key: "inventory.receive", label: "รับยาเข้าคลังจากผู้จำหน่าย" },
       { key: "inventory.adjust", label: "ปรับปรุงยอด/ตัดจำหน่าย" },
       { key: "inventory.update", label: "อัปเดตสต็อกสาขา", hint: "บันทึกการจ่ายยา/นับสต็อก" },
+    ],
+  },
+  {
+    label: "คลังกลาง",
+    items: [
+      { key: "central.import", label: "นำเข้าข้อมูลคลังกลาง", hint: "อัปโหลดไฟล์รายการยา ราคายา และ stock ยา" },
+      { key: "central.assign", label: "เพิ่มยาเข้าสาขาจากคลังกลาง", hint: "ไม่ต้องผ่านใบเบิก" },
+      { key: "price.review", label: "ตรวจสอบและอัปเดตราคาสาขา" },
     ],
   },
   {

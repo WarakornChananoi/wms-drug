@@ -3,6 +3,7 @@
  * returns a new one (never mutates the input), so they can be passed to
  * `useDB.getState().commit(...)`.
  */
+import { acceptPrices, seedBranchPrices } from "./central"
 import { lotsAt, mainBranchOf, qtyAt } from "./selectors"
 import type {
   AppNotification,
@@ -73,18 +74,8 @@ function consumeLots(lots: StockLot[], db: Database, branchId: ID, drugId: ID, q
 
 function ensureItem(items: BranchItem[], branch: Branch, drug: Drug): BranchItem[] {
   if (items.some((i) => i.branchId === branch.id && i.drugId === drug.id)) return items
-  const factor = branch.type === "main" ? 5 : 1
-  return [
-    ...items,
-    {
-      id: uid("bi"),
-      branchId: branch.id,
-      drugId: drug.id,
-      min: drug.reorderPoint * factor,
-      max: drug.maxStock * factor,
-      location: "",
-    },
-  ]
+  // no reorder point in the drug list: set per branch on the stock page
+  return [...items, { id: uid("bi"), branchId: branch.id, drugId: drug.id, min: 0, max: 0, location: "" }]
 }
 
 // ---------------------------------------------------------------------------
@@ -97,7 +88,7 @@ export function addDrug(
   db: Database,
   pharmacyId: ID,
   input: DrugInput,
-  initial: { lotNo: string; expiryDate: string; qty: number } | null,
+  initial: { lotNo: string; expiryDate: string | null; qty: number } | null,
   userId: ID
 ): [Database, Drug] {
   const drug: Drug = { ...input, id: uid("drg"), pharmacyId, active: true, createdAt: nowIso(), updatedAt: nowIso() }
@@ -106,7 +97,7 @@ export function addDrug(
   if (main) {
     next = { ...next, branchItems: ensureItem(next.branchItems, main, drug) }
     if (initial && initial.qty > 0) {
-      next = receiveStock(next, { branchId: main.id, drugId: drug.id, lotNo: initial.lotNo, expiryDate: initial.expiryDate, qty: initial.qty, cost: drug.cost, note: "ยอดเริ่มต้น" }, userId)
+      next = receiveStock(next, { branchId: main.id, drugId: drug.id, lotNo: initial.lotNo, expiryDate: initial.expiryDate, qty: initial.qty, cost: drug.price ?? 0, note: "ยอดเริ่มต้น" }, userId)
     }
   }
   return [next, drug]
@@ -130,7 +121,7 @@ export function deleteDrug(db: Database, id: ID): Database {
 
 export function receiveStock(
   db: Database,
-  input: { branchId: ID; drugId: ID; lotNo: string; expiryDate: string; qty: number; cost: number; note?: string },
+  input: { branchId: ID; drugId: ID; lotNo: string; expiryDate: string | null; qty: number; cost: number; note?: string },
   userId: ID
 ): Database {
   const branch = db.branches.find((b) => b.id === input.branchId)!
@@ -256,7 +247,7 @@ export function recordCount(
         const drug = db.drugs.find((d) => d.id === it.drugId)!
         const expiry = new Date(Date.now() + 365 * 86400000).toISOString().slice(0, 10)
         const lotNo = `ADJ-${Date.now().toString(36).toUpperCase().slice(-5)}`
-        lots = [...lots, { id: uid("lot"), branchId, drugId: it.drugId, lotNo, expiryDate: expiry, qty: diff, cost: drug.cost, receivedAt: nowIso(), source: "adjust" }]
+        lots = [...lots, { id: uid("lot"), branchId, drugId: it.drugId, lotNo, expiryDate: expiry, qty: diff, cost: drug.price ?? 0, receivedAt: nowIso(), source: "adjust" }]
         txs.push(makeTx({ branchId, drugId: it.drugId, lotNo, type: "adjust", qty: diff, by: userId, note: "พบยาเกินจากการนับสต็อก" }))
       }
     }
@@ -314,6 +305,92 @@ function finishStockUpdate(
 }
 
 // ---------------------------------------------------------------------------
+// Central warehouse → branch (no requisition)
+// ---------------------------------------------------------------------------
+
+export interface AssignResult {
+  /** drugs newly registered at the branch */
+  added: number
+  /** units moved from the central warehouse */
+  moved: number
+  /** drugs that got less than asked for (not enough central stock) */
+  short: { drugId: ID; asked: number; moved: number }[]
+}
+
+/**
+ * The central warehouse adds drugs to a branch directly: each drug is registered at the branch
+ * (with the central prices in effect), and when a quantity is given it is moved from the central
+ * stock lot by lot (FEFO), like a requisition that skips approval and shipping.
+ */
+export function assignToBranch(
+  db: Database,
+  input: { branchId: ID; items: { drugId: ID; qty: number }[]; note?: string },
+  userId: ID
+): [Database, AssignResult] {
+  const branch = db.branches.find((b) => b.id === input.branchId)!
+  const main = mainBranchOf(db, branch.pharmacyId)
+  const dm = new Map(db.drugs.map((d) => [d.id, d]))
+  const at = nowIso()
+  const ref = `AS-${Date.now().toString(36).toUpperCase()}`
+  let lots = db.lots
+  let branchItems = db.branchItems
+  const txs: StockTx[] = []
+  const newDrugs: ID[] = []
+  const result: AssignResult = { added: 0, moved: 0, short: [] }
+  const had = new Set(db.branchItems.filter((i) => i.branchId === branch.id).map((i) => i.drugId))
+  for (const it of input.items) {
+    const drug = dm.get(it.drugId)
+    if (!drug) continue
+    if (!had.has(drug.id)) {
+      branchItems = ensureItem(branchItems, branch, drug)
+      newDrugs.push(drug.id)
+      result.added++
+    }
+    if (!main || it.qty <= 0) continue
+    const r = consumeLots(lots, { ...db, lots }, main.id, drug.id, it.qty)
+    lots = r.lots
+    const moved = it.qty - r.shortage
+    if (r.shortage > 0) result.short.push({ drugId: drug.id, asked: it.qty, moved })
+    result.moved += moved
+    for (const p of r.parts) {
+      txs.push(makeTx({ branchId: main.id, drugId: drug.id, lotNo: p.lot.lotNo, type: "transfer_out", qty: -p.qty, refId: ref, note: `เพิ่มเข้า ${branch.shortName} (ไม่ผ่านใบเบิก)`, by: userId, at }))
+      txs.push(makeTx({ branchId: branch.id, drugId: drug.id, lotNo: p.lot.lotNo, type: "transfer_in", qty: p.qty, refId: ref, note: "รับจากคลังกลาง (ไม่ผ่านใบเบิก)", by: userId, at }))
+      const same = lots.find((l) => l.branchId === branch.id && l.drugId === drug.id && l.lotNo === p.lot.lotNo && l.expiryDate === p.lot.expiryDate)
+      lots = same
+        ? lots.map((l) => (l === same ? { ...l, qty: l.qty + p.qty } : l))
+        : [...lots, { id: uid("lot"), branchId: branch.id, drugId: drug.id, lotNo: p.lot.lotNo, expiryDate: p.lot.expiryDate, qty: p.qty, cost: p.lot.cost, receivedAt: at, source: "transfer" as const, refId: ref }]
+    }
+  }
+  const prices = seedBranchPrices(db, branch.id, newDrugs, userId)
+  const parts = [result.added && `ยาใหม่ ${result.added} รายการ`, result.moved && `โอนยา ${result.moved.toLocaleString()} หน่วย`].filter(Boolean)
+  const next: Database = {
+    ...db,
+    lots,
+    branchItems,
+    branchPrices: [...db.branchPrices, ...prices],
+    transactions: [...db.transactions, ...txs],
+    notifications: parts.length
+      ? [
+          notification(db, branch.id, {
+            type: "stock",
+            level: "info",
+            title: "คลังกลางเพิ่มยาเข้าสาขา",
+            message: `${parts.join(" · ")}${input.note ? ` — ${input.note}` : ""}`,
+            link: "/inventory",
+          }, userId),
+          ...db.notifications,
+        ]
+      : db.notifications,
+  }
+  return [next, result]
+}
+
+/** A branch accepts the central prices it has reviewed. */
+export function acceptBranchPrices(db: Database, branchId: ID, lines: { drugId: ID; uom: string; price: number }[], userId: ID): Database {
+  return acceptPrices(db, branchId, lines, userId)
+}
+
+// ---------------------------------------------------------------------------
 // Requisitions
 // ---------------------------------------------------------------------------
 
@@ -336,6 +413,7 @@ export function createRequisition(
   const from = db.branches.find((b) => b.id === input.fromBranchId)!
   const main = mainBranchOf(db, from.pharmacyId)!
   const at = nowIso()
+  const listed = new Set(db.branchItems.filter((i) => i.branchId === from.id).map((i) => i.drugId))
   const req: Requisition = {
     id: uid("req"),
     code: reqCode(db),
@@ -344,7 +422,13 @@ export function createRequisition(
     toBranchId: main.id,
     priority: input.priority,
     status: "pending",
-    items: input.items.filter((i) => i.qty > 0).map((i) => ({ drugId: i.drugId, requestedQty: i.qty, note: i.note })),
+    items: input.items
+      .filter((i) => i.qty > 0)
+      .map((i) => {
+        const offList = !listed.has(i.drugId)
+        if (offList && !i.note?.trim()) throw new Error("ยานอกรายการของสาขาต้องระบุเหตุผล")
+        return { drugId: i.drugId, requestedQty: i.qty, note: i.note?.trim() || undefined, offList }
+      }),
     note: input.note || undefined,
     createdBy: userId,
     createdAt: at,
@@ -360,7 +444,7 @@ export function createRequisition(
         type: "requisition",
         level: input.priority === "urgent" ? "warning" : "info",
         title: `ใบเบิกใหม่ ${req.code}${input.priority === "urgent" ? " (ด่วน)" : ""}`,
-        message: `${from.shortName} ขอเบิกยา ${req.items.length} รายการ`,
+        message: `${from.shortName} ขอเบิกยา ${req.items.length} รายการ${offCount(req) ? ` (นอกรายการสาขา ${offCount(req)})` : ""}`,
         link: `/requisitions/${req.id}`,
       }, userId),
       ...db.notifications,
@@ -369,15 +453,37 @@ export function createRequisition(
   return [next, req]
 }
 
-export function approveRequisition(db: Database, id: ID, approved: Record<ID, number>, note: string, userId: ID): Database {
+const offCount = (r: Requisition) => r.items.filter((i) => i.offList).length
+
+/**
+ * Central approves. `listAdds`: off-list drugs to add to the requesting branch's
+ * drug list, with their reorder point (min) and max stock.
+ */
+export function approveRequisition(
+  db: Database,
+  id: ID,
+  approved: Record<ID, number>,
+  note: string,
+  userId: ID,
+  listAdds: Record<ID, { min: number; max: number }> = {}
+): Database {
   const req = db.requisitions.find((r) => r.id === id)!
   const at = nowIso()
-  const next = patchReq(db, id, (r) => ({
+  let withList = db
+  const added = new Set<ID>()
+  for (const it of req.items) {
+    const add = listAdds[it.drugId]
+    if (!it.offList || !add) continue
+    const cur = db.branchItems.find((i) => i.branchId === req.fromBranchId && i.drugId === it.drugId)
+    withList = setBranchItem(withList, req.fromBranchId, it.drugId, { min: Math.max(0, add.min), max: Math.max(0, add.max), location: cur?.location ?? "" })
+    added.add(it.drugId)
+  }
+  const next = patchReq(withList, id, (r) => ({
     ...r,
     status: "approved",
     updatedAt: at,
-    items: r.items.map((it) => ({ ...it, approvedQty: Math.max(0, approved[it.drugId] ?? it.requestedQty) })),
-    history: [...r.history, { status: "approved", at, by: userId, note: note || "อนุมัติใบเบิก" }],
+    items: r.items.map((it) => ({ ...it, approvedQty: Math.max(0, approved[it.drugId] ?? it.requestedQty), ...(added.has(it.drugId) && { addedToList: true }) })),
+    history: [...r.history, { status: "approved", at, by: userId, note: [note || "อนุมัติใบเบิก", added.size && `เพิ่มยาเข้ารายการสาขา ${added.size} รายการ`].filter(Boolean).join(" · ") }],
   }))
   return {
     ...next,
@@ -468,8 +574,9 @@ export function receiveRequisition(db: Database, id: ID, received: Record<ID, nu
     const got = Math.min(shipped, Math.max(0, received[it.drugId] ?? shipped))
     if (got !== shipped) discrepancy = true
     let left = got
+    // off-list drugs join the branch's list only when central approved that (see approveRequisition)
     const drug = db.drugs.find((d) => d.id === it.drugId)
-    if (drug) branchItems = ensureItem(branchItems, branch, drug)
+    if (drug && !it.offList) branchItems = ensureItem(branchItems, branch, drug)
     for (const pl of it.lots ?? []) {
       if (left <= 0) break
       const q = Math.min(pl.qty, left)

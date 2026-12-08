@@ -62,7 +62,7 @@ function BranchesAdmin() {
     <div className="space-y-5">
       <PageHeader
         title="จัดการสาขา"
-        description={`${pharmacy?.name} · สาขาหลัก 1 แห่ง (คลังยา) และสาขาย่อย ${all.filter((b) => b.type === "sub").length} แห่ง`}
+        description={`${pharmacy?.name} · คลังกลาง 1 แห่ง และสาขาย่อย ${all.filter((b) => b.type === "sub").length} แห่ง`}
         actions={
           <div className="flex items-center gap-2">
             <ToggleGroup type="single" value={view} onValueChange={(v) => v && setView(v as "grid" | "table")} variant="outline" size="sm">
@@ -261,7 +261,7 @@ function BranchesAdmin() {
               : "sticky top-18 z-10 order-first h-52 shadow-xl sm:h-60 lg:h-72"
           )}
         >
-          <div className="relative isolate h-full overflow-hidden rounded-[calc(var(--radius)+2px)]">
+          <div className="relative isolate h-full overflow-hidden rounded-[calc(var(--radius-2xl)-6px)]">
             <NetworkMap
               key={view}
               branches={net.branches}
@@ -295,7 +295,7 @@ function BranchDialog({ branch, others, onClose }: { branch: Branch | null; othe
         <DialogHeader>
           <DialogTitle>{branch ? `แก้ไขสาขา ${branch.shortName}` : "เพิ่มสาขาย่อย"}</DialogTitle>
           <DialogDescription>
-            {branch?.type === "main" ? "สาขาหลักทำหน้าที่เป็นคลังยาของร้าน" : "สาขาย่อยเบิกยาจากคลังกลางและอัปเดตสต็อกให้คลังกลางทราบ"}
+            {branch?.type === "main" ? "คลังกลางทำหน้าที่เป็นคลังยาของร้าน" : "สาขาย่อยเบิกยาจากคลังกลางและอัปเดตสต็อกให้คลังกลางทราบ"}
           </DialogDescription>
         </DialogHeader>
         <BranchFields value={draft} onChange={setDraft} others={others} type={branch?.type ?? "sub"} />

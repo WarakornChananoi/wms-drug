@@ -4,15 +4,18 @@ import {
   CalendarDays,
   ClipboardList,
   FileBarChart2,
+  FileUp,
+  History,
   LayoutDashboard,
   type LucideIcon,
   Map,
   PackageSearch,
-  Pill,
   RefreshCcw,
+  Send,
   Settings,
   ShieldCheck,
   Store,
+  Tag,
   Users,
 } from "lucide-react"
 import type { Permission } from "@/lib/types"
@@ -23,7 +26,7 @@ export interface NavItem {
   icon: LucideIcon
   perm: Permission
   only?: "main" | "sub"
-  badge?: "alerts" | "requisitions"
+  badge?: "alerts" | "requisitions" | "prices"
 }
 
 export const NAV: { label: string; items: NavItem[] }[] = [
@@ -39,10 +42,18 @@ export const NAV: { label: string; items: NavItem[] }[] = [
   {
     label: "คลังยา",
     items: [
-      { href: "/drugs", label: "รายการยา", icon: Pill, perm: "drug.view" },
       { href: "/inventory", label: "สต็อกยา", icon: PackageSearch, perm: "inventory.view" },
       { href: "/stock-update", label: "อัปเดตสต็อก", icon: RefreshCcw, perm: "inventory.update", only: "sub" },
       { href: "/requisitions", label: "ใบเบิกยา", icon: ClipboardList, perm: "requisition.view", badge: "requisitions" },
+      { href: "/prices", label: "ตรวจสอบราคา", icon: Tag, perm: "price.review", only: "sub", badge: "prices" },
+    ],
+  },
+  {
+    label: "คลังกลาง",
+    items: [
+      { href: "/central/import", label: "นำเข้าข้อมูล", icon: FileUp, perm: "central.import" },
+      { href: "/central/history", label: "ประวัติการนำเข้า", icon: History, perm: "central.import" },
+      { href: "/central/assign", label: "เพิ่มยาเข้าสาขา", icon: Send, perm: "central.assign" },
     ],
   },
   {
@@ -60,3 +71,10 @@ export const NAV: { label: string; items: NavItem[] }[] = [
     ],
   },
 ]
+
+/** whether the current user sees a nav item (sidebar and command menu) */
+export function navVisible(i: NavItem, ctx: { can: (p: Permission) => boolean; isMain: boolean }) {
+  if (!ctx.can(i.perm)) return false
+  if (i.only && (i.only === "main" ? !ctx.isMain : ctx.isMain)) return false
+  return true
+}

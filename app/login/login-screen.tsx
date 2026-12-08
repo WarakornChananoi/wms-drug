@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
-import { ArrowRight, Building2, Eye, EyeOff, Lock, Mail, ShieldCheck, Sparkles, Store, UserRound, Warehouse } from "lucide-react"
+import { ArrowRight, Building2, Eye, EyeOff, FlaskConical, Lock, Mail, ShieldCheck, Sparkles, Store, UserRound, Warehouse } from "lucide-react"
 import { toast } from "sonner"
 import { UserAvatar } from "@/components/app/bits"
 import { DataGate } from "@/components/app/data-gate"
@@ -27,20 +27,20 @@ const GROUPS: {
   ids: string[]
 }[] = [
   {
-    key: "admin",
-    label: "ผู้ดูแล / ผู้บริหาร",
+    key: "super",
+    label: "Super Admin · ทำได้ทุกอย่าง",
     icon: ShieldCheck,
-    ids: ["usr_admin", "usr_director", "usr_auditor"],
+    ids: ["usr_admin"],
   },
   {
     key: "main",
-    label: "รพ.นครธารา · สาขาหลัก (คลังยา)",
+    label: "รพ.นครธารา · Admin (คลังกลาง)",
     icon: Warehouse,
-    ids: ["usr_mainph", "usr_whstaff"],
+    ids: ["usr_mainph", "usr_director"],
   },
   {
     key: "branch",
-    label: "รพ.นครธารา · สาขาย่อย",
+    label: "รพ.นครธารา · เภสัชกรสาขา",
     icon: Building2,
     ids: ["usr_bp_banphai", "usr_bp_chumphae", "usr_bs_namphong", "usr_bp_kalasin"],
   },
@@ -48,7 +48,13 @@ const GROUPS: {
     key: "retail",
     label: "Wellnext · ร้านยา",
     icon: Store,
-    ids: ["usr_wn_director", "usr_wn_mainph", "usr_wn_bp_siam", "usr_wn_bp_bangkae"],
+    ids: ["usr_wn_mainph", "usr_wn_bp_siam", "usr_wn_bp_bangkae"],
+  },
+  {
+    key: "test",
+    label: "ร้านยาทดสอบ · ยังไม่มีสินค้า (ทดสอบอัปโหลด)",
+    icon: FlaskConical,
+    ids: ["usr_tst_mainph", "usr_tst_bp_a", "usr_tst_bp_b"],
   },
 ]
 
@@ -145,7 +151,7 @@ function LoginInner() {
                         const role = db.roles.find((r) => r.id === u.roleId)
                         const branch = db.branches.find((b) => b.id === u.branchId)
                         return (
-                          <SelectItem key={u.id} value={u.id} className="rounded-xl py-1.5">
+                          <SelectItem key={u.id} value={u.id} className="rounded-[calc(var(--radius-2xl)-8px)] py-1.5">
                             <UserAvatar user={u} className="size-6" />
                             <span className="truncate">{u.name}</span>
                             <span className="truncate text-xs text-muted-foreground">

@@ -26,5 +26,19 @@
     "logo": "/logos/wellnext.svg",
     "active": true,
     "createdAt": "2026-03-16T02:00:00.000Z"
+  },
+  {
+    "id": "ph_test",
+    "code": "TST",
+    "name": "ร้านยาทดสอบ",
+    "shortName": "ร้านยาทดสอบ",
+    "description": "ร้านยาตัวอย่างที่ยังไม่มีรายการสินค้า — ใช้ทดสอบอัปโหลดรายการยา ราคา และ stock เอง (ข้อมูลสมมติ)",
+    "address": "1 ถนนทดสอบ ต.ในเมือง อ.เมือง จ.ขอนแก่น 40000",
+    "phone": "043-000-111",
+    "email": "hello@test.demo",
+    "color": "#d97706",
+    "logo": "/logos/sample-mortar.svg",
+    "active": true,
+    "createdAt": "2026-11-20T02:00:00.000Z"
   }
 ]

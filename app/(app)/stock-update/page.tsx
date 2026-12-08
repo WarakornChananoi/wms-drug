@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useMemo, useState } from "react"
-import { ClipboardCheck, History, Minus, PackageMinus, Plus, RefreshCcw, Search, Send, ShoppingBasket, Trash2, Warehouse } from "lucide-react"
+import { ClipboardCheck, History, PackageMinus, Plus, RefreshCcw, Search, Send, ShoppingBasket, Trash2, Warehouse } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -13,6 +13,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { BranchTypeBadge, ColumnFill, EmptyState, Forbidden, PageHeader, Panel, StockStatusPill } from "@/components/app/bits"
 import { DrugImage } from "@/components/drug/drug-image"
+import { QtyHint, QtyInput } from "@/components/drug/qty"
 import { DrugPickerDialog } from "@/components/drug/drug-picker-dialog"
 import { useCart, useCartImport, type CartItem } from "@/hooks/use-cart"
 import { useCurrent } from "@/hooks/use-current"
@@ -21,6 +22,7 @@ import { dateTime, num, timeAgo } from "@/lib/format"
 import { branchStock, daysUntil, drugMap, userName } from "@/lib/selectors"
 import { useDatabase, useDB } from "@/lib/store"
 import { cn } from "@/lib/utils"
+import { drugName, drugSearchText } from "@/lib/drug-meta"
 
 export default function StockUpdatePage() {
   const { can, isSub, branch } = useCurrent()
@@ -150,7 +152,7 @@ function DispenseForm({ branchId }: { branchId: string }) {
   const [note, setNote] = useState("")
   const used = new Set(lines.map((l) => l.drugId))
   const pg = usePagination(lines)
-  const drugs = rows.map((r) => r.drug).sort((a, b) => a.genericName.localeCompare(b.genericName))
+  const drugs = rows.map((r) => r.drug).sort((a, b) => drugName(a).localeCompare(drugName(b), "th"))
   const errors = lines.filter((l) => Number(l.qty) > (byId.get(l.drugId)?.qty ?? 0))
   const valid = lines.length > 0 && lines.every((l) => Number(l.qty) > 0) && errors.length === 0
   const total = lines.reduce((s, l) => s + (Number(l.qty) || 0), 0)
@@ -161,7 +163,7 @@ function DispenseForm({ branchId }: { branchId: string }) {
 
   const importCart = (items: CartItem[]) => {
     const usable = items.filter((i) => byId.has(i.drugId))
-    setSkipped(items.filter((i) => !byId.has(i.drugId)).map((i) => `${i.drug.genericName} ${i.drug.strength}`))
+    setSkipped(items.filter((i) => !byId.has(i.drugId)).map((i) => drugName(i.drug)))
     if (!usable.length) return
     setLines((ls) => {
       const have = new Set(ls.map((l) => l.drugId))
@@ -249,7 +251,7 @@ function DispenseForm({ branchId }: { branchId: string }) {
                       <DrugImage drug={r.drug} variant="thumb" className="size-9" />
                       <div className="leading-tight">
                         <div className="font-medium">
-                          {r.drug.genericName} <span className="text-muted-foreground">{r.drug.strength}</span>
+                          {drugName(r.drug)}
                         </div>
                         <div className="font-mono text-[11px] text-muted-foreground">{r.drug.code}</div>
                       </div>
@@ -257,17 +259,10 @@ function DispenseForm({ branchId }: { branchId: string }) {
                   </TableCell>
                   <TableCell className="num text-right">
                     {num(r.qty)} <span className="text-xs text-muted-foreground">{r.drug.unit}</span>
+                    <QtyHint qty={r.qty} drug={r.drug} />
                   </TableCell>
                   <TableCell>
-                    <div className="flex items-center justify-center gap-1">
-                      <Button variant="outline" size="icon" className="size-8" aria-label="ลด" onClick={() => setQty(l.drugId, String(Math.max(0, n - 1)))}>
-                        <Minus />
-                      </Button>
-                      <Input value={l.qty} onChange={(e) => setQty(l.drugId, e.target.value.replace(/\D/g, ""))} inputMode="numeric" className={cn("num h-8 w-20 text-center", n > r.qty && "border-rose-400 text-rose-600")} autoFocus={!l.qty} />
-                      <Button variant="outline" size="icon" className="size-8" aria-label="เพิ่ม" onClick={() => setQty(l.drugId, String(Math.min(r.qty, n + 1)))}>
-                        <Plus />
-                      </Button>
-                    </div>
+                    <QtyInput value={l.qty} onChange={(v) => setQty(l.drugId, v)} drug={r.drug} max={r.qty} stepper invalid={n > r.qty} autoFocus={!l.qty} ariaLabel={`จำนวนที่จ่าย ${drugName(r.drug)}`} />
                   </TableCell>
                   <TableCell className={cn("num text-right font-medium", after < 0 ? "text-rose-600" : after <= r.min ? "text-amber-600" : "")}>
                     {after < 0 ? "เกินคงเหลือ" : num(after)}
@@ -323,9 +318,9 @@ function CountForm({ branchId, rows }: { branchId: string; rows: ReturnType<type
   const list = rows
     .filter((r) => {
       const s = q.trim().toLowerCase()
-      return !s || `${r.drug.code} ${r.drug.genericName} ${r.drug.thaiName} ${r.item?.location ?? ""}`.toLowerCase().includes(s)
+      return !s || `${drugSearchText(r.drug)} ${r.item?.location ?? ""}`.toLowerCase().includes(s)
     })
-    .sort((a, b) => (a.item?.location ?? "zz").localeCompare(b.item?.location ?? "zz") || a.drug.genericName.localeCompare(b.drug.genericName))
+    .sort((a, b) => (a.item?.location ?? "zz").localeCompare(b.item?.location ?? "zz") || drugName(a.drug).localeCompare(drugName(b.drug), "th"))
   const pg = usePagination(list, { pageSize: 20, resetKey: q })
 
   return (
@@ -366,7 +361,7 @@ function CountForm({ branchId, rows }: { branchId: string; rows: ReturnType<type
                       <DrugImage drug={r.drug} variant="thumb" className="size-8" />
                       <div className="leading-tight">
                         <div className="text-sm font-medium">
-                          {r.drug.genericName} <span className="text-muted-foreground">{r.drug.strength}</span>
+                          {drugName(r.drug)}
                         </div>
                         <div className="font-mono text-[11px] text-muted-foreground">{r.drug.code}</div>
                       </div>
@@ -378,15 +373,10 @@ function CountForm({ branchId, rows }: { branchId: string; rows: ReturnType<type
                   </TableCell>
                   <TableCell className="num text-right">
                     {num(r.qty)} <span className="text-xs text-muted-foreground">{r.drug.unit}</span>
+                    <QtyHint qty={r.qty} drug={r.drug} />
                   </TableCell>
                   <TableCell>
-                    <Input
-                      value={v}
-                      onChange={(e) => setCounts((c) => ({ ...c, [r.drug.id]: e.target.value.replace(/\D/g, "") }))}
-                      inputMode="numeric"
-                      placeholder="-"
-                      className="num mx-auto h-8 w-24 text-center"
-                    />
+                    <QtyInput value={v} onChange={(val) => setCounts((c) => ({ ...c, [r.drug.id]: val }))} drug={r.drug} placeholder="-" ariaLabel={`ยอดนับจริง ${drugName(r.drug)}`} />
                   </TableCell>
                   <TableCell className={cn("num pr-5 text-right font-medium", diff === null || diff === 0 ? "text-muted-foreground" : diff > 0 ? "text-emerald-600" : "text-rose-600")}>
                     {diff === null ? "" : diff === 0 ? "ตรง" : `${diff > 0 ? "+" : ""}${num(diff)}`}
@@ -407,7 +397,7 @@ function CountForm({ branchId, rows }: { branchId: string; rows: ReturnType<type
               <div className="mt-0.5 max-w-xs truncate text-xs">
                 {changed
                   .slice(0, 3)
-                  .map((c) => dm.get(c.id)?.genericName)
+                  .map((c) => { const d = dm.get(c.id); return d ? drugName(d) : undefined })
                   .join(", ")}
                 {changed.length > 3 && " …"}
               </div>

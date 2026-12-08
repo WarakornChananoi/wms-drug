@@ -69,7 +69,7 @@ function Pharmacies() {
     <div className="space-y-5">
       <PageHeader
         title="ร้านยา / หน่วยงาน"
-        description="สร้างร้านยาใหม่พร้อมสาขาหลัก (คลังยา) แล้วเพิ่มสาขาย่อยได้ที่หน้าจัดการสาขา"
+        description="สร้างร้านยาใหม่พร้อมคลังกลาง แล้วเพิ่มสาขาย่อยได้ที่หน้าจัดการสาขา"
         actions={
           <div className="flex items-center gap-2">
             <ToggleGroup type="single" value={view} onValueChange={(v) => v && setView(v as "grid" | "table")} variant="outline" size="sm">
@@ -175,7 +175,7 @@ function Pharmacies() {
               <div className="-mt-8 flex flex-1 flex-col px-5 pb-5">
                 <div className="flex items-end justify-between">
                   <div className="rounded-2xl bg-card p-1 shadow-lg">
-                    <PharmacyLogo pharmacy={p} className="size-16 rounded-xl" />
+                    <PharmacyLogo pharmacy={p} className="size-16 rounded-[calc(var(--radius-2xl)-4px)]" />
                   </div>
                   {isCurrent && (
                     <Chip className="bg-emerald-50 text-emerald-700 ring-emerald-200">
@@ -255,7 +255,7 @@ function Pharmacies() {
             <Plus className="size-6" />
           </span>
           <span className="font-semibold">สร้างร้านยา / หน่วยงานใหม่</span>
-          <span className="max-w-xs text-sm text-muted-foreground">พร้อมสาขาหลัก (คลังยา) แล้วเพิ่มสาขาย่อยได้ที่หน้าจัดการสาขา</span>
+          <span className="max-w-xs text-sm text-muted-foreground">พร้อมคลังกลาง แล้วเพิ่มสาขาย่อยได้ที่หน้าจัดการสาขา</span>
         </button>
       </div>
       )}
@@ -289,7 +289,7 @@ function PharmacyDialog({ pharmacy, onClose }: { pharmacy: Pharmacy | null; onCl
       <DialogContent className={cn("max-h-[92dvh] overflow-y-auto", pharmacy ? "sm:max-w-3xl" : "sm:max-w-5xl")}>
         <DialogHeader>
           <DialogTitle>{pharmacy ? `แก้ไข ${pharmacy.shortName}` : "สร้างร้านยาใหม่"}</DialogTitle>
-          <DialogDescription>{pharmacy ? "แก้ไขข้อมูลร้านยา" : "ทุกร้านยาต้องมีสาขาหลัก 1 แห่งซึ่งทำหน้าที่เป็นคลังยา"}</DialogDescription>
+          <DialogDescription>{pharmacy ? "แก้ไขข้อมูลร้านยา" : "ทุกร้านยาต้องมีคลังกลาง 1 แห่งซึ่งทำหน้าที่เป็นคลังยา"}</DialogDescription>
         </DialogHeader>
 
         <section className="space-y-3">
@@ -353,7 +353,7 @@ function PharmacyDialog({ pharmacy, onClose }: { pharmacy: Pharmacy | null; onCl
 
         {!pharmacy && (
           <section className="space-y-3 border-t pt-4">
-            <h3 className="text-sm font-semibold text-primary">2. สาขาหลัก (คลังยา)</h3>
+            <h3 className="text-sm font-semibold text-primary">2. คลังกลาง</h3>
             <BranchFields value={main} onChange={setMain} idPrefix="main" type="main" />
             {branchCodeDup && <p className="text-xs text-rose-600">รหัสสาขานี้ถูกใช้แล้ว</p>}
           </section>

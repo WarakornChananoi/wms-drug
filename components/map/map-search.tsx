@@ -251,7 +251,7 @@ export function MapSearch({
                 aria-selected={i === active}
                 onMouseMove={() => setActive(i)}
                 onClick={() => pick(r)}
-                className={cn("flex w-full items-start gap-2 rounded-md px-2 py-1.5 text-left", i === active && "bg-accent text-accent-foreground")}
+                className={cn("flex w-full items-start gap-2 rounded-[calc(var(--radius-lg)-4px)] px-2 py-1.5 text-left", i === active && "bg-accent text-accent-foreground")}
               >
                 {r.coords ? <Crosshair className="mt-0.5 size-4 shrink-0 text-primary" /> : <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />}
                 <span className="min-w-0">

@@ -7,9 +7,10 @@ import { Panel } from "@/components/app/bits"
 import { Button } from "@/components/ui/button"
 import { useCurrent } from "@/hooks/use-current"
 import { num, time } from "@/lib/format"
-import { dayKey, daysUntil, type StockRow } from "@/lib/selectors"
+import { dayKey, daysUntil, hasExpiry, type StockRow } from "@/lib/selectors"
 import type { ReqEvent, Requisition, StockUpdate } from "@/lib/types"
 import { cn } from "@/lib/utils"
+import { drugName } from "@/lib/drug-meta"
 
 export type CalendarEventKind = "expiry" | "request" | "shipped" | "received" | "update"
 
@@ -241,11 +242,12 @@ export function expiryEvents(rows: StockRow[], criticalDays: number): CalendarEv
   return rows.flatMap((r) =>
     r.lots
       .filter((l) => l.qty > 0)
+      .filter(hasExpiry)
       .map((l) => ({
         id: `exp-${l.id}`,
         date: l.expiryDate.slice(0, 10),
         kind: "expiry" as const,
-        title: `${r.drug.genericName} ${r.drug.strength}`,
+        title: drugName(r.drug),
         sub: `Lot ${l.lotNo} · ${num(l.qty)} ${r.drug.unit}`,
         href: `/drugs/${r.drug.id}`,
         urgent: daysUntil(l.expiryDate) <= criticalDays,

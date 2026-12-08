@@ -71,7 +71,7 @@ export function NotificationBell() {
                         commit((db) => markRead(db, [n.id], user.id))
                         setOpen(false)
                       }}
-                      className="flex gap-3 rounded-xl p-2.5 transition hover:bg-muted"
+                      className="flex gap-3 rounded-[calc(var(--radius-2xl)-6px)] p-2.5 transition hover:bg-muted"
                     >
                       <div className={cn("grid size-8 shrink-0 place-items-center rounded-lg", s.className)}>
                         <s.icon className="size-4" />
@@ -107,7 +107,7 @@ export function NotificationBell() {
                 {alerts.slice(0, 40).map((a) => {
                   const Icon = a.kind === "out" ? PackageX : a.kind.startsWith("req") ? Truck : a.level === "critical" ? CircleAlert : AlertTriangle
                   return (
-                    <Link key={a.id} href={a.link} onClick={() => setOpen(false)} className="flex gap-3 rounded-xl p-2.5 transition hover:bg-muted">
+                    <Link key={a.id} href={a.link} onClick={() => setOpen(false)} className="flex gap-3 rounded-[calc(var(--radius-2xl)-6px)] p-2.5 transition hover:bg-muted">
                       <div className={cn("grid size-8 shrink-0 place-items-center rounded-lg", levelStyle[a.level].className)}>
                         <Icon className="size-4" />
                       </div>

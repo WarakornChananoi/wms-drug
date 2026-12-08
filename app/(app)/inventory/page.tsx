@@ -1,25 +1,30 @@
 "use client"
 
 import Link from "next/link"
-import { useSearchParams } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import { useMemo, useState } from "react"
 import {
   AlertTriangle,
   ArrowDownToLine,
   ArrowRight,
   Boxes,
+  Building2,
   CalendarClock,
   Check,
   CircleDollarSign,
   FilterX,
+  LayoutGrid,
   MapPin,
   Minus,
   MoreHorizontal,
   PackageOpen,
   PackageSearch,
+  Pencil,
   Plus,
   Search,
+  Send,
   SlidersHorizontal,
+  Table2,
   Trash,
   Upload,
   XCircle,
@@ -30,34 +35,100 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { TablePagination } from "@/components/app/table-pagination"
 import { usePagination } from "@/hooks/use-pagination"
 import { Tabs, TabsBadge, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { BranchTypeBadge, EmptyState, Forbidden, MeterBar, PageHeader, StatCard, StockStatusPill } from "@/components/app/bits"
+import { DrugCatalog } from "@/components/drug/drug-catalog"
 import { DrugImage } from "@/components/drug/drug-image"
+import { QtyHint } from "@/components/drug/qty"
 import { DrugPickerDialog } from "@/components/drug/drug-picker-dialog"
-import { StockImportDialog } from "@/components/import/stock-import-dialog"
+import { DrugFormDialog } from "@/components/drug/drug-form-dialog"
+import type { Drug } from "@/lib/types"
 import { useBranchParam } from "@/hooks/use-branch-param"
 import { useCurrent } from "@/hooks/use-current"
 import { adjustLot, receiveStock, setBranchItem } from "@/lib/actions"
-import { CATEGORIES, FORMS, STOCK_STATUS, STORAGE } from "@/lib/constants"
+import { STOCK_STATUS } from "@/lib/constants"
 import { addDaysIso, baht, baht2, dateShort, num } from "@/lib/format"
-import { branchStock, daysUntil, type StockRow } from "@/lib/selectors"
-import { useDatabase, useDB } from "@/lib/store"
+import { branchStock, daysUntil, hasExpiry, type StockRow } from "@/lib/selectors"
+import { useDatabase, useDB, useSession } from "@/lib/store"
 import { cn } from "@/lib/utils"
 import { AddToCartButton } from "@/components/cart/add-to-cart-button"
+import { drugName, drugSearchText, drugSub } from "@/lib/drug-meta"
 
 type Filter = "all" | "low" | "out" | "expiring" | "over"
 const SEVERITY = { out: 0, critical: 1, low: 2, over: 3, healthy: 4 } as const
 
 export default function InventoryPage() {
-  const { can, branch } = useCurrent()
+  const { can, branch, multiBranch } = useCurrent()
+  const params = useSearchParams()
   if (!can("inventory.view")) return <Forbidden />
   if (!branch) return <Forbidden message="ยังไม่ได้เลือกสาขา" />
-  return <Inventory key={branch.id} />
+  // the whole drug catalog is for admins and drug-data editors; a branch pharmacist works from the branch's stock
+  const catalogOk = can("drug.view") && (multiBranch || can("drug.create") || can("drug.edit") || can("drug.delete"))
+  if (!catalogOk) return <Inventory key={branch.id} />
+  const catalog = params.get("view") === "catalog"
+  return catalog ? <DrugCatalog scope={<ScopeSelect catalog={catalog} catalogOk={catalogOk} />} /> : <Inventory key={branch.id} />
+}
+
+/**
+ * Which drugs the page lists: one branch's stock (the same setting as the header's branch switcher)
+ * or the whole drug catalog.
+ */
+function ScopeSelect({ catalog, catalogOk }: { catalog: boolean; catalogOk: boolean }) {
+  const db = useDatabase()
+  const router = useRouter()
+  const { pharmacy, branch, branches } = useCurrent()
+  const setBranch = useSession((s) => s.setBranch)
+  const active = useMemo(() => db.drugs.filter((d) => d.pharmacyId === pharmacy?.id && d.active), [db.drugs, pharmacy?.id])
+  // drugs each branch carries (stocking row or stock on hand: the rows branchStock() gives)
+  const carried = useMemo(() => {
+    const m = new Map<string, Set<string>>()
+    const ids = new Set(branches.map((x) => x.id))
+    const live = new Set(active.map((d) => d.id))
+    const add = (br: string, d: string) => {
+      if (!ids.has(br) || !live.has(d)) return
+      let set = m.get(br)
+      if (!set) m.set(br, (set = new Set()))
+      set.add(d)
+    }
+    for (const i of db.branchItems) add(i.branchId, i.drugId)
+    for (const l of db.lots) if (l.qty > 0) add(l.branchId, l.drugId)
+    return m
+  }, [db.branchItems, db.lots, active, branches])
+  const pick = (v: string) => {
+    if (v === "all") return router.replace("/inventory?view=catalog")
+    if (v !== branch?.id) setBranch(v)
+    if (catalog) router.replace("/inventory")
+  }
+  return (
+    <Select value={catalog ? "all" : branch?.id} onValueChange={pick}>
+      <SelectTrigger className="h-9 w-[240px]" aria-label="แสดงยาของ">
+        <Building2 className="text-muted-foreground" />
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent className="max-h-80">
+        {branches.map((x) => (
+          <SelectItem key={x.id} value={x.id}>
+            {x.type === "main" ? (x.shortName.includes("คลังกลาง") ? x.shortName : `${x.shortName} (คลังกลาง)`) : x.shortName}{" "}
+            <span className="num text-xs text-muted-foreground">({num(carried.get(x.id)?.size ?? 0)})</span>
+          </SelectItem>
+        ))}
+        {catalogOk && (
+          <>
+            <SelectSeparator />
+            <SelectItem value="all">
+              ยาทั้งหมด <span className="num text-xs text-muted-foreground">({num(active.length)})</span>
+            </SelectItem>
+          </>
+        )}
+      </SelectContent>
+    </Select>
+  )
 }
 
 function Inventory() {
@@ -69,17 +140,20 @@ function Inventory() {
   const initialFilter = (["low", "out", "expiring", "over"] as const).find((f) => f === params.get("status")) ?? "all"
   const [filter, setFilter] = useState<Filter>(initialFilter)
   const [q, setQ] = useState("")
-  const [cat, setCat] = useState("all")
   const [form, setForm] = useState("all")
-  const [storage, setStorage] = useState("all")
-  const [flag, setFlag] = useState("all")
   const [sort, setSort] = useState("status")
   const [receiving, setReceiving] = useState<string | null | false>(params.get("action") === "receive" && isMain && can("inventory.receive") ? null : false)
   const [adjusting, setAdjusting] = useState<StockRow | null>(null)
   const [setting, setSetting] = useState<StockRow | null>(null)
-  const [importing, setImporting] = useState(false)
+  const [editingDrug, setEditingDrug] = useState<Drug | null>(null)
+  const [view, setView] = useState<"grid" | "table">("table")
 
   const rows = useMemo(() => branchStock(db, b.id), [db, b.id])
+  const forms = useMemo(() => {
+    const m = new Map<string, number>()
+    for (const r of rows) if (r.drug.form) m.set(r.drug.form, (m.get(r.drug.form) ?? 0) + 1)
+    return [...m.entries()].sort((x, y) => y[1] - x[1])
+  }, [rows])
   const warn = db.settings.expiryWarnDays
   const isExpiring = (r: StockRow) => r.daysToExpiry !== null && r.daysToExpiry <= warn
 
@@ -93,7 +167,7 @@ function Inventory() {
   const totalValue = rows.reduce((s, r) => s + r.value, 0)
   const totalUnits = rows.reduce((s, r) => s + r.qty, 0)
   const expiringValue = rows.reduce(
-    (s, r) => s + r.lots.filter((l) => daysUntil(l.expiryDate) <= warn).reduce((a, l) => a + l.qty * l.cost, 0),
+    (s, r) => s + r.lots.filter(hasExpiry).filter((l) => daysUntil(l.expiryDate) <= warn).reduce((a, l) => a + l.qty * l.cost, 0),
     0
   )
 
@@ -103,20 +177,15 @@ function Inventory() {
       if (filter === "out" && r.status !== "out") return false
       if (filter === "over" && r.status !== "over") return false
       if (filter === "expiring" && !isExpiring(r)) return false
-      if (cat !== "all" && r.drug.category !== cat) return false
       if (form !== "all" && r.drug.form !== form) return false
-      if (storage !== "all" && r.drug.storage !== storage) return false
-      if (flag === "highAlert" && !r.drug.highAlert) return false
-      if (flag === "controlled" && !r.drug.controlled) return false
-      if (flag === "normal" && (r.drug.highAlert || r.drug.controlled)) return false
       const s = q.trim().toLowerCase()
-      if (s && !`${r.drug.code} ${r.drug.genericName} ${r.drug.thaiName} ${r.drug.barcode} ${r.item?.location ?? ""}`.toLowerCase().includes(s)) return false
+      if (s && !`${drugSearchText(r.drug)} ${(r.item?.location ?? "").toLowerCase()}`.includes(s)) return false
       return true
     })
     .sort((a, b2) => {
       switch (sort) {
         case "name":
-          return a.drug.genericName.localeCompare(b2.drug.genericName)
+          return drugName(a.drug).localeCompare(drugName(b2.drug), "th")
         case "qty":
           return a.qty / Math.max(1, a.min) - b2.qty / Math.max(1, b2.min)
         case "value":
@@ -127,20 +196,68 @@ function Inventory() {
           return SEVERITY[a.status] - SEVERITY[b2.status] || a.qty / Math.max(1, a.min) - b2.qty / Math.max(1, b2.min)
       }
     })
-  const pg = usePagination(list, { resetKey: `${b.id}|${filter}|${cat}|${form}|${storage}|${flag}|${q}|${sort}` })
-  const activeFilters = [cat, form, storage, flag].filter((v) => v !== "all").length + (q.trim() ? 1 : 0)
+  const resetKey = `${b.id}|${filter}|${form}|${q}|${sort}`
+  const pg = usePagination(list, { resetKey })
+  const gridPg = usePagination(list, { pageSize: 12, resetKey })
+  const activeFilters = (form !== "all" ? 1 : 0) + (q.trim() ? 1 : 0)
   const clearFilters = () => {
     setQ("")
-    setCat("all")
     setForm("all")
-    setStorage("all")
-    setFlag("all")
   }
 
   const canReceive = isMain && can("inventory.receive")
   const canAdjust = can("inventory.adjust")
+  const canEditDrug = can("drug.edit")
   const canReq = !isMain && can("requisition.create")
-  const canImport = canReceive || canAdjust || (!isMain && can("inventory.update"))
+  const expiryCls = (d: number) =>
+    d < 0 ? "font-medium text-rose-600" : d <= db.settings.expiryCriticalDays ? "text-rose-600" : d <= warn ? "text-amber-600" : "text-muted-foreground"
+
+  /** cart, requisition and manage buttons, shared by the table rows and the cards */
+  const rowActions = (r: StockRow, size: string) => (
+    <>
+      <AddToCartButton drug={r.drug} iconOnly variant="ghost" className={size} />
+      {canReq && (r.status === "low" || r.status === "critical" || r.status === "out") && (
+        <Button size="sm" variant="secondary" className={size === "size-8" ? "h-8" : "h-9"} asChild>
+          <Link href={`/requisitions/new?add=${r.drug.id}`}>เบิก</Link>
+        </Button>
+      )}
+      {(canReceive || canAdjust || canEditDrug) && (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="icon" className={size} aria-label={`จัดการ ${drugName(r.drug)}`}>
+              <MoreHorizontal />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-52">
+            {canReceive && (
+              <DropdownMenuItem onSelect={() => setReceiving(r.drug.id)}>
+                <ArrowDownToLine /> รับยาเข้า
+              </DropdownMenuItem>
+            )}
+            {canAdjust && (
+              <>
+                <DropdownMenuItem onSelect={() => setAdjusting(r)} disabled={!r.lots.length}>
+                  <SlidersHorizontal /> ปรับยอด / ตัดจำหน่าย
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onSelect={() => setSetting(r)}>
+                  <MapPin /> ตั้งค่า min/max และตำแหน่ง
+                </DropdownMenuItem>
+              </>
+            )}
+            {canEditDrug && (
+              <>
+                {(canReceive || canAdjust) && <DropdownMenuSeparator />}
+                <DropdownMenuItem onSelect={() => setEditingDrug(r.drug)}>
+                  <Pencil /> แก้ไขรายการยา
+                </DropdownMenuItem>
+              </>
+            )}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
+    </>
+  )
 
   const tiles: { key: Filter; icon: typeof Boxes; label: string; value: string; unit?: string; hint: string; tone: "indigo" | "amber" | "rose" | "violet" | "sky" }[] = [
     { key: "all", icon: Boxes, label: "รายการยาในคลัง", value: num(rows.length), unit: "รายการ", hint: `${num(totalUnits)} หน่วย · ${baht(totalValue)}`, tone: "indigo" },
@@ -158,7 +275,7 @@ function Inventory() {
           </span>
         }
         title="สต็อกยา"
-        description={isMain ? "คลังกลาง: รับยาจากผู้จำหน่าย จัดสรรให้สาขา และควบคุมล็อต/วันหมดอายุ" : "สต็อกของสาขา: ตรวจระดับคงเหลือและเบิกยาจากคลังกลาง"}
+        description={isMain ? "คลังกลาง: นำเข้ายอดจากไฟล์ stock รับยาจากผู้จำหน่าย และเพิ่มยาเข้าสาขา" : "สต็อกของสาขา: ตรวจระดับคงเหลือและเบิกยาจากคลังกลาง"}
         actions={
           <>
             {canReq && (
@@ -173,9 +290,18 @@ function Inventory() {
                 <Link href="/stock-update">อัปเดตสต็อก</Link>
               </Button>
             )}
-            {canImport && (
-              <Button variant="outline" className="h-9" onClick={() => setImporting(true)}>
-                <Upload /> นำเข้า CSV / Excel
+            {isMain && can("central.import") && (
+              <Button variant="outline" className="h-9" asChild>
+                <Link href="/central/import?kind=stock">
+                  <Upload /> นำเข้าไฟล์ stock
+                </Link>
+              </Button>
+            )}
+            {isMain && can("central.assign") && (
+              <Button variant="outline" className="h-9" asChild>
+                <Link href="/central/assign">
+                  <Send /> เพิ่มยาเข้าสาขา
+                </Link>
               </Button>
             )}
             {canReceive && (
@@ -207,62 +333,24 @@ function Inventory() {
         <div className="flex flex-wrap items-center gap-2 border-b p-2.5">
           <Tabs value={filter} onValueChange={(v) => setFilter(v as Filter)}>
             <TabsList>
-              <TabsTrigger value="all">ทั้งหมด <TabsBadge>{counts.all}</TabsBadge></TabsTrigger>
+              <TabsTrigger value="all">ทั้งหมด <TabsBadge>{num(counts.all)}</TabsBadge></TabsTrigger>
               <TabsTrigger value="low">ใกล้หมด <TabsBadge tone="amber" muted={counts.low === 0}>{counts.low}</TabsBadge></TabsTrigger>
               <TabsTrigger value="out">หมด <TabsBadge tone="rose" muted={counts.out === 0}>{counts.out}</TabsBadge></TabsTrigger>
               <TabsTrigger value="expiring">ใกล้หมดอายุ <TabsBadge tone="violet" muted={counts.expiring === 0}>{counts.expiring}</TabsBadge></TabsTrigger>
               <TabsTrigger value="over">เกินสต็อก <TabsBadge tone="sky" muted={counts.over === 0}>{counts.over}</TabsBadge></TabsTrigger>
             </TabsList>
           </Tabs>
-          <Select value={cat} onValueChange={setCat}>
-            <SelectTrigger className="h-9 w-[250px]" aria-label="หมวดยา">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">ทุกหมวดยา</SelectItem>
-              {Object.entries(CATEGORIES).map(([k, c]) => (
-                <SelectItem key={k} value={k}>
-                  <span className="size-2 rounded-full" style={{ background: c.color }} />
-                  {c.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
           <Select value={form} onValueChange={setForm}>
-            <SelectTrigger className="h-9 w-[150px]" aria-label="รูปแบบยา">
+            <SelectTrigger className="h-9 w-[180px]" aria-label="รูปแบบยา">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="max-h-80">
               <SelectItem value="all">ทุกรูปแบบ</SelectItem>
-              {Object.entries(FORMS).map(([k, c]) => (
+              {forms.map(([k, n]) => (
                 <SelectItem key={k} value={k}>
-                  {c.label}
+                  {k} <span className="num text-xs text-muted-foreground">({num(n)})</span>
                 </SelectItem>
               ))}
-            </SelectContent>
-          </Select>
-          <Select value={storage} onValueChange={setStorage}>
-            <SelectTrigger className="h-9 w-[170px]" aria-label="การจัดเก็บ">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">ทุกการจัดเก็บ</SelectItem>
-              {Object.entries(STORAGE).map(([k, c]) => (
-                <SelectItem key={k} value={k}>
-                  {c.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Select value={flag} onValueChange={setFlag}>
-            <SelectTrigger className="h-9 w-[170px]" aria-label="ประเภทยา">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">ทุกประเภทยา</SelectItem>
-              <SelectItem value="highAlert">High Alert Drug</SelectItem>
-              <SelectItem value="controlled">ยาควบคุม</SelectItem>
-              <SelectItem value="normal">ยาทั่วไป</SelectItem>
             </SelectContent>
           </Select>
           <Select value={sort} onValueChange={setSort}>
@@ -282,6 +370,14 @@ function Inventory() {
               <FilterX /> ล้างตัวกรอง ({activeFilters})
             </Button>
           )}
+          <ToggleGroup type="single" value={view} onValueChange={(v) => v && setView(v as "grid" | "table")} variant="outline" size="sm" className="ml-auto">
+            <ToggleGroupItem value="grid" aria-label="การ์ด">
+              <LayoutGrid />
+            </ToggleGroupItem>
+            <ToggleGroupItem value="table" aria-label="ตาราง">
+              <Table2 />
+            </ToggleGroupItem>
+          </ToggleGroup>
           <div className="w-full">
             <div className="relative w-full sm:w-120">
               <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -292,6 +388,73 @@ function Inventory() {
 
         {list.length === 0 ? (
           <EmptyState icon={PackageSearch} title="ไม่พบรายการ" description="ไม่มีรายการยาที่ตรงกับตัวกรองนี้" />
+        ) : view === "grid" ? (
+          <div className="grid grid-cols-1 gap-4 bg-muted/30 p-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+            {gridPg.rows.map((r) => {
+              const d = r.daysToExpiry
+              return (
+                <div key={r.drug.id} className="group flex flex-col rounded-2xl bg-card p-2.5 shadow-sm ring-1 ring-slate-900/[0.07] transition hover:-translate-y-0.5 hover:shadow-lg">
+                  <Link href={`/drugs/${r.drug.id}`} className="relative block">
+                    <DrugImage drug={r.drug} className="aspect-[4/3] w-full" />
+                    <div className="absolute top-2 left-2">
+                      <StockStatusPill status={r.status} />
+                    </div>
+                    {r.item?.location && (
+                      <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-md bg-white/90 px-1.5 py-0.5 font-mono text-[11px] text-slate-700 ring-1 ring-slate-200">
+                        <MapPin className="size-3" />
+                        {r.item.location}
+                      </span>
+                    )}
+                  </Link>
+                  <div className="flex flex-1 flex-col px-1.5 pt-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="font-mono text-[11px] text-muted-foreground">{r.drug.code}</div>
+                      <div className="text-[11px] text-muted-foreground">{r.drug.form}</div>
+                    </div>
+                    <Link href={`/drugs/${r.drug.id}`} className="mt-0.5 line-clamp-1 text-[15px] font-semibold tracking-tight hover:text-primary">
+                      {drugName(r.drug)}
+                    </Link>
+                    <div className="line-clamp-1 text-xs text-muted-foreground">{drugSub(r.drug) || "\u00a0"}</div>
+                    <div className="mt-3 divide-y rounded-xl text-xs ring-1 ring-slate-900/[0.07]">
+                      <div className="px-3 py-2">
+                        <div className="mb-1.5 flex items-baseline justify-between gap-2">
+                          <span className="text-muted-foreground">คงเหลือ</span>
+                          <span className="num text-right font-semibold">
+                            {num(r.qty)} <span className="font-normal text-muted-foreground">{r.drug.unit}</span>
+                            <QtyHint qty={r.qty} drug={r.drug} />
+                          </span>
+                        </div>
+                        <MeterBar value={r.qty} max={Math.max(r.max, r.qty)} marker={r.min} barClassName={STOCK_STATUS[r.status].bar} />
+                        <div className="num mt-1 text-[11px] text-muted-foreground">
+                          min {num(r.min)} · max {num(r.max)}
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between gap-2 px-3 py-2">
+                        <span className="text-muted-foreground">หมดอายุใกล้สุด</span>
+                        {r.nextExpiry ? (
+                          <span className="text-right">
+                            {dateShort(r.nextExpiry)} <span className={cn("text-[11px]", expiryCls(d!))}>({d! < 0 ? "หมดอายุแล้ว" : `อีก ${num(d!)} วัน`})</span>
+                          </span>
+                        ) : (
+                          <span className="text-muted-foreground">-</span>
+                        )}
+                      </div>
+                      <div className="flex items-center justify-between gap-2 px-3 py-2">
+                        <span className="text-muted-foreground">มูลค่า · {num(r.lots.length)} ล็อต</span>
+                        <span className="num font-semibold">{baht(r.value)}</span>
+                      </div>
+                    </div>
+                    <div className="mt-2.5 flex items-center gap-1.5">
+                      <Button variant="secondary" className="h-9 flex-1" asChild>
+                        <Link href={`/drugs/${r.drug.id}`}>ดูรายละเอียด</Link>
+                      </Button>
+                      {rowActions(r, "size-9")}
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
         ) : (
           <Table>
             <TableHeader>
@@ -314,12 +477,16 @@ function Inventory() {
                     <TableCell className="pl-4">
                       <Link href={`/drugs/${r.drug.id}`} className="flex items-center gap-3">
                         <DrugImage drug={r.drug} variant="thumb" className="size-10" />
-                        <div className="min-w-0 leading-tight">
-                          <div className="truncate font-medium group-hover:text-primary">
-                            {r.drug.genericName} <span className="text-muted-foreground">{r.drug.strength}</span>
+                        <div className="min-w-0 max-w-[22rem] leading-tight">
+                          <div className="truncate font-medium group-hover:text-primary" title={drugName(r.drug)}>
+                            {drugName(r.drug)}
                           </div>
-                          <div className="truncate text-[11px] text-muted-foreground">
-                            <span className="font-mono">{r.drug.code}</span> · {CATEGORIES[r.drug.category].label}
+                          <div
+                            className="truncate text-[11px] text-muted-foreground"
+                            title={[r.drug.code, drugSub(r.drug)].filter(Boolean).join(" · ")}
+                          >
+                            <span className="font-mono">{r.drug.code}</span>
+                            {drugSub(r.drug) && <> · {drugSub(r.drug)}</>}
                           </div>
                         </div>
                       </Link>
@@ -338,6 +505,7 @@ function Inventory() {
                       <div className="mb-1.5 flex items-baseline justify-between gap-2 text-xs">
                         <span className="num text-sm font-semibold">
                           {num(r.qty)} <span className="text-[11px] font-normal text-muted-foreground">{r.drug.unit}</span>
+                          <QtyHint qty={r.qty} drug={r.drug} />
                         </span>
                         <span className="num text-[11px] text-muted-foreground">
                           min {num(r.min)} · max {num(r.max)}
@@ -350,7 +518,7 @@ function Inventory() {
                       {r.nextExpiry ? (
                         <div className="leading-tight">
                           <div>{dateShort(r.nextExpiry)}</div>
-                          <div className={cn("text-[11px]", d! < 0 ? "font-medium text-rose-600" : d! <= db.settings.expiryCriticalDays ? "text-rose-600" : d! <= warn ? "text-amber-600" : "text-muted-foreground")}>
+                          <div className={cn("text-[11px]", expiryCls(d!))}>
                             {d! < 0 ? "หมดอายุแล้ว" : `อีก ${num(d!)} วัน`}
                           </div>
                         </div>
@@ -364,39 +532,7 @@ function Inventory() {
                     </TableCell>
                     <TableCell className="pr-4 text-right">
                       <div className="flex items-center justify-end gap-1">
-                        <AddToCartButton drug={r.drug} iconOnly variant="ghost" className="size-8" />
-                        {canReq && (r.status === "low" || r.status === "critical" || r.status === "out") && (
-                          <Button size="sm" variant="secondary" className="h-8" asChild>
-                            <Link href={`/requisitions/new?add=${r.drug.id}`}>เบิก</Link>
-                          </Button>
-                        )}
-                        {(canReceive || canAdjust) && (
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                              <Button variant="ghost" size="icon" className="size-8" aria-label={`จัดการ ${r.drug.genericName}`}>
-                                <MoreHorizontal />
-                              </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="w-52">
-                              {canReceive && (
-                                <DropdownMenuItem onSelect={() => setReceiving(r.drug.id)}>
-                                  <ArrowDownToLine /> รับยาเข้า
-                                </DropdownMenuItem>
-                              )}
-                              {canAdjust && (
-                                <>
-                                  <DropdownMenuItem onSelect={() => setAdjusting(r)} disabled={!r.lots.length}>
-                                    <SlidersHorizontal /> ปรับยอด / ตัดจำหน่าย
-                                  </DropdownMenuItem>
-                                  <DropdownMenuSeparator />
-                                  <DropdownMenuItem onSelect={() => setSetting(r)}>
-                                    <MapPin /> ตั้งค่า min/max และตำแหน่ง
-                                  </DropdownMenuItem>
-                                </>
-                              )}
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        )}
+                        {rowActions(r, "size-8")}
                       </div>
                     </TableCell>
                   </TableRow>
@@ -405,7 +541,7 @@ function Inventory() {
             </TableBody>
           </Table>
         )}
-        <TablePagination pagination={pg} />
+        {view === "grid" ? <TablePagination pagination={gridPg} sizeOptions={[12, 24, 48, 96]} /> : <TablePagination pagination={pg} />}
         <div className="flex items-center justify-between border-t px-4 py-2.5 text-xs text-muted-foreground">
           <span>
             ตรงตัวกรอง {num(list.length)} จาก {num(rows.length)} รายการ
@@ -416,10 +552,10 @@ function Inventory() {
         </div>
       </div>
 
-      {importing && <StockImportDialog open onOpenChange={setImporting} />}
       {receiving !== false && <ReceiveDialog key={receiving ?? "new"} branchId={b.id} initialDrugId={receiving} onClose={() => setReceiving(false)} />}
       {adjusting && <AdjustDialog key={adjusting.drug.id} row={adjusting} onClose={() => setAdjusting(null)} />}
       {setting && <SettingDialog key={setting.drug.id} row={setting} branchId={b.id} onClose={() => setSetting(null)} />}
+      {editingDrug && <DrugFormDialog key={editingDrug.id} open onOpenChange={(o) => !o && setEditingDrug(null)} drug={editingDrug} />}
     </div>
   )
 }
@@ -435,13 +571,13 @@ function ReceiveDialog({ branchId, initialDrugId, onClose }: { branchId: string;
   const db = useDatabase()
   const commit = useDB((s) => s.commit)
   const { pharmacy, user } = useCurrent()
-  const drugs = db.drugs.filter((d) => d.pharmacyId === pharmacy?.id && d.active).sort((a, b) => a.genericName.localeCompare(b.genericName))
+  const drugs = db.drugs.filter((d) => d.pharmacyId === pharmacy?.id && d.active).sort((a, b) => drugName(a).localeCompare(drugName(b), "th"))
   const [drugId, setDrugId] = useState<string | null>(initialDrugId)
   const drug = drugs.find((d) => d.id === drugId)
   const [lotNo, setLotNo] = useState(genLot)
   const [expiry, setExpiry] = useState(addDaysIso(540))
   const [qty, setQty] = useState("")
-  const [cost, setCost] = useState(drug ? String(drug.cost) : "")
+  const [cost, setCost] = useState(drug?.price != null ? String(drug.price) : "")
   const [note, setNote] = useState("")
   const n = Number(qty)
   const c = Number(cost)
@@ -465,7 +601,7 @@ function ReceiveDialog({ branchId, initialDrugId, onClose }: { branchId: string;
               onAdd={(id) => {
                 setDrugId(id)
                 const d = drugs.find((x) => x.id === id)
-                if (d) setCost(String(d.cost))
+                if (d) setCost(d.price != null ? String(d.price) : "")
               }}
             />
           </div>
@@ -483,14 +619,10 @@ function ReceiveDialog({ branchId, initialDrugId, onClose }: { branchId: string;
             <div className="grid gap-1.5">
               <Label htmlFor="qty">จำนวนที่รับ {drug && <span className="text-muted-foreground">({drug.unit})</span>}</Label>
               <Input id="qty" type="number" min={1} inputMode="numeric" value={qty} onChange={(e) => setQty(e.target.value)} />
-              {drug && n > 0 && drug.packSize > 1 && (
-                <span className="text-xs text-muted-foreground">
-                  ≈ {(n / drug.packSize).toFixed(1)} {drug.packUnit}
-                </span>
-              )}
+              {drug?.packSize && <span className="text-xs text-muted-foreground">ขนาดบรรจุ {drug.packSize}</span>}
             </div>
             <div className="grid gap-1.5">
-              <Label htmlFor="cost">ต้นทุน/หน่วย (บาท)</Label>
+              <Label htmlFor="cost">มูลค่า/หน่วย (บาท)</Label>
               <Input id="cost" type="number" min={0} step="0.01" value={cost} onChange={(e) => setCost(e.target.value)} />
             </div>
           </div>
@@ -514,7 +646,7 @@ function ReceiveDialog({ branchId, initialDrugId, onClose }: { branchId: string;
             onClick={() => {
               if (!drug) return
               commit((d) => receiveStock(d, { branchId, drugId: drug.id, lotNo: lotNo.trim(), expiryDate: expiry, qty: Math.round(n), cost: c, note: note || "รับจากผู้จำหน่าย" }, user.id))
-              toast.success(`รับ ${drug.genericName} ${num(n)} ${drug.unit} เข้าคลังแล้ว`)
+              toast.success(`รับ ${drugName(drug)} ${num(n)} ${drug.unit} เข้าคลังแล้ว`)
               onClose()
             }}
           >
@@ -544,7 +676,8 @@ function AdjustDialog({ row, onClose }: { row: StockRow; onClose: () => void }) 
   const { user } = useCurrent()
   const unit = row.drug.unit
   const [lotId, setLotId] = useState(row.lots[0]?.id ?? "")
-  const [mode, setMode] = useState<AdjustMode>(row.lots[0] && daysUntil(row.lots[0].expiryDate) < 0 ? "dispose" : "minus")
+  const first = row.lots[0]
+  const [mode, setMode] = useState<AdjustMode>(first?.expiryDate && daysUntil(first.expiryDate) < 0 ? "dispose" : "minus")
   const [qty, setQty] = useState("")
   const [note, setNote] = useState("")
   const lot = row.lots.find((l) => l.id === lotId)
@@ -565,7 +698,7 @@ function AdjustDialog({ row, onClose }: { row: StockRow; onClose: () => void }) 
           <div className="grid min-w-0 gap-1">
             <DialogTitle>ปรับยอด / ตัดจำหน่าย</DialogTitle>
             <DialogDescription className="truncate">
-              {row.drug.genericName} {row.drug.strength}
+              {drugName(row.drug)}
             </DialogDescription>
           </div>
           <div className="ml-auto shrink-0 text-right">
@@ -584,8 +717,7 @@ function AdjustDialog({ row, onClose }: { row: StockRow; onClose: () => void }) 
           </div>
           <div className={cn("grid gap-1.5", !single && "max-h-[11.25rem] overflow-y-auto p-0.5 -m-0.5")}>
             {row.lots.map((l) => {
-              const d = daysUntil(l.expiryDate)
-              const tone = expiryTone(d)
+              const tone = l.expiryDate ? expiryTone(daysUntil(l.expiryDate)) : null
               const active = lotId === l.id
               return (
                 <button
@@ -610,8 +742,8 @@ function AdjustDialog({ row, onClose }: { row: StockRow; onClose: () => void }) 
                     <span className="truncate font-mono text-sm font-medium">{l.lotNo}</span>
                     <span className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
                       <CalendarClock className="size-3" />
-                      หมดอายุ {dateShort(l.expiryDate)}
-                      <span className={cn("rounded-full px-1.5 py-px text-[10px] font-medium ring-1", tone.cls)}>{tone.text}</span>
+                      {l.expiryDate ? `หมดอายุ ${dateShort(l.expiryDate)}` : "ไม่มีข้อมูลวันหมดอายุ"}
+                      {tone && <span className={cn("rounded-full px-1.5 py-px text-[10px] font-medium ring-1", tone.cls)}>{tone.text}</span>}
                     </span>
                   </span>
                   <span className="text-right">
@@ -768,7 +900,7 @@ function SettingDialog({ row, branchId, onClose }: { row: StockRow; branchId: st
         <DialogHeader>
           <DialogTitle>ตั้งค่าระดับสต็อก</DialogTitle>
           <DialogDescription>
-            {row.drug.genericName} {row.drug.strength} · ใช้คำนวณสถานะและแจ้งเตือนยาใกล้หมด
+            {drugName(row.drug)} · ใช้คำนวณสถานะและแจ้งเตือนยาใกล้หมด
           </DialogDescription>
         </DialogHeader>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">

@@ -32,12 +32,12 @@ import { BrandMark } from "@/components/app/brand"
 import { PharmacyLogo } from "@/components/app/pharmacy-logo"
 import { ChoiceCard, ChoiceGrid, EmptyState, Forbidden, PageHeader } from "@/components/app/bits"
 import { useCurrent } from "@/hooks/use-current"
-import { CATEGORIES, REQ_STATUS, STOCK_STATUS, TX_TYPES, type StockStatus } from "@/lib/constants"
+import { REQ_STATUS, STOCK_STATUS, TX_TYPES, type StockStatus } from "@/lib/constants"
 import { addDaysIso, baht2, dateShort, dateTime, num, todayIso } from "@/lib/format"
 import { buildReport, downloadCsv, EXPIRY_LEVELS, REPORT_FILTERS, REPORTS, type ColKind, type ExpiryLevel, type ReportKey, type ReportParams } from "@/lib/reports"
 import { pharmacyBranches } from "@/lib/selectors"
 import { useDatabase } from "@/lib/store"
-import type { CategoryKey, ReqStatus, TxType } from "@/lib/types"
+import type { ReqStatus, TxType } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
 const ICONS: Record<ReportKey, LucideIcon> = {
@@ -94,7 +94,11 @@ function Reports() {
   const [to, setTo] = useState(todayIso())
   const [txType, setTxType] = useState<TxType | "all">("all")
   const [q, setQ] = useState("")
-  const [category, setCategory] = useState<CategoryKey | "all">("all")
+  const [form, setForm] = useState<string>("all")
+  const forms = useMemo(
+    () => [...new Set(db.drugs.filter((d) => d.pharmacyId === pharmacy?.id && d.active).map((d) => d.form))].filter(Boolean).sort((a, b) => a.localeCompare(b, "th")),
+    [db.drugs, pharmacy?.id]
+  )
   const [stockStatus, setStockStatus] = useState<StockStatus | "all">("all")
   const [expiryLevel, setExpiryLevel] = useState<ExpiryLevel | "all">("all")
   const [reqStatus, setReqStatus] = useState<ReqStatus | "all">("all")
@@ -111,7 +115,7 @@ function Reports() {
     to,
     txType: key === "movement" ? txType : "all",
     q: fx.drug ? q : "",
-    category: fx.drug ? category : "all",
+    form: fx.drug ? form : "all",
     stockStatus: fx.stockStatus?.includes(stockStatus as StockStatus) ? stockStatus : "all",
     expiryLevel: fx.expiry ? expiryLevel : "all",
     reqStatus: fx.requisition ? reqStatus : "all",
@@ -126,7 +130,7 @@ function Reports() {
   const extraFilters = [
     ...(params.txType !== "all" ? [`ประเภท: ${TX_TYPES[params.txType].label}`] : []),
     ...(params.q?.trim() ? [`ค้นหา: "${params.q.trim()}"`] : []),
-    ...(params.category && params.category !== "all" ? [`หมวด: ${CATEGORIES[params.category].label}`] : []),
+    ...(params.form && params.form !== "all" ? [`รูปแบบยา: ${params.form}`] : []),
     ...(params.stockStatus && params.stockStatus !== "all" ? [`สถานะ: ${STOCK_STATUS[params.stockStatus].label}`] : []),
     ...(params.expiryLevel && params.expiryLevel !== "all" ? [`ระดับ: ${EXPIRY_LEVELS[params.expiryLevel]}`] : []),
     ...(params.reqStatus && params.reqStatus !== "all" ? [`สถานะใบเบิก: ${REQ_STATUS[params.reqStatus].label}`] : []),
@@ -136,7 +140,7 @@ function Reports() {
   const clearFilters = () => {
     setTxType("all")
     setQ("")
-    setCategory("all")
+    setForm("all")
     setStockStatus("all")
     setExpiryLevel("all")
     setReqStatus("all")
@@ -278,17 +282,16 @@ function Reports() {
           )}
           {fx.drug && (
             <div className="grid gap-1.5">
-              <Label className="text-xs text-muted-foreground">หมวดยา</Label>
-              <Select value={category} onValueChange={(v) => setCategory(v as CategoryKey | "all")}>
-                <SelectTrigger className="h-9 w-[250px]">
+              <Label className="text-xs text-muted-foreground">รูปแบบยา</Label>
+              <Select value={form} onValueChange={setForm}>
+                <SelectTrigger className="h-9 w-[220px]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">ทุกหมวดยา</SelectItem>
-                  {Object.entries(CATEGORIES).map(([k, c]) => (
-                    <SelectItem key={k} value={k}>
-                      <span className="size-2 rounded-full" style={{ background: c.color }} />
-                      {c.label}
+                  <SelectItem value="all">ทุกรูปแบบ</SelectItem>
+                  {forms.map((f) => (
+                    <SelectItem key={f} value={f}>
+                      {f}
                     </SelectItem>
                   ))}
                 </SelectContent>

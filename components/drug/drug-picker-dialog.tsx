@@ -7,14 +7,17 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { EmptyState } from "@/components/app/bits"
-import { CATEGORIES, FORMS } from "@/lib/constants"
+import { drugName, drugSearchText, drugSub } from "@/lib/drug-meta"
 import { num } from "@/lib/format"
-import type { CategoryKey, DosageForm, Drug } from "@/lib/types"
+import type { Drug } from "@/lib/types"
 import { cn } from "@/lib/utils"
 import { DrugImage } from "./drug-image"
 
+/** rows rendered at once: the list can hold thousands of drugs */
+const SHOW_LIMIT = 200
+
 /**
- * Modal drug chooser with search + category / dosage-form filters.
+ * Modal drug chooser with search + dosage-form filter.
  * multiple (default): stays open so several drugs can be added.
  * single: picking a drug selects it and closes the modal.
  */
@@ -28,8 +31,10 @@ export function DrugPickerDialog({
   value = null,
   placeholder = "เลือกรายการยา…",
   className,
+  toolbar,
+  emptyDescription = "ลองเปลี่ยนคำค้นหาหรือรูปแบบยา",
   title = single ? "เลือกรายการยา" : "เพิ่มรายการยา",
-  description = single ? "ค้นหาหรือกรองตามหมวดยา แล้วกดเพื่อเลือก" : "ค้นหาหรือกรองตามหมวดยา แล้วกดเพื่อเพิ่มเข้ารายการ เลือกได้หลายรายการ",
+  description = single ? "ค้นหาหรือกรองตามรูปแบบยา แล้วกดเพื่อเลือก" : "ค้นหาหรือกรองตามรูปแบบยา แล้วกดเพื่อเพิ่มเข้ารายการ เลือกได้หลายรายการ",
 }: {
   drugs: Drug[]
   onAdd: (id: string) => void
@@ -45,13 +50,15 @@ export function DrugPickerDialog({
   placeholder?: string
   /** class for the default trigger */
   className?: string
+  /** extra controls after the search/filter row, e.g. a scope switch */
+  toolbar?: React.ReactNode
+  emptyDescription?: string
   title?: string
   description?: string
 }) {
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState("")
-  const [cat, setCat] = useState<CategoryKey | "all">("all")
-  const [form, setForm] = useState<DosageForm | "all">("all")
+  const [form, setForm] = useState<string>("all")
   const [added, setAdded] = useState(0)
 
   const onOpenChange = (v: boolean) => {
@@ -62,29 +69,23 @@ export function DrugPickerDialog({
     }
   }
 
-  // search + form apply first, so the category counts reflect what the chips would show
+  // search applies first, so the form counts reflect what the filter would show
   const searched = useMemo(() => {
     const s = q.trim().toLowerCase()
-    return drugs.filter((d) => {
-      if (form !== "all" && d.form !== form) return false
-      return !s || `${d.code} ${d.genericName} ${d.strength} ${d.thaiName} ${d.barcode ?? ""}`.toLowerCase().includes(s)
-    })
-  }, [drugs, q, form])
-  const catCounts = useMemo(() => {
-    const m = new Map<CategoryKey, number>()
-    for (const d of searched) m.set(d.category, (m.get(d.category) ?? 0) + 1)
+    return s ? drugs.filter((d) => drugSearchText(d).includes(s)) : drugs
+  }, [drugs, q])
+  const formCounts = useMemo(() => {
+    const m = new Map<string, number>()
+    for (const d of searched) m.set(d.form, (m.get(d.form) ?? 0) + 1)
     return m
   }, [searched])
-  const presentCats = useMemo(() => {
-    const have = new Set(drugs.map((d) => d.category))
-    return (Object.keys(CATEGORIES) as CategoryKey[]).filter((k) => have.has(k))
-  }, [drugs])
-  const presentForms = useMemo(() => {
-    const have = new Set(drugs.map((d) => d.form))
-    return (Object.keys(FORMS) as DosageForm[]).filter((k) => have.has(k))
-  }, [drugs])
-  const shown = cat === "all" ? searched : searched.filter((d) => d.category === cat)
-  const filtered = cat !== "all" || form !== "all" || q.trim() !== ""
+  const presentForms = useMemo(
+    () => [...new Set(drugs.map((d) => d.form))].filter(Boolean).sort((a, b) => a.localeCompare(b, "th")),
+    [drugs]
+  )
+  const matched = form === "all" ? searched : searched.filter((d) => d.form === form)
+  const shown = matched.slice(0, SHOW_LIMIT)
+  const filtered = form !== "all" || q.trim() !== ""
 
   const selected = single ? drugs.find((d) => d.id === value) : undefined
 
@@ -103,9 +104,7 @@ export function DrugPickerDialog({
             {selected ? (
               <span className="flex min-w-0 items-center gap-2">
                 <DrugImage drug={selected} variant="thumb" className="size-6 rounded-md" />
-                <span className="truncate">
-                  {selected.genericName} <span className="text-muted-foreground">{selected.strength}</span>
-                </span>
+                <span className="truncate">{drugName(selected)}</span>
               </span>
             ) : (
               <span className="text-muted-foreground">{placeholder}</span>
@@ -124,33 +123,25 @@ export function DrugPickerDialog({
           <div className="flex flex-wrap gap-2">
             <div className="relative min-w-[220px] flex-1">
               <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-              <Input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="พิมพ์ชื่อยา รหัส ชื่อไทย หรือบาร์โค้ด…" className="h-9 border-none bg-muted/60 pl-9 shadow-none" />
+              <Input
+                autoFocus
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="พิมพ์ชื่อยา รหัส ประเภทยา หรือบาร์โค้ด…"
+                className="h-9 border-none bg-muted/60 pl-9 shadow-none"
+              />
             </div>
-            <Select value={cat} onValueChange={(v) => setCat(v as CategoryKey | "all")}>
-              <SelectTrigger className="h-9 w-[230px]" aria-label="หมวดยา">
+            <Select value={form} onValueChange={setForm}>
+              <SelectTrigger className="h-9 w-[200px]" aria-label="รูปแบบยา">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">
-                  ทุกหมวดยา <span className="num text-xs text-muted-foreground">({searched.length})</span>
+                  ทุกรูปแบบ <span className="num text-xs text-muted-foreground">({num(searched.length)})</span>
                 </SelectItem>
-                {presentCats.map((k) => (
-                  <SelectItem key={k} value={k}>
-                    <span className="size-2 shrink-0 rounded-full" style={{ background: CATEGORIES[k].color }} />
-                    {CATEGORIES[k].label} <span className="num text-xs text-muted-foreground">({catCounts.get(k) ?? 0})</span>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Select value={form} onValueChange={(v) => setForm(v as DosageForm | "all")}>
-              <SelectTrigger className="h-9 w-[160px]" aria-label="รูปแบบยา">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">ทุกรูปแบบ</SelectItem>
                 {presentForms.map((k) => (
                   <SelectItem key={k} value={k}>
-                    {FORMS[k].label}
+                    {k} <span className="num text-xs text-muted-foreground">({num(formCounts.get(k) ?? 0)})</span>
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -161,24 +152,25 @@ export function DrugPickerDialog({
                 className="h-9 text-muted-foreground"
                 onClick={() => {
                   setQ("")
-                  setCat("all")
                   setForm("all")
                 }}
               >
                 <FilterX /> ล้าง
               </Button>
             )}
+            {toolbar}
           </div>
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto p-2">
           {shown.length === 0 ? (
-            <EmptyState icon={Search} title="ไม่พบรายการยา" description="ลองเปลี่ยนคำค้นหาหรือหมวดยา" className="py-10" />
+            <EmptyState icon={Search} title="ไม่พบรายการยา" description={emptyDescription} className="py-10" />
           ) : (
             <ul className="space-y-0.5">
               {shown.map((d) => {
                 const isAdded = disabledIds?.has(d.id)
                 const isSelected = single && d.id === value
+                const sub = drugSub(d)
                 return (
                   <li key={d.id}>
                     <button
@@ -193,15 +185,13 @@ export function DrugPickerDialog({
                     >
                       <DrugImage drug={d} variant="thumb" className="size-10 rounded-md" />
                       <div className="min-w-0 flex-1 leading-tight">
-                        <div className="truncate text-[13px] font-medium">
-                          {d.genericName} <span className="font-normal text-muted-foreground">{d.strength}</span>
-                        </div>
+                        <div className="truncate text-[13px] font-medium">{drugName(d)}</div>
                         <div className="truncate text-[11px] text-muted-foreground">
-                          <span className="font-mono">{d.code}</span> · {d.thaiName}
+                          <span className="font-mono">{d.code}</span>
+                          {sub && <> · {sub}</>}
                         </div>
-                        <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                          <span className="size-1.5 rounded-full" style={{ background: CATEGORIES[d.category].color }} />
-                          {CATEGORIES[d.category].label} · {FORMS[d.form].label}
+                        <div className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                          {[d.form, d.packSize, d.unit].filter(Boolean).join(" · ")}
                         </div>
                       </div>
                       {meta && <div className="shrink-0 text-right text-[11px] text-muted-foreground">{meta(d)}</div>}
@@ -233,7 +223,8 @@ export function DrugPickerDialog({
 
         <DialogFooter className="m-0 flex-row items-center justify-between rounded-b-xl border-t bg-muted/40 px-5 py-3 sm:justify-between">
           <div className="text-xs text-muted-foreground">
-            แสดง <b className="num text-foreground">{num(shown.length)}</b> จาก {num(drugs.length)} รายการ
+            แสดง <b className="num text-foreground">{num(shown.length)}</b>
+            {matched.length > shown.length ? ` จาก ${num(matched.length)} รายการที่ตรงเงื่อนไข — พิมพ์เพื่อค้นหาเพิ่ม` : ` จาก ${num(drugs.length)} รายการ`}
             {added > 0 && (
               <>
                 {" "}

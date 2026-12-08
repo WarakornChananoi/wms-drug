@@ -1,7 +1,8 @@
 /**
  * Report builders: each returns columns, raw rows (for CSV) and a summary.
  */
-import { REQ_STATUS, STOCK_STATUS, TX_TYPES, CATEGORIES, type StockStatus } from "./constants"
+import { REQ_STATUS, STOCK_STATUS, TX_TYPES, type StockStatus } from "./constants"
+import { drugName } from "./drug-meta"
 import {
   branchMap,
   branchStock,
@@ -14,7 +15,7 @@ import {
   reqValue,
   userName,
 } from "./selectors"
-import type { CategoryKey, Database, Drug, ID, ReqStatus, TxType } from "./types"
+import type { Database, Drug, ID, ReqStatus, TxType } from "./types"
 
 export type ReportKey = "stock" | "movement" | "expiry" | "low" | "requisitions" | "valuation" | "consumption"
 
@@ -36,9 +37,10 @@ export interface ReportParams {
   from: string // yyyy-mm-dd
   to: string // yyyy-mm-dd
   txType: TxType | "all"
-  /** drug search: code, generic/Thai name, barcode */
+  /** drug search: code, trade/generic name, drug type, barcode */
   q?: string
-  category?: CategoryKey | "all"
+  /** รูปแบบยา (dosage form text) */
+  form?: string
   stockStatus?: StockStatus | "all"
   expiryLevel?: ExpiryLevel | "all"
   reqStatus?: ReqStatus | "all"
@@ -61,12 +63,12 @@ export const REPORT_FILTERS: Record<ReportKey, { drug: boolean; stockStatus?: St
 
 function drugFilter(p: ReportParams) {
   const q = p.q?.trim().toLowerCase() ?? ""
-  const cat = p.category ?? "all"
+  const form = p.form && p.form !== "all" ? p.form : null
   return (d: Drug | undefined) => {
-    if (!q && cat === "all") return true
+    if (!q && !form) return true
     if (!d) return false
-    if (cat !== "all" && d.category !== cat) return false
-    if (q && !`${d.code} ${d.genericName} ${d.thaiName} ${d.strength} ${d.barcode}`.toLowerCase().includes(q)) return false
+    if (form && d.form !== form) return false
+    if (q && !`${d.code} ${d.tradeName} ${d.genericName} ${d.drugType} ${d.barcode}`.toLowerCase().includes(q)) return false
     return true
   }
 }
@@ -105,8 +107,8 @@ export function buildReport(db: Database, key: ReportKey, p: ReportParams): Repo
           rows.push({
             branch: bname(bid),
             code: r.drug.code,
-            name: `${r.drug.genericName} ${r.drug.strength}`,
-            category: CATEGORIES[r.drug.category].label,
+            name: drugName(r.drug),
+            category: r.drug.drugType,
             unit: r.drug.unit,
             qty: r.qty,
             min: r.min,
@@ -122,7 +124,7 @@ export function buildReport(db: Database, key: ReportKey, p: ReportParams): Repo
           { key: "branch", label: "สาขา" },
           { key: "code", label: "รหัส", kind: "mono" },
           { key: "name", label: "รายการยา" },
-          { key: "category", label: "หมวด" },
+          { key: "category", label: "ประเภทยา" },
           { key: "unit", label: "หน่วย" },
           { key: "qty", label: "คงเหลือ", kind: "num" },
           { key: "min", label: "Min", kind: "num" },
@@ -156,11 +158,11 @@ export function buildReport(db: Database, key: ReportKey, p: ReportParams): Repo
           at: t.at,
           branch: bname(t.branchId),
           code: d?.code ?? "",
-          name: d ? `${d.genericName} ${d.strength}` : t.drugId,
+          name: d ? drugName(d) : t.drugId,
           type: TX_TYPES[t.type].label,
           lot: t.lotNo,
           qty: t.qty,
-          value: Math.round(t.qty * (d?.cost ?? 0) * 100) / 100,
+          value: Math.round(t.qty * (d?.price ?? 0) * 100) / 100,
           by: userName(db, t.by),
           note: t.note ?? "",
         }
@@ -196,6 +198,7 @@ export function buildReport(db: Database, key: ReportKey, p: ReportParams): Repo
         if (!scope.has(l.branchId) || l.qty <= 0) continue
         const d = dm.get(l.drugId)
         if (!d || !d.active || !drugOk(d)) continue
+        if (!l.expiryDate) continue // imported stock without an expiry date
         const days = daysUntil(l.expiryDate)
         if (days > warn) continue
         const level: ExpiryLevel = days < 0 ? "expired" : days <= db.settings.expiryCriticalDays ? "critical" : "watch"
@@ -203,7 +206,7 @@ export function buildReport(db: Database, key: ReportKey, p: ReportParams): Repo
         rows.push({
           branch: bname(l.branchId),
           code: d.code,
-          name: `${d.genericName} ${d.strength}`,
+          name: drugName(d),
           lot: l.lotNo,
           expiry: l.expiryDate,
           days,
@@ -246,7 +249,7 @@ export function buildReport(db: Database, key: ReportKey, p: ReportParams): Repo
           rows.push({
             branch: bname(bid),
             code: r.drug.code,
-            name: `${r.drug.genericName} ${r.drug.strength}`,
+            name: drugName(r.drug),
             unit: r.drug.unit,
             qty: r.qty,
             min: r.min,
@@ -254,7 +257,7 @@ export function buildReport(db: Database, key: ReportKey, p: ReportParams): Repo
             suggest: Math.max(0, r.max - r.qty),
             status: STOCK_STATUS[r.status].label,
             mainQty: b?.type === "sub" && main ? qtyAt(db, main.id, r.drug.id) : null,
-            value: Math.round(Math.max(0, r.max - r.qty) * r.drug.cost * 100) / 100,
+            value: Math.round(Math.max(0, r.max - r.qty) * (r.drug.price ?? 0) * 100) / 100,
           })
         }
       }
@@ -339,10 +342,10 @@ export function buildReport(db: Database, key: ReportKey, p: ReportParams): Repo
       const rows: ReportRow[] = p.branchIds.map((bid) => {
         const st = branchStock(db, bid)
         const b = bm.get(bid)
-        const expValue = st.reduce((s, r) => s + r.lots.filter((l) => daysUntil(l.expiryDate) <= warn).reduce((a, l) => a + l.qty * l.cost, 0), 0)
+        const expValue = st.reduce((s, r) => s + r.lots.filter((l) => l.expiryDate !== null && daysUntil(l.expiryDate) <= warn).reduce((a, l) => a + l.qty * l.cost, 0), 0)
         return {
           branch: b?.name ?? bid,
-          type: b?.type === "main" ? "สาขาหลัก" : "สาขาย่อย",
+          type: b?.type === "main" ? "คลังกลาง" : "สาขาย่อย",
           skus: st.length,
           units: st.reduce((s, r) => s + r.qty, 0),
           value: Math.round(st.reduce((s, r) => s + r.value, 0) * 100) / 100,
@@ -395,11 +398,11 @@ export function buildReport(db: Database, key: ReportKey, p: ReportParams): Repo
           return {
             branch: bname(bid),
             code: d?.code ?? "",
-            name: d ? `${d.genericName} ${d.strength}` : drugId,
+            name: d ? drugName(d) : drugId,
             unit: d?.unit ?? "",
             qty,
             perDay: Math.round(perDay * 10) / 10,
-            value: Math.round(qty * (d?.cost ?? 0) * 100) / 100,
+            value: Math.round(qty * (d?.price ?? 0) * 100) / 100,
             onHand,
             cover: perDay > 0 ? Math.floor(onHand / perDay) : null,
           }

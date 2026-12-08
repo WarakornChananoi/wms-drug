@@ -34,7 +34,9 @@ function Requisitions() {
   const db = useDatabase()
   const params = useSearchParams()
   const router = useRouter()
-  const { branch, isMain, can, pharmacy } = useCurrent()
+  const { branch, isMain: atMainBranch, isSystem, can, pharmacy } = useCurrent()
+  // Super Admin sees every requisition of the pharmacy, like the central warehouse does
+  const isMain = atMainBranch || isSystem
   const b = branch!
   const [tab, setTab] = useState<Tab>(TABS.find((t) => t === params.get("status")) ?? "all")
   const [q, setQ] = useState("")
@@ -45,9 +47,9 @@ function Requisitions() {
   const scoped = useMemo(
     () =>
       db.requisitions
-        .filter((r) => r.pharmacyId === pharmacy?.id && (isMain ? r.toBranchId === b.id : r.fromBranchId === b.id))
+        .filter((r) => r.pharmacyId === pharmacy?.id && (isSystem || (isMain ? r.toBranchId === b.id : r.fromBranchId === b.id)))
         .sort((x, y) => y.createdAt.localeCompare(x.createdAt)),
-    [db.requisitions, pharmacy?.id, isMain, b.id]
+    [db.requisitions, pharmacy?.id, isMain, isSystem, b.id]
   )
 
   const count = (t: Tab) =>
@@ -70,9 +72,9 @@ function Requisitions() {
     <div className="space-y-5">
       <PageHeader
         title="ใบเบิกยา"
-        description={isMain ? "คำขอเบิกยาจากสาขาย่อย: อนุมัติ จัดสรรล็อต (FEFO) และจัดส่ง" : `ใบเบิกยาของ${b.shortName} ส่งถึงคลังกลาง`}
+        description={isSystem ? "ใบเบิกยาทุกสาขา · Super Admin สร้าง อนุมัติ จัดส่ง และรับยาได้เองในหน้าใบเบิก" : isMain ? "คำขอเบิกยาจากสาขาย่อย: อนุมัติ จัดสรรล็อต (FEFO) และจัดส่ง" : `ใบเบิกยาของ${b.shortName} ส่งถึงคลังกลาง`}
         actions={
-          !isMain &&
+          (!isMain || isSystem) &&
           can("requisition.create") && (
             <Button className="h-9" asChild>
               <Link href="/requisitions/new">

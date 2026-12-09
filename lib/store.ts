@@ -87,6 +87,11 @@ function withSampleLogos(db: Database): Database {
   return pharmacies === db.pharmacies && branches === db.branches ? db : { ...db, pharmacies, branches }
 }
 
+/** Data saved before price schedules existed has no `priceSchedules` table. */
+function withDefaults(db: Database): Database {
+  return Array.isArray(db.priceSchedules) ? db : { ...db, priceSchedules: [] }
+}
+
 /** Read the stored database, moving data left by the old localStorage version into IndexedDB. */
 async function load(): Promise<Database | null> {
   let stored: Database | undefined
@@ -96,7 +101,7 @@ async function load(): Promise<Database | null> {
     console.error(e) // IndexedDB unavailable: run on fresh seed data; saving will report the error
     return null
   }
-  if (stored?.version === DB_VERSION) return withSampleLogos(stored)
+  if (stored?.version === DB_VERSION) return withDefaults(withSampleLogos(stored))
 
   const legacy = localStorage.getItem(DB_KEY)
   if (legacy === null) return null
@@ -105,7 +110,7 @@ async function load(): Promise<Database | null> {
     const parsed = JSON.parse(legacy) as Database
     if (parsed?.version === DB_VERSION) {
       await idbSet(DB_KEY, parsed)
-      migrated = parsed
+      migrated = withDefaults(parsed)
     }
   } catch (e) {
     console.error(e)
@@ -145,7 +150,8 @@ export const useDB = create<DBState>((set, get) => ({
     set({ db: next })
     save(next)
   },
-  replace: (db) => {
+  replace: (raw) => {
+    const db = withDefaults(raw)
     set({ db })
     save(db)
   },
@@ -171,7 +177,7 @@ function listen() {
   channel.onmessage = (e: MessageEvent<Database>) => {
     const db = e.data
     if (db?.version !== DB_VERSION) return // ignore data written by an outdated tab
-    useDB.setState({ db })
+    useDB.setState({ db: withDefaults(db) })
   }
 }
 

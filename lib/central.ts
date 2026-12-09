@@ -386,7 +386,7 @@ function planDrugs(db: Database, base: Base, records: Rec[], byCode: Map<string,
   const notes = main
     ? [
         toStock
-          ? `เพิ่มยา ${toStock.toLocaleString()} รายการเข้าสต็อกยาของ${main.shortName} (ยอดเริ่มต้น 0 — นำเข้าไฟล์ stock ยาหรือรับยาเข้าเพื่อเพิ่มยอด)`
+          ? `เพิ่มยา ${toStock.toLocaleString()} รายการเข้าสต็อกยาของ${main.shortName} (ยอดเริ่มต้น 0 — นำเข้าไฟล์ stock ยาเพื่อเพิ่มยอด)`
           : `ยาทุกรายการในไฟล์อยู่ในสต็อกยาของ${main.shortName}แล้ว`,
       ]
     : ["ร้านนี้ยังไม่มีคลังกลาง (สาขาประเภท main) — ยาจะยังไม่ถูกเพิ่มเข้าสต็อกยา"]
@@ -728,22 +728,7 @@ function applyPrices(db: Database, plan: ImportPlan, p: PricesPayload, now: Date
     const price = cur?.price ?? d.price
     return price === d.price ? d : { ...d, price, updatedAt: now.toISOString() }
   })
-  const notifications: AppNotification[] = []
-  const branchIds = branchesToReview({ ...db, prices, drugs }, plan.pharmacyId, changed, today)
-  for (const [branchId, count] of branchIds) {
-    notifications.push({
-      id: uid("ntf"),
-      pharmacyId: plan.pharmacyId,
-      branchId,
-      type: "price",
-      level: "warning",
-      title: "ราคายาจากคลังกลางมีการเปลี่ยนแปลง",
-      message: `${count.toLocaleString()} รายการรอตรวจสอบก่อนอัปเดตราคาสาขา`,
-      link: "/prices",
-      createdAt: now.toISOString(),
-      readBy: [],
-    })
-  }
+  const notifications = reviewNotices({ ...db, prices, drugs }, plan.pharmacyId, changed, now)
   return {
     db: { ...db, prices, drugs, notifications: [...notifications, ...db.notifications] },
     created,
@@ -904,6 +889,78 @@ export function priceDiffs(db: Database, branchId: ID, now = new Date(), only?: 
     }
   }
   return out
+}
+
+/** "prices to review" notifications for the sub branches whose prices now differ among `drugIds` */
+function reviewNotices(db: Database, pharmacyId: ID, drugIds: Set<ID>, now: Date): AppNotification[] {
+  return [...branchesToReview(db, pharmacyId, drugIds, isoDay(now))].map(([branchId, count]) => ({
+    id: uid("ntf"),
+    pharmacyId,
+    branchId,
+    type: "price",
+    level: "warning",
+    title: "ราคายาจากคลังกลางมีการเปลี่ยนแปลง",
+    message: `${count.toLocaleString()} รายการรอตรวจสอบก่อนอัปเดตราคาสาขา`,
+    link: "/prices",
+    createdAt: now.toISOString(),
+    readBy: [],
+  }))
+}
+
+/**
+ * Central selling price per unit in effect on `day`: the price rows, or for a drug without any,
+ * the drug list's ราคาขาย as the base-unit price.
+ */
+export function centralPricesOn(prices: DrugPrice[], drug: Pick<Drug, "id" | "price">, day: string): Map<string, number> {
+  const rows = priceIndex(prices).get(drug.id) ?? []
+  const out = new Map([...currentPrices(rows, day)].map(([uom, p]) => [uom, p.price]))
+  if (!rows.length && drug.price !== null) out.set("", drug.price)
+  return out
+}
+
+/**
+ * Set central selling prices from `now` on: each changed line adds a price row starting today (it
+ * takes over from the row in effect, which stays as price history; a later-dated row from a price
+ * file still takes over on its date). Keeps Drug.price in step and asks the sub branches whose
+ * prices now differ to review them. Returns the number of lines changed.
+ */
+export function setCentralPrices(db: Database, pharmacyId: ID, lines: { drugId: ID; uom: string; price: number }[], now = new Date()): [Database, number] {
+  const today = isoDay(now)
+  const idx = priceIndex(db.prices)
+  const drugMap = new Map(db.drugs.map((d) => [d.id, d]))
+  const added: DrugPrice[] = []
+  const changed = new Set<ID>()
+  for (const l of lines) {
+    const drug = drugMap.get(l.drugId)
+    if (!drug || drug.pharmacyId !== pharmacyId) continue
+    if (centralPricesOn(db.prices, drug, today).get(l.uom) === l.price) continue
+    const rows = (idx.get(l.drugId) ?? []).filter((r) => r.uom === l.uom)
+    const minQty = rows.length ? Math.min(...rows.map((r) => r.minQty)) : 0
+    const cur = currentPrices(rows, today).get(l.uom)
+    added.push({
+      id: uid("prc"),
+      pharmacyId,
+      drugId: l.drugId,
+      uom: l.uom,
+      minQty,
+      price: l.price,
+      startDate: today,
+      endDate: null,
+      salesType: cur?.salesType ?? rows[0]?.salesType ?? "",
+      salesCode: cur?.salesCode ?? rows[0]?.salesCode ?? "",
+    })
+    changed.add(l.drugId)
+  }
+  if (!added.length) return [db, 0]
+  const prices = [...db.prices, ...added]
+  const nidx = priceIndex(prices)
+  const drugs = db.drugs.map((d) => {
+    if (!changed.has(d.id)) return d
+    const price = currentPrices(nidx.get(d.id) ?? [], today).get("")?.price ?? d.price
+    return price === d.price ? d : { ...d, price, updatedAt: now.toISOString() }
+  })
+  const next = { ...db, prices, drugs }
+  return [{ ...next, notifications: [...reviewNotices(next, pharmacyId, changed, now), ...db.notifications] }, added.length]
 }
 
 /** sub branches with prices to review among `drugIds`, with the number of lines each */

@@ -64,11 +64,16 @@ function Assign() {
   const targets = useMemo(() => subs.filter((b) => branchIds.includes(b.id)), [subs, branchIds])
   const n = targets.length
   const single = n === 1 ? targets[0] : undefined
-  const [q, setQ] = useState("")
-  const [scope, setScope] = useState<Scope>("central")
+  /** ?add=<drugId>: opened from a stock row, that drug starts chosen and searched for */
+  const [preset] = useState(() => {
+    const id = params.get("add")
+    return id ? db.drugs.find((d) => d.id === id && d.pharmacyId === pharmacy?.id && d.active) : undefined
+  })
+  const [q, setQ] = useState(preset?.code ?? "")
+  const [scope, setScope] = useState<Scope>(preset ? "all" : "central")
   const [form, setForm] = useState("all")
   /** chosen drugs → quantity text ("" = register only) */
-  const [picked, setPicked] = useState<Map<string, string>>(new Map())
+  const [picked, setPicked] = useState<Map<string, string>>(() => (preset ? new Map([[preset.id, ""]]) : new Map()))
   const [confirming, setConfirming] = useState(false)
   const [note, setNote] = useState("")
 
@@ -85,6 +90,12 @@ function Assign() {
     }
     return { central, branch }
   }, [db.lots, main?.id, branchIds])
+  /** drugs on the central warehouse's stock list: a stocking row there or stock on hand, even with 0 units */
+  const centralIds = useMemo(() => {
+    const s = new Set(qtyAt.central.keys())
+    for (const i of db.branchItems) if (i.branchId === main?.id) s.add(i.drugId)
+    return s
+  }, [db.branchItems, main?.id, qtyAt])
   /** branchId → drugs that branch already carries (all sub-branches) */
   const carriedBy = useMemo(() => {
     const m = new Map<string, Set<string>>()
@@ -103,13 +114,13 @@ function Assign() {
     const t = q.trim().toLowerCase()
     return drugs
       .filter((d) => {
-        if (scope === "central" && !(qtyAt.central.get(d.id) ?? 0)) return false
+        if (scope === "central" && !centralIds.has(d.id)) return false
         if (scope === "missing" && targets.every((b) => carriedBy.get(b.id)?.has(d.id))) return false
         if (form !== "all" && d.form !== form) return false
         return !t || drugSearchText(d).includes(t)
       })
       .sort((a, b) => a.code.localeCompare(b.code))
-  }, [drugs, q, scope, form, qtyAt, carriedBy, targets])
+  }, [drugs, q, scope, form, centralIds, carriedBy, targets])
   const pg = usePagination(list, { pageSize: 20, resetKey: `${branchIds.join(",")}|${q}|${scope}|${form}` })
 
   const toggle = (d: Drug, on: boolean) =>
@@ -184,7 +195,8 @@ function Assign() {
               </span>
             )}
             <span className="text-muted-foreground">
-              ยาที่มีสต็อกในคลังกลาง <b className="num text-foreground">{num(qtyAt.central.size)}</b> รายการ
+              ยาในสต็อกคลังกลาง <b className="num text-foreground">{num(centralIds.size)}</b> รายการ
+              {centralIds.size > qtyAt.central.size && <> (มียอดคงเหลือ {num(qtyAt.central.size)})</>}
             </span>
             {single && (
               <Link href={`/inventory?branch=${single.id}`} className="text-primary hover:underline">
@@ -223,7 +235,7 @@ function Assign() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="central">มีสต็อกในคลังกลาง</SelectItem>
+              <SelectItem value="central">ยาในสต็อกคลังกลาง</SelectItem>
               <SelectItem value="missing">{n > 1 ? "ยังไม่มีในบางสาขาที่เลือก" : "ยังไม่มีในสาขานี้"}</SelectItem>
               <SelectItem value="all">ยาทั้งหมดในรายการยา</SelectItem>
             </SelectContent>
@@ -345,7 +357,7 @@ function Assign() {
                         onChange={(val) => setQty(d.id, val)}
                         drug={d}
                         invalid={bad}
-                        placeholder={central === 0 ? "ไม่มี" : on ? "0" : ""}
+                        placeholder={central === 0 ? "ไม่มียอด" : on ? "0" : ""}
                         ariaLabel={`จำนวนที่โอน ${drugName(d)}`}
                       />
                       {bad && (

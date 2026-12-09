@@ -79,6 +79,7 @@ export async function createSeedDatabase(now = new Date()): Promise<Database> {
     drugs,
     prices: [],
     branchPrices,
+    priceSchedules: [],
     importLogs,
     branchItems,
     lots,

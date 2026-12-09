@@ -400,10 +400,10 @@ function WarehouseCalendar() {
             <Button variant="outline" className="h-10 rounded-xl bg-white/80 px-4" onClick={() => goMonth(new Date().getFullYear(), new Date().getMonth())}>
               <CalendarCheck2 /> วันนี้
             </Button>
-            {isMain && can("inventory.receive") ? (
+            {isMain && can("central.import") ? (
               <Button className="h-10 rounded-xl px-4 shadow-[0_10px_24px_-12px_rgba(59,93,224,0.9)]" asChild>
-                <Link href="/inventory?action=receive">
-                  <PackagePlus /> รับยาเข้าคลัง
+                <Link href="/central/import?kind=stock">
+                  <PackagePlus /> อัปเดตยอดจากไฟล์ stock
                 </Link>
               </Button>
             ) : !isMain && can("requisition.create") ? (

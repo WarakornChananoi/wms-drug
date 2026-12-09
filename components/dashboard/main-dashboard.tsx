@@ -102,10 +102,10 @@ export function MainDashboard() {
         }
         actions={
           <>
-            {can("inventory.receive") && (
+            {can("central.import") && (
               <Button variant="outline" className="h-9 bg-white" asChild>
-                <Link href="/inventory?action=receive">
-                  <PackagePlus /> รับยาเข้าคลัง
+                <Link href="/central/import?kind=stock">
+                  <PackagePlus /> อัปเดตยอดจากไฟล์ stock
                 </Link>
               </Button>
             )}

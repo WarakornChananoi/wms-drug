@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { useAlerts, useNotifications } from "@/hooks/use-alerts"
+import { usePriceScheduler } from "@/hooks/use-price-scheduler"
 import { useCurrent, useCurrentOptional } from "@/hooks/use-current"
 import { useDatabase, useUI } from "@/lib/store"
 import { cn } from "@/lib/utils"
@@ -44,6 +45,8 @@ function AuthedShell({ children }: { children: React.ReactNode }) {
 function ShellLayout({ children }: { children: React.ReactNode }) {
   const collapsed = useUI((s) => s.sidebarCollapsed)
   const toggle = useUI((s) => s.toggleSidebar)
+  const { branch } = useCurrent()
+  usePriceScheduler(branch?.id)
 
   // Ctrl/⌘ + B toggles the sidebar
   useEffect(() => {

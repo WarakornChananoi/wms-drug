@@ -20,6 +20,7 @@ const TABLES = [
   "drugs",
   "prices",
   "branchPrices",
+  "priceSchedules",
   "importLogs",
   "branchItems",
   "lots",
@@ -32,6 +33,8 @@ const TABLES = [
 ] as const satisfies readonly (keyof Database)[]
 
 const SINGLE = ["meta", "settings", "counters"] as const
+/** tables added after the first backups: an older file without them restores them empty */
+const OPTIONAL = new Set<string>(["priceSchedules"])
 
 type Row = Record<string, unknown>
 type ColType = "string" | "number" | "boolean" | "json"
@@ -187,7 +190,7 @@ export function csvToDatabase(text: string): Database {
     tables.set(name, out)
   }
 
-  for (const t of [...SINGLE, ...TABLES]) if (!tables.has(t)) throw new Error(`ไม่พบตาราง "${t}" ในไฟล์`)
+  for (const t of [...SINGLE, ...TABLES]) if (!tables.has(t) && !OPTIONAL.has(t)) throw new Error(`ไม่พบตาราง "${t}" ในไฟล์`)
   const one = (t: (typeof SINGLE)[number]) => {
     const r = tables.get(t)!
     if (r.length !== 1) throw new Error(`ตาราง "${t}" ต้องมี 1 แถว`)
@@ -199,7 +202,7 @@ export function csvToDatabase(text: string): Database {
     seededAt: meta.seededAt,
     settings: one("settings"),
     counters: one("counters"),
-    ...Object.fromEntries(TABLES.map((t) => [t, tables.get(t)])),
+    ...Object.fromEntries(TABLES.map((t) => [t, tables.get(t) ?? []])),
   } as unknown as Database
   if (typeof db.version !== "number") throw new Error("ไม่พบเวอร์ชันข้อมูล")
   return db

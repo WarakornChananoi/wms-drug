@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ChevronRight, ChevronsUpDown, Globe } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -32,6 +32,13 @@ const SYSTEM_SCOPED = ["/admin/pharmacies", "/admin/roles", "/settings"];
 const onPage = (pathname: string, pages: string[]) =>
   pages.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
+/** detail pages of a record that belongs to one pharmacy, and the list page to fall back to when the pharmacy changes
+ *  (the record is not in the new pharmacy, so staying would only show "not found") */
+const DETAIL_PAGES: { match: RegExp; list: string }[] = [
+  { match: /^\/drugs\/[^/]+/, list: "/inventory" },
+  { match: /^\/requisitions\/(?!new(?:\/|$))[^/]+/, list: "/requisitions" },
+];
+
 const sortBranches = (a: Branch, b: Branch) =>
   a.type === b.type ? a.code.localeCompare(b.code) : a.type === "main" ? -1 : 1;
 
@@ -49,6 +56,14 @@ export function BranchSwitcher() {
   const branchInputRef = useRef<HTMLInputElement>(null);
   const pharmacyInputRef = useRef<HTMLInputElement>(null);
   const pathname = usePathname();
+  const router = useRouter();
+
+  /** commit a pharmacy change; on a record's detail page, move to its list page in the new pharmacy */
+  function changePharmacy(id: string) {
+    setPharmacy(id);
+    const detail = DETAIL_PAGES.find((d) => d.match.test(pathname));
+    if (detail) router.push(detail.list);
+  }
 
   const showPharmacies = isSystem && pharmacies.length > 1;
   const systemPage = SYSTEM_SCOPED.find((p) => onPage(pathname, [p]));
@@ -164,7 +179,7 @@ export function BranchSwitcher() {
     setBranchQuery("");
     if (pharmacyMode) setOpen(false);
     if (p.id === pharmacy?.id) return;
-    setPharmacy(p.id);
+    changePharmacy(p.id);
     const main = db.branches.find(
       (b) => b.pharmacyId === p.id && b.active && b.type === "main",
     );
@@ -179,7 +194,7 @@ export function BranchSwitcher() {
 
   function selectBranch(b: Branch) {
     const p = viewPharmacy;
-    if (p && p.id !== pharmacy?.id) setPharmacy(p.id);
+    if (p && p.id !== pharmacy?.id) changePharmacy(p.id);
     setBranch(b.id);
     setOpen(false);
     toast.success(`สลับไปที่ ${b.shortName}`, {

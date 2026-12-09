@@ -5,7 +5,6 @@ import { useRouter, useSearchParams } from "next/navigation"
 import { useMemo, useState } from "react"
 import {
   AlertTriangle,
-  ArrowDownToLine,
   ArrowRight,
   Boxes,
   Building2,
@@ -45,15 +44,15 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { BranchTypeBadge, EmptyState, Forbidden, MeterBar, PageHeader, StatCard, StockStatusPill } from "@/components/app/bits"
 import { DrugCatalog } from "@/components/drug/drug-catalog"
 import { DrugImage } from "@/components/drug/drug-image"
-import { QtyHint } from "@/components/drug/qty"
-import { DrugPickerDialog } from "@/components/drug/drug-picker-dialog"
+import { QtyHint, UnitPriceList } from "@/components/drug/qty"
 import { DrugFormDialog } from "@/components/drug/drug-form-dialog"
+import { PriceScheduleDialog, usePendingSchedules } from "@/components/drug/price-schedule-dialog"
 import type { Drug } from "@/lib/types"
 import { useBranchParam } from "@/hooks/use-branch-param"
 import { useCurrent } from "@/hooks/use-current"
-import { adjustLot, receiveStock, setBranchItem } from "@/lib/actions"
+import { adjustLot, setBranchItem } from "@/lib/actions"
 import { STOCK_STATUS } from "@/lib/constants"
-import { addDaysIso, baht, baht2, dateShort, num } from "@/lib/format"
+import { baht, baht2, dateShort, num } from "@/lib/format"
 import { branchStock, daysUntil, hasExpiry, type StockRow } from "@/lib/selectors"
 import { useDatabase, useDB, useSession } from "@/lib/store"
 import { cn } from "@/lib/utils"
@@ -142,11 +141,12 @@ function Inventory() {
   const [q, setQ] = useState("")
   const [form, setForm] = useState("all")
   const [sort, setSort] = useState("status")
-  const [receiving, setReceiving] = useState<string | null | false>(params.get("action") === "receive" && isMain && can("inventory.receive") ? null : false)
   const [adjusting, setAdjusting] = useState<StockRow | null>(null)
   const [setting, setSetting] = useState<StockRow | null>(null)
   const [editingDrug, setEditingDrug] = useState<Drug | null>(null)
   const [view, setView] = useState<"grid" | "table">("table")
+  const [scheduling, setScheduling] = useState(false)
+  const pendingSchedules = usePendingSchedules(b.id)
 
   const rows = useMemo(() => branchStock(db, b.id), [db, b.id])
   const forms = useMemo(() => {
@@ -205,10 +205,12 @@ function Inventory() {
     setForm("all")
   }
 
-  const canReceive = isMain && can("inventory.receive")
+  const canAssign = isMain && can("central.assign")
   const canAdjust = can("inventory.adjust")
   const canEditDrug = can("drug.edit")
   const canReq = !isMain && can("requisition.create")
+  // scheduled central price updates belong to the main branch (super admin, admin: central price data)
+  const canSchedulePrice = isMain && (can("central.import") || can("central.assign"))
   const expiryCls = (d: number) =>
     d < 0 ? "font-medium text-rose-600" : d <= db.settings.expiryCriticalDays ? "text-rose-600" : d <= warn ? "text-amber-600" : "text-muted-foreground"
 
@@ -221,7 +223,7 @@ function Inventory() {
           <Link href={`/requisitions/new?add=${r.drug.id}`}>เบิก</Link>
         </Button>
       )}
-      {(canReceive || canAdjust || canEditDrug) && (
+      {(canAssign || canAdjust || canEditDrug) && (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className={size} aria-label={`จัดการ ${drugName(r.drug)}`}>
@@ -229,13 +231,16 @@ function Inventory() {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-52">
-            {canReceive && (
-              <DropdownMenuItem onSelect={() => setReceiving(r.drug.id)}>
-                <ArrowDownToLine /> รับยาเข้า
+            {canAssign && (
+              <DropdownMenuItem asChild>
+                <Link href={`/central/assign?add=${r.drug.id}`}>
+                  <Send /> เพิ่มเข้าสาขา
+                </Link>
               </DropdownMenuItem>
             )}
             {canAdjust && (
               <>
+                {canAssign && <DropdownMenuSeparator />}
                 <DropdownMenuItem onSelect={() => setAdjusting(r)} disabled={!r.lots.length}>
                   <SlidersHorizontal /> ปรับยอด / ตัดจำหน่าย
                 </DropdownMenuItem>
@@ -247,7 +252,7 @@ function Inventory() {
             )}
             {canEditDrug && (
               <>
-                {(canReceive || canAdjust) && <DropdownMenuSeparator />}
+                {(canAssign || canAdjust) && <DropdownMenuSeparator />}
                 <DropdownMenuItem onSelect={() => setEditingDrug(r.drug)}>
                   <Pencil /> แก้ไขรายการยา
                 </DropdownMenuItem>
@@ -275,7 +280,7 @@ function Inventory() {
           </span>
         }
         title="สต็อกยา"
-        description={isMain ? "คลังกลาง: นำเข้ายอดจากไฟล์ stock รับยาจากผู้จำหน่าย และเพิ่มยาเข้าสาขา" : "สต็อกของสาขา: ตรวจระดับคงเหลือและเบิกยาจากคลังกลาง"}
+        description={isMain ? "คลังกลาง: ยอดคงเหลือและตำแหน่งจัดเก็บมาจากไฟล์ stock ยา (ยอดในไฟล์แทนที่ยอดเดิม) และเพิ่มยาเข้าสาขา" : "สต็อกของสาขา: ตรวจระดับคงเหลือและเบิกยาจากคลังกลาง"}
         actions={
           <>
             {canReq && (
@@ -285,28 +290,31 @@ function Inventory() {
                 </Link>
               </Button>
             )}
+            {canSchedulePrice && (
+              <Button variant="outline" className="h-9" onClick={() => setScheduling(true)}>
+                <CalendarClock /> ตั้งเวลาอัปเดต
+                {pendingSchedules.length > 0 && (
+                  <span className="num rounded-full bg-amber-100 px-1.5 text-[11px] font-semibold text-amber-700">{num(pendingSchedules.length)}</span>
+                )}
+              </Button>
+            )}
             {!isMain && can("inventory.update") && (
               <Button variant="outline" className="h-9" asChild>
                 <Link href="/stock-update">อัปเดตสต็อก</Link>
               </Button>
             )}
-            {isMain && can("central.import") && (
-              <Button variant="outline" className="h-9" asChild>
-                <Link href="/central/import?kind=stock">
-                  <Upload /> นำเข้าไฟล์ stock
-                </Link>
-              </Button>
-            )}
-            {isMain && can("central.assign") && (
+            {canAssign && (
               <Button variant="outline" className="h-9" asChild>
                 <Link href="/central/assign">
                   <Send /> เพิ่มยาเข้าสาขา
                 </Link>
               </Button>
             )}
-            {canReceive && (
-              <Button className="h-9" onClick={() => setReceiving(null)}>
-                <ArrowDownToLine /> รับยาเข้าคลัง
+            {isMain && can("central.import") && (
+              <Button className="h-9" asChild>
+                <Link href="/central/import?kind=stock">
+                  <Upload /> อัปเดตยอดจากไฟล์ stock
+                </Link>
               </Button>
             )}
           </>
@@ -439,6 +447,10 @@ function Inventory() {
                           <span className="text-muted-foreground">-</span>
                         )}
                       </div>
+                      <div className="flex items-start justify-between gap-2 px-3 py-2">
+                        <span className="text-muted-foreground">ราคาขาย</span>
+                        <UnitPriceList drug={r.drug} stacked className="text-right" />
+                      </div>
                       <div className="flex items-center justify-between gap-2 px-3 py-2">
                         <span className="text-muted-foreground">มูลค่า · {num(r.lots.length)} ล็อต</span>
                         <span className="num font-semibold">{baht(r.value)}</span>
@@ -462,6 +474,7 @@ function Inventory() {
                 <TableHead className="pl-4">รายการยา</TableHead>
                 <TableHead>ตำแหน่ง</TableHead>
                 <TableHead className="w-[200px]">คงเหลือ / จุดสั่งซื้อ</TableHead>
+                <TableHead className="text-right">ราคาขาย</TableHead>
                 <TableHead className="text-right">ล็อต</TableHead>
                 <TableHead>หมดอายุใกล้สุด</TableHead>
                 <TableHead className="text-right">มูลค่า</TableHead>
@@ -513,6 +526,9 @@ function Inventory() {
                       </div>
                       <MeterBar value={r.qty} max={Math.max(r.max, r.qty)} marker={r.min} barClassName={STOCK_STATUS[r.status].bar} />
                     </TableCell>
+                    <TableCell className="text-right text-xs">
+                      <UnitPriceList drug={r.drug} stacked />
+                    </TableCell>
                     <TableCell className="num text-right text-xs">{r.lots.length}</TableCell>
                     <TableCell className="text-xs">
                       {r.nextExpiry ? (
@@ -552,111 +568,15 @@ function Inventory() {
         </div>
       </div>
 
-      {receiving !== false && <ReceiveDialog key={receiving ?? "new"} branchId={b.id} initialDrugId={receiving} onClose={() => setReceiving(false)} />}
       {adjusting && <AdjustDialog key={adjusting.drug.id} row={adjusting} onClose={() => setAdjusting(null)} />}
       {setting && <SettingDialog key={setting.drug.id} row={setting} branchId={b.id} onClose={() => setSetting(null)} />}
+      {scheduling && <PriceScheduleDialog branch={b} onClose={() => setScheduling(false)} />}
       {editingDrug && <DrugFormDialog key={editingDrug.id} open onOpenChange={(o) => !o && setEditingDrug(null)} drug={editingDrug} />}
     </div>
   )
 }
 
 // ---------------------------------------------------------------------------
-
-function genLot() {
-  const d = new Date()
-  return `L${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, "0")}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`
-}
-
-function ReceiveDialog({ branchId, initialDrugId, onClose }: { branchId: string; initialDrugId: string | null; onClose: () => void }) {
-  const db = useDatabase()
-  const commit = useDB((s) => s.commit)
-  const { pharmacy, user } = useCurrent()
-  const drugs = db.drugs.filter((d) => d.pharmacyId === pharmacy?.id && d.active).sort((a, b) => drugName(a).localeCompare(drugName(b), "th"))
-  const [drugId, setDrugId] = useState<string | null>(initialDrugId)
-  const drug = drugs.find((d) => d.id === drugId)
-  const [lotNo, setLotNo] = useState(genLot)
-  const [expiry, setExpiry] = useState(addDaysIso(540))
-  const [qty, setQty] = useState("")
-  const [cost, setCost] = useState(drug?.price != null ? String(drug.price) : "")
-  const [note, setNote] = useState("")
-  const n = Number(qty)
-  const c = Number(cost)
-  const expDays = daysUntil(expiry)
-  const valid = !!drug && n > 0 && Number.isFinite(n) && c >= 0 && lotNo.trim() && expiry && expDays > 0
-
-  return (
-    <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="sm:max-w-3xl">
-        <DialogHeader>
-          <DialogTitle>รับยาเข้าคลัง</DialogTitle>
-          <DialogDescription>บันทึกการรับยาจากผู้จำหน่ายเข้าคลังกลาง แยกตามเลขล็อตและวันหมดอายุ</DialogDescription>
-        </DialogHeader>
-        <div className="grid gap-4">
-          <div className="grid gap-1.5">
-            <Label>รายการยา</Label>
-            <DrugPickerDialog
-              single
-              drugs={drugs}
-              value={drugId}
-              onAdd={(id) => {
-                setDrugId(id)
-                const d = drugs.find((x) => x.id === id)
-                if (d) setCost(d.price != null ? String(d.price) : "")
-              }}
-            />
-          </div>
-          <div className="grid grid-cols-2 items-start gap-3 md:grid-cols-4">
-            <div className="grid gap-1.5">
-              <Label htmlFor="lot">เลขล็อต (Lot No.)</Label>
-              <Input id="lot" value={lotNo} onChange={(e) => setLotNo(e.target.value.toUpperCase())} className="font-mono" />
-            </div>
-            <div className="grid gap-1.5">
-              <Label htmlFor="exp">วันหมดอายุ</Label>
-              <Input id="exp" type="date" value={expiry} onChange={(e) => setExpiry(e.target.value)} />
-              {expiry && expDays <= 0 && <span className="text-xs text-rose-600">วันหมดอายุต้องเป็นวันในอนาคต</span>}
-              {expiry && expDays > 0 && expDays <= 180 && <span className="text-xs text-amber-600">อายุคงเหลือสั้น ({expDays} วัน)</span>}
-            </div>
-            <div className="grid gap-1.5">
-              <Label htmlFor="qty">จำนวนที่รับ {drug && <span className="text-muted-foreground">({drug.unit})</span>}</Label>
-              <Input id="qty" type="number" min={1} inputMode="numeric" value={qty} onChange={(e) => setQty(e.target.value)} />
-              {drug?.packSize && <span className="text-xs text-muted-foreground">ขนาดบรรจุ {drug.packSize}</span>}
-            </div>
-            <div className="grid gap-1.5">
-              <Label htmlFor="cost">มูลค่า/หน่วย (บาท)</Label>
-              <Input id="cost" type="number" min={0} step="0.01" value={cost} onChange={(e) => setCost(e.target.value)} />
-            </div>
-          </div>
-          <div className="grid gap-1.5">
-            <Label htmlFor="note">หมายเหตุ / เลขที่ใบส่งของ</Label>
-            <Input id="note" value={note} onChange={(e) => setNote(e.target.value)} placeholder="เช่น PO-2569-0123" />
-          </div>
-          {drug && n > 0 && (
-            <div className="flex items-center justify-between rounded-xl bg-primary/5 px-4 py-3 text-sm ring-1 ring-primary/10">
-              <span className="text-muted-foreground">มูลค่ารับเข้า</span>
-              <span className="num text-base font-semibold">{baht2(n * c)}</span>
-            </div>
-          )}
-        </div>
-        <DialogFooter>
-          <Button variant="outline" onClick={onClose}>
-            ยกเลิก
-          </Button>
-          <Button
-            disabled={!valid}
-            onClick={() => {
-              if (!drug) return
-              commit((d) => receiveStock(d, { branchId, drugId: drug.id, lotNo: lotNo.trim(), expiryDate: expiry, qty: Math.round(n), cost: c, note: note || "รับจากผู้จำหน่าย" }, user.id))
-              toast.success(`รับ ${drugName(drug)} ${num(n)} ${drug.unit} เข้าคลังแล้ว`)
-              onClose()
-            }}
-          >
-            <ArrowDownToLine /> บันทึกรับยา
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  )
-}
 
 const ADJUST_MODES = [
   { v: "minus", label: "ปรับลด", hint: "นับได้น้อยกว่า", icon: Minus, reasons: ["นับสต็อกประจำเดือน", "ยาสูญหาย", "บันทึกผิดพลาด"] },

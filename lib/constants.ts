@@ -77,7 +77,6 @@ export const PERMISSION_GROUPS: {
     label: "คลังยา",
     items: [
       { key: "inventory.view", label: "ดูสต็อกยา" },
-      { key: "inventory.receive", label: "รับยาเข้าคลังจากผู้จำหน่าย" },
       { key: "inventory.adjust", label: "ปรับปรุงยอด/ตัดจำหน่าย" },
       { key: "inventory.update", label: "อัปเดตสต็อกสาขา", hint: "บันทึกการจ่ายยา/นับสต็อก" },
     ],

@@ -113,6 +113,40 @@ export interface BranchPrice {
   updatedBy: ID
 }
 
+/** one price a schedule sets: a drug + unit of measure ("" = base unit) */
+export interface PriceScheduleLine {
+  drugId: ID
+  uom: string
+  price: number
+}
+
+/**
+ * A scheduled central price update, kept by the main branch: at `runAt` the central selling prices
+ * of `lines` are set (one schedule per date/time; it can be edited until it runs). Schedules saved
+ * for a sub branch by earlier versions set that branch's prices instead.
+ */
+export interface PriceSchedule {
+  id: ID
+  /** the main branch (earlier versions: a sub branch) */
+  branchId: ID
+  /** the drugs of `lines` */
+  drugIds: ID[]
+  /** prices to set; missing on early schedules, which took the central prices in effect at run time */
+  lines?: PriceScheduleLine[]
+  /** ISO datetime the update runs at */
+  runAt: string
+  note?: string
+  status: "pending" | "done" | "cancelled"
+  createdAt: string
+  createdBy: ID
+  /** when it ran or was cancelled */
+  doneAt?: string | null
+  /** price lines (drug + unit) the run changed */
+  applied?: number
+  updatedAt?: string
+  updatedBy?: ID
+}
+
 export type ImportKind = "drugs" | "prices" | "stock"
 
 export interface ImportIssue {
@@ -277,7 +311,6 @@ export type Permission =
   | "drug.edit"
   | "drug.delete"
   | "inventory.view"
-  | "inventory.receive"
   | "inventory.adjust"
   | "inventory.update"
   | "requisition.view"
@@ -354,6 +387,8 @@ export interface Database {
   prices: DrugPrice[]
   /** prices each branch has accepted */
   branchPrices: BranchPrice[]
+  /** scheduled branch price updates */
+  priceSchedules: PriceSchedule[]
   importLogs: ImportLog[]
   branchItems: BranchItem[]
   lots: StockLot[]

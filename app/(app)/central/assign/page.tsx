@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useMemo, useState } from "react"
-import { Building2, CheckCheck, ChevronsUpDown, FilterX, PackageCheck, Search, Send, X } from "lucide-react"
+import { CheckCheck, FilterX, PackageCheck, Search, Send, X } from "lucide-react"
 import { toast } from "sonner"
 import {
   AlertDialog,
@@ -19,22 +19,24 @@ import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Textarea } from "@/components/ui/textarea"
 import { EmptyState, Forbidden, PageHeader, Pill } from "@/components/app/bits"
 import { TablePagination } from "@/components/app/table-pagination"
+import { SortableHead } from "@/components/app/sortable-head"
+import { BranchMultiPicker } from "@/components/central/branch-multi-picker"
 import { DrugImage } from "@/components/drug/drug-image"
 import { QtyHint, QtyInput, UnitPriceList } from "@/components/drug/qty"
 import { useCurrent } from "@/hooks/use-current"
 import { usePagination } from "@/hooks/use-pagination"
+import { useSort } from "@/hooks/use-sort"
 import { assignToBranch, type AssignResult } from "@/lib/actions"
 import { drugName, drugSearchText, drugSub } from "@/lib/drug-meta"
 import { num } from "@/lib/format"
 import { mainBranchOf, pharmacyBranches } from "@/lib/selectors"
 import { useDatabase, useDB } from "@/lib/store"
-import type { Branch, Drug } from "@/lib/types"
+import type { Drug } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
 type Scope = "central" | "missing" | "all"
@@ -121,7 +123,14 @@ function Assign() {
       })
       .sort((a, b) => a.code.localeCompare(b.code))
   }, [drugs, q, scope, form, centralIds, carriedBy, targets])
-  const pg = usePagination(list, { pageSize: 20, resetKey: `${branchIds.join(",")}|${q}|${scope}|${form}` })
+  const sort = useSort(list, {
+    name: (d) => drugName(d),
+    price: (d) => d.price,
+    central: (d) => qtyAt.central.get(d.id) ?? 0,
+    branch: (d) => (n === 0 ? undefined : missingAt(d.id) === n ? -1 : (qtyAt.branch.get(d.id) ?? 0)),
+    qty: (d) => (picked.has(d.id) ? Number(picked.get(d.id)) || 0 : undefined),
+  }, { freezeKey: (d) => d.id })
+  const pg = usePagination(sort.rows, { pageSize: 20, resetKey: `${branchIds.join(",")}|${q}|${scope}|${form}|${sort.id}` })
 
   const toggle = (d: Drug, on: boolean) =>
     setPicked((m) => {
@@ -295,11 +304,11 @@ function Assign() {
                     onCheckedChange={(v) => pg.rows.forEach((d) => toggle(d, v === true))}
                   />
                 </TableHead>
-                <TableHead>รายการยา</TableHead>
-                <TableHead className="text-right">ราคา/หน่วย</TableHead>
-                <TableHead className="text-right">คลังกลาง</TableHead>
-                <TableHead className="text-right">{n > 1 ? "ที่สาขา (รวม)" : "ที่สาขา"}</TableHead>
-                <TableHead className="w-40 pr-4 text-center">{n > 1 ? "จำนวนที่โอน/สาขา" : "จำนวนที่โอน"}</TableHead>
+                <SortableHead sort={sort} k="name">รายการยา</SortableHead>
+                <SortableHead sort={sort} k="price" className="text-right">ราคา/หน่วย</SortableHead>
+                <SortableHead sort={sort} k="central" className="text-right">คลังกลาง</SortableHead>
+                <SortableHead sort={sort} k="branch" className="text-right">{n > 1 ? "ที่สาขา (รวม)" : "ที่สาขา"}</SortableHead>
+                <SortableHead sort={sort} k="qty" className="w-40 pr-4 text-center">{n > 1 ? "จำนวนที่โอน/สาขา" : "จำนวนที่โอน"}</SortableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -457,79 +466,5 @@ function Assign() {
         </AlertDialogContent>
       </AlertDialog>
     </div>
-  )
-}
-
-function BranchMultiPicker({
-  branches,
-  value,
-  onChange,
-  carriedBy,
-}: {
-  branches: Branch[]
-  value: string[]
-  onChange: (ids: string[]) => void
-  carriedBy: Map<string, Set<string>>
-}) {
-  const [q, setQ] = useState("")
-  const sel = new Set(value)
-  const t = q.trim().toLowerCase()
-  const shown = branches.filter((b) => !t || `${b.shortName} ${b.name} ${b.code}`.toLowerCase().includes(t))
-  const allOn = branches.length > 0 && branches.every((b) => sel.has(b.id))
-  const label =
-    value.length === 0
-      ? "เลือกสาขา"
-      : allOn
-        ? `ทุกสาขา (${num(branches.length)})`
-        : value.length === 1
-          ? (branches.find((b) => b.id === value[0])?.shortName ?? "1 สาขา")
-          : `${num(value.length)} สาขา`
-  const toggle = (id: string, on: boolean) => onChange(branches.filter((b) => (b.id === id ? on : sel.has(b.id))).map((b) => b.id))
-
-  return (
-    <Popover>
-      <PopoverTrigger asChild>
-        <Button variant="outline" className={cn("h-10 w-[280px] justify-start font-normal", value.length === 0 && "text-muted-foreground")}>
-          <Building2 className="text-muted-foreground" />
-          <span className="flex-1 truncate text-left">{label}</span>
-          <ChevronsUpDown className="text-muted-foreground" />
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent align="start" className="w-[320px] p-0">
-        {branches.length > 6 && (
-          <div className="border-b p-2">
-            <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ค้นหาสาขา…" className="h-8" />
-          </div>
-        )}
-        <div className="flex items-center justify-between border-b px-3 py-1.5 text-xs">
-          <span className="text-muted-foreground">
-            เลือกแล้ว {num(value.length)}/{num(branches.length)}
-          </span>
-          <div className="flex gap-1">
-            <Button variant="ghost" size="sm" className="h-7 px-2 text-xs" disabled={allOn} onClick={() => onChange(branches.map((b) => b.id))}>
-              เลือกทั้งหมด
-            </Button>
-            <Button variant="ghost" size="sm" className="h-7 px-2 text-xs" disabled={value.length === 0} onClick={() => onChange([])}>
-              ล้าง
-            </Button>
-          </div>
-        </div>
-        <div className="max-h-72 overflow-y-auto p-1">
-          {shown.length === 0 ? (
-            <div className="px-3 py-6 text-center text-xs text-muted-foreground">ไม่พบสาขา</div>
-          ) : (
-            shown.map((b) => (
-              <label key={b.id} className="flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm hover:bg-muted">
-                <Checkbox checked={sel.has(b.id)} onCheckedChange={(c) => toggle(b.id, c === true)} />
-                <span className="min-w-0 flex-1 truncate">
-                  {b.shortName} <span className="text-xs text-muted-foreground">({b.code})</span>
-                </span>
-                <span className="num shrink-0 text-[11px] text-muted-foreground">{num(carriedBy.get(b.id)?.size ?? 0)} ยา</span>
-              </label>
-            ))
-          )}
-        </div>
-      </PopoverContent>
-    </Popover>
   )
 }

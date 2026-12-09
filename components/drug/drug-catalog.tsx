@@ -20,7 +20,9 @@ import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { TablePagination } from "@/components/app/table-pagination"
+import { SortableHead } from "@/components/app/sortable-head"
 import { usePagination } from "@/hooks/use-pagination"
+import { useSort } from "@/hooks/use-sort"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { EmptyState, PageHeader, Pill, StockStatusPill } from "@/components/app/bits"
 import { AddToCartButton } from "@/components/cart/add-to-cart-button"
@@ -30,7 +32,7 @@ import { QtyHint, UnitPriceList } from "@/components/drug/qty"
 import { packIndex } from "@/lib/units"
 import { useCurrent } from "@/hooks/use-current"
 import { deleteDrug } from "@/lib/actions"
-import type { StockStatus } from "@/lib/constants"
+import { STOCK_STATUS_RANK, type StockStatus } from "@/lib/constants"
 import { baht2, num } from "@/lib/format"
 import { branchStock, mainBranchOf, pharmacyBranches } from "@/lib/selectors"
 import { useDatabase, useDB } from "@/lib/store"
@@ -129,7 +131,20 @@ export function DrugCatalog({ scope }: { scope?: ReactNode }) {
   }
   const resetKey = `${q}|${cat}|${form}|${status}|${flag}|${sort}`
   const gridPg = usePagination(drugs, { pageSize: 12, resetKey })
-  const tablePg = usePagination(drugs, { resetKey })
+  // a clicked table header overrides the "sort by" menu for the table view
+  const colSort = useSort(drugs, {
+    name: (d) => drugName(d),
+    type: (d) => d.drugType,
+    form: (d) => [d.form, d.packSize].filter(Boolean).join(" · "),
+    price: (d) => d.price,
+    qty: (d) => stock.get(d.id)?.qty ?? 0,
+    wide: (d) => wide.get(d.id) ?? 0,
+    status: (d) => {
+      const s = stock.get(d.id)
+      return s ? STOCK_STATUS_RANK[s.status] : undefined
+    },
+  })
+  const tablePg = usePagination(colSort.rows, { resetKey: `${resetKey}|${colSort.id}` })
 
   const totalValue = drugs.reduce((s, d) => s + (stock.get(d.id)?.value ?? 0), 0)
 
@@ -215,7 +230,13 @@ export function DrugCatalog({ scope }: { scope?: ReactNode }) {
             <SelectItem value="packs">มีหน่วยขายแบบแพ็ก (กล่อง/แพค/โหล)</SelectItem>
           </SelectContent>
         </Select>
-        <Select value={sort} onValueChange={setSort}>
+        <Select
+          value={sort}
+          onValueChange={(v) => {
+            setSort(v)
+            colSort.clear()
+          }}
+        >
           <SelectTrigger className="h-9 w-[200px]" aria-label="เรียงลำดับ">
             <SelectValue />
           </SelectTrigger>
@@ -342,13 +363,13 @@ export function DrugCatalog({ scope }: { scope?: ReactNode }) {
             <Table>
               <TableHeader>
                 <TableRow className="bg-muted/40 text-xs">
-                  <TableHead className="pl-4">ยา</TableHead>
-                  <TableHead>ประเภทยา</TableHead>
-                  <TableHead>รูปแบบ / บรรจุ</TableHead>
-                  <TableHead className="text-right">ราคาขาย</TableHead>
-                  <TableHead className="text-right">คงเหลือ ({here})</TableHead>
-                  <TableHead className="text-right">{wideLabel}</TableHead>
-                  <TableHead>สถานะ</TableHead>
+                  <SortableHead sort={colSort} k="name" className="pl-4">ยา</SortableHead>
+                  <SortableHead sort={colSort} k="type">ประเภทยา</SortableHead>
+                  <SortableHead sort={colSort} k="form">รูปแบบ / บรรจุ</SortableHead>
+                  <SortableHead sort={colSort} k="price" className="text-right">ราคาขาย</SortableHead>
+                  <SortableHead sort={colSort} k="qty" className="text-right">คงเหลือ ({here})</SortableHead>
+                  <SortableHead sort={colSort} k="wide" className="text-right">{wideLabel}</SortableHead>
+                  <SortableHead sort={colSort} k="status">สถานะ</SortableHead>
                   <TableHead className="w-24" />
                 </TableRow>
               </TableHeader>

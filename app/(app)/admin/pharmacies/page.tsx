@@ -16,7 +16,9 @@ import { BranchFields, branchDraftValid, emptyBranch, type BranchDraft } from "@
 import { Forbidden, PageHeader, Pill as Chip } from "@/components/app/bits"
 import { LogoPicker } from "@/components/app/logo-picker"
 import { PharmacyLogo } from "@/components/app/pharmacy-logo"
+import { SortableHead } from "@/components/app/sortable-head"
 import { useCurrent } from "@/hooks/use-current"
+import { useSort } from "@/hooks/use-sort"
 import { createPharmacy, updatePharmacy } from "@/lib/actions"
 import { baht, dateMed, num } from "@/lib/format"
 import { useDatabase, useDB, useSession } from "@/lib/store"
@@ -52,6 +54,18 @@ function Pharmacies() {
       value: db.lots.filter((l) => ids.has(l.branchId)).reduce((s, l) => s + l.qty * l.cost, 0),
     }
   }
+
+  const sort = useSort(db.pharmacies, {
+    name: (p) => p.name,
+    address: (p) => p.address,
+    contact: (p) => p.phone,
+    branches: (p) => stats(p.id).branches,
+    drugs: (p) => stats(p.id).drugs,
+    users: (p) => stats(p.id).users,
+    value: (p) => stats(p.id).value,
+    created: (p) => new Date(p.createdAt),
+    active: (p) => p.active,
+  })
 
   const setActive = (p: Pharmacy, v: boolean) => {
     commit((d) => updatePharmacy(d, p.id, { active: v }))
@@ -92,20 +106,20 @@ function Pharmacies() {
           <Table>
             <TableHeader>
               <TableRow className="bg-muted/40 text-xs">
-                <TableHead className="pl-4">ร้านยา / หน่วยงาน</TableHead>
-                <TableHead>ที่อยู่</TableHead>
-                <TableHead>ติดต่อ</TableHead>
-                <TableHead className="text-right">สาขา</TableHead>
-                <TableHead className="text-right">รายการยา</TableHead>
-                <TableHead className="text-right">ผู้ใช้</TableHead>
-                <TableHead className="text-right">มูลค่า</TableHead>
-                <TableHead>สร้างเมื่อ</TableHead>
-                <TableHead className="text-center">เปิดใช้</TableHead>
+                <SortableHead sort={sort} k="name" className="pl-4">ร้านยา / หน่วยงาน</SortableHead>
+                <SortableHead sort={sort} k="address">ที่อยู่</SortableHead>
+                <SortableHead sort={sort} k="contact">ติดต่อ</SortableHead>
+                <SortableHead sort={sort} k="branches" className="text-right">สาขา</SortableHead>
+                <SortableHead sort={sort} k="drugs" className="text-right">รายการยา</SortableHead>
+                <SortableHead sort={sort} k="users" className="text-right">ผู้ใช้</SortableHead>
+                <SortableHead sort={sort} k="value" className="text-right">มูลค่า</SortableHead>
+                <SortableHead sort={sort} k="created">สร้างเมื่อ</SortableHead>
+                <SortableHead sort={sort} k="active" className="text-center">เปิดใช้</SortableHead>
                 <TableHead className="pr-4" />
               </TableRow>
             </TableHeader>
             <TableBody>
-              {db.pharmacies.map((p) => {
+              {sort.rows.map((p) => {
                 const s = stats(p.id)
                 const isCurrent = current?.id === p.id
                 return (

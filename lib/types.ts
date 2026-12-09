@@ -184,6 +184,11 @@ export interface ImportLog {
   /** stock files: Location / Date from the report header */
   location?: string
   reportDate?: string
+  /**
+   * sub branches chosen at import: price lines set to the central prices at each, and (drug list
+   * files) drugs put on each one's stock list
+   */
+  branchPrices?: { branchId: ID; updated: number; added?: number }[]
 }
 
 /** Per-branch stocking settings for a drug */

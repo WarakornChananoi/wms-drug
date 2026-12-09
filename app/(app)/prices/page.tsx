@@ -21,10 +21,12 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Tabs, TabsBadge, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { BranchTypeBadge, EmptyState, Forbidden, PageHeader, Panel, Pill, StatCard } from "@/components/app/bits"
 import { TablePagination } from "@/components/app/table-pagination"
+import { SortableHead } from "@/components/app/sortable-head"
 import { DrugImage } from "@/components/drug/drug-image"
 import { useBranchParam } from "@/hooks/use-branch-param"
 import { useCurrent } from "@/hooks/use-current"
 import { usePagination } from "@/hooks/use-pagination"
+import { useSort } from "@/hooks/use-sort"
 import { acceptBranchPrices } from "@/lib/actions"
 import { priceDiffs, type PriceDiff } from "@/lib/central"
 import { drugName, drugSearchText, uomLabel } from "@/lib/drug-meta"
@@ -73,7 +75,15 @@ function Prices() {
         return pb - pa || a.drug.code.localeCompare(b2.drug.code)
       })
   }, [diffs, filter, q])
-  const pg = usePagination(shown, { pageSize: 20, resetKey: `${filter}|${q}` })
+  const sort = useSort(shown, {
+    name: (d) => drugName(d.drug),
+    uom: (d) => uomLabel(d.drug, d.uom),
+    current: (d) => d.current,
+    next: (d) => d.next,
+    diff: (d) => (d.current ? ((d.next - d.current) / d.current) * 100 : undefined),
+    start: (d) => d.startDate,
+  })
+  const pg = usePagination(sort.rows, { pageSize: 20, resetKey: `${filter}|${q}|${sort.id}` })
   const chosen = diffs.filter((d) => !skip.has(keyOf(d)))
   const pageAll = pg.rows.length > 0 && pg.rows.every((d) => !skip.has(keyOf(d)))
   const pageSome = pg.rows.some((d) => !skip.has(keyOf(d)))
@@ -107,7 +117,13 @@ function Prices() {
   }, [drugs, branchPrices, b.id])
   const [mq, setMq] = useState("")
   const mineShown = mine.filter((x) => !mq.trim() || drugSearchText(x.drug).includes(mq.trim().toLowerCase()))
-  const minePg = usePagination(mineShown, { resetKey: mq })
+  const mineSort = useSort(mineShown, {
+    name: (x) => drugName(x.drug),
+    uom: (x) => uomLabel(x.drug, x.p.uom),
+    price: (x) => x.p.price,
+    updated: (x) => new Date(x.p.updatedAt),
+  })
+  const minePg = usePagination(mineSort.rows, { resetKey: `${mq}|${mineSort.id}` })
 
   return (
     <div className="space-y-5">
@@ -167,12 +183,12 @@ function Prices() {
                 <TableHead className="w-10 pl-4">
                   <Checkbox aria-label="เลือกทั้งหน้า" checked={pageAll ? true : pageSome ? "indeterminate" : false} onCheckedChange={(v) => setOn(pg.rows, v === true)} />
                 </TableHead>
-                <TableHead>รายการยา</TableHead>
-                <TableHead>หน่วย</TableHead>
-                <TableHead className="text-right">ราคาสาขาปัจจุบัน</TableHead>
-                <TableHead className="text-right">ราคาใหม่ (คลังกลาง)</TableHead>
-                <TableHead className="text-right">ส่วนต่าง</TableHead>
-                <TableHead className="pr-4">มีผลตั้งแต่</TableHead>
+                <SortableHead sort={sort} k="name">รายการยา</SortableHead>
+                <SortableHead sort={sort} k="uom">หน่วย</SortableHead>
+                <SortableHead sort={sort} k="current" className="text-right">ราคาสาขาปัจจุบัน</SortableHead>
+                <SortableHead sort={sort} k="next" className="text-right">ราคาใหม่ (คลังกลาง)</SortableHead>
+                <SortableHead sort={sort} k="diff" className="text-right">ส่วนต่าง</SortableHead>
+                <SortableHead sort={sort} k="start" className="pr-4">มีผลตั้งแต่</SortableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -246,10 +262,10 @@ function Prices() {
           <Table>
             <TableHeader>
               <TableRow className="bg-muted/40 text-xs">
-                <TableHead className="pl-5">รายการยา</TableHead>
-                <TableHead>หน่วย</TableHead>
-                <TableHead className="text-right">ราคา</TableHead>
-                <TableHead className="pr-5">อัปเดตล่าสุด</TableHead>
+                <SortableHead sort={mineSort} k="name" className="pl-5">รายการยา</SortableHead>
+                <SortableHead sort={mineSort} k="uom">หน่วย</SortableHead>
+                <SortableHead sort={mineSort} k="price" className="text-right">ราคา</SortableHead>
+                <SortableHead sort={mineSort} k="updated" className="pr-5">อัปเดตล่าสุด</SortableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

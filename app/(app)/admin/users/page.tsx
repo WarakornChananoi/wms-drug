@@ -22,7 +22,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { TablePagination } from "@/components/app/table-pagination"
+import { SortableHead } from "@/components/app/sortable-head"
 import { usePagination } from "@/hooks/use-pagination"
+import { useSort } from "@/hooks/use-sort"
 import { EmptyState, Forbidden, PageHeader, Pill, UserAvatar } from "@/components/app/bits"
 import { useCurrent } from "@/hooks/use-current"
 import { deleteUser, uid, upsertUser } from "@/lib/actions"
@@ -66,7 +68,14 @@ function UsersAdmin() {
       return !s || `${u.name} ${u.email} ${u.title}`.toLowerCase().includes(s)
     })
     .sort((a, b) => (roles.get(a.roleId)?.scope ?? "").localeCompare(roles.get(b.roleId)?.scope ?? "") * -1 || a.name.localeCompare(b.name))
-  const pg = usePagination(list, { resetKey: `${q}|${role}|${br}` })
+  const sort = useSort(list, {
+    name: (u) => u.name,
+    role: (u) => roles.get(u.roleId)?.name,
+    branch: (u) => (u.branchId ? bm.get(u.branchId)?.shortName : "ทุกสาขา"),
+    login: (u) => (u.lastLoginAt ? new Date(u.lastLoginAt) : 0),
+    active: (u) => u.active,
+  })
+  const pg = usePagination(sort.rows, { resetKey: `${q}|${role}|${br}|${sort.id}` })
 
   return (
     <div className="space-y-5">
@@ -120,11 +129,11 @@ function UsersAdmin() {
           <Table>
             <TableHeader>
               <TableRow className="bg-muted/40 text-xs">
-                <TableHead className="pl-4">ผู้ใช้</TableHead>
-                <TableHead>บทบาท</TableHead>
-                <TableHead>สาขา</TableHead>
-                <TableHead>เข้าใช้ล่าสุด</TableHead>
-                <TableHead>สถานะ</TableHead>
+                <SortableHead sort={sort} k="name" className="pl-4">ผู้ใช้</SortableHead>
+                <SortableHead sort={sort} k="role">บทบาท</SortableHead>
+                <SortableHead sort={sort} k="branch">สาขา</SortableHead>
+                <SortableHead sort={sort} k="login">เข้าใช้ล่าสุด</SortableHead>
+                <SortableHead sort={sort} k="active">สถานะ</SortableHead>
                 <TableHead className="w-12 pr-4" />
               </TableRow>
             </TableHeader>

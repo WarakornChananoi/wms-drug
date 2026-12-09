@@ -31,9 +31,11 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Table, TableBody, TableCell, TableHeader, TableRow } from "@/components/ui/table"
 import { TablePagination } from "@/components/app/table-pagination"
+import { SortableHead } from "@/components/app/sortable-head"
 import { usePagination } from "@/hooks/use-pagination"
+import { useSort } from "@/hooks/use-sort"
 import { BranchTypeBadge, ColumnFill, EmptyState, Forbidden, MeterBar, Panel, Pill, StatCard, StockStatusPill } from "@/components/app/bits"
 import { MOVEMENT_PERIODS, MovementPeriodToggle, StockMovementLine } from "@/components/dashboard/charts"
 import { DashboardCalendar, requisitionEvents, stockUpdateEvents, type CalendarEvent } from "@/components/dashboard/dashboard-calendar"
@@ -46,7 +48,7 @@ import { useCurrent } from "@/hooks/use-current"
 import { deleteDrug } from "@/lib/actions"
 import { currentPrices, priceIndex } from "@/lib/central"
 import { packIndex, splitQty } from "@/lib/units"
-import { STOCK_STATUS, TX_TYPES } from "@/lib/constants"
+import { STOCK_STATUS, STOCK_STATUS_RANK, TX_TYPES } from "@/lib/constants"
 import { baht2, dateShort, dateTime, num, time, todayIso } from "@/lib/format"
 import { branchMap, branchStock, daysUntil, dayKey, hasExpiry, pharmacyBranches, signFlow, stockMovement, userName, type MovementPeriod } from "@/lib/selectors"
 import { useDatabase, useDB } from "@/lib/store"
@@ -81,7 +83,15 @@ function DrugDetail() {
       .sort((a, b) => (a.type === b.type ? a.code.localeCompare(b.code) : a.type === "main" ? -1 : 1))
       .map((b) => ({ branch: b, row: branchStock(db, b.id).find((r) => r.drug.id === drug.id) ?? null }))
   }, [db, drug, pharmacy?.id, seeAll, branch?.id])
-  const branchPg = usePagination(perBranch, { resetKey: drug?.id ?? "" })
+  const branchSort = useSort(perBranch, {
+    branch: (p) => p.branch.shortName,
+    level: (p) => (p.row ? p.row.qty / Math.max(p.row.max, p.row.qty, 1) : undefined),
+    qty: (p) => p.row?.qty ?? 0,
+    minmax: (p) => p.row?.min,
+    expiry: (p) => (p.row?.nextExpiry ? new Date(p.row.nextExpiry) : undefined),
+    status: (p) => (p.row ? STOCK_STATUS_RANK[p.row.status] : undefined),
+  })
+  const branchPg = usePagination(branchSort.rows, { resetKey: `${drug?.id ?? ""}|${branchSort.id}` })
 
   // this drug's stock line at the current branch: every increase counts as in, every decrease as out
   const [period, setPeriod] = useState<MovementPeriod>("day")
@@ -155,6 +165,13 @@ function DrugDetail() {
     const mine = branch && branch.type === "sub" ? db.branchPrices.filter((p) => p.branchId === branch.id && p.drugId === drug.id) : []
     return { today, current, units, history, mine }
   }, [db.prices, db.branchPrices, drug, branch])
+  const historySort = useSort(prices?.history ?? [], {
+    uom: (p) => uomLabel(drug, p.uom),
+    price: (p) => p.price,
+    start: (p) => p.startDate,
+    end: (p) => p.endDate,
+    status: (p) => (prices?.current.get(p.uom) === p ? 0 : p.startDate && prices && p.startDate > prices.today ? 1 : 2),
+  })
 
   if (!drug || !drug.active) {
     return (
@@ -332,12 +349,12 @@ function DrugDetail() {
         <Table>
           <TableHeader>
             <TableRow className="bg-muted/40 text-xs">
-              <TableHead className="pl-5">สาขา</TableHead>
-              <TableHead className="w-[30%]">ระดับสต็อก</TableHead>
-              <TableHead className="text-right">คงเหลือ</TableHead>
-              <TableHead className="text-right">ขั้นต่ำ/สูงสุด</TableHead>
-              <TableHead>หมดอายุใกล้สุด</TableHead>
-              <TableHead className="pr-5">สถานะ</TableHead>
+              <SortableHead sort={branchSort} k="branch" className="pl-5">สาขา</SortableHead>
+              <SortableHead sort={branchSort} k="level" className="w-[30%]">ระดับสต็อก</SortableHead>
+              <SortableHead sort={branchSort} k="qty" className="text-right">คงเหลือ</SortableHead>
+              <SortableHead sort={branchSort} k="minmax" className="text-right">ขั้นต่ำ/สูงสุด</SortableHead>
+              <SortableHead sort={branchSort} k="expiry">หมดอายุใกล้สุด</SortableHead>
+              <SortableHead sort={branchSort} k="status" className="pr-5">สถานะ</SortableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -416,15 +433,15 @@ function DrugDetail() {
                 <Table>
                   <TableHeader>
                     <TableRow className="bg-muted/40 text-xs">
-                      <TableHead>หน่วย</TableHead>
-                      <TableHead className="text-right">ราคา</TableHead>
-                      <TableHead>เริ่ม</TableHead>
-                      <TableHead>สิ้นสุด</TableHead>
-                      <TableHead>สถานะ</TableHead>
+                      <SortableHead sort={historySort} k="uom">หน่วย</SortableHead>
+                      <SortableHead sort={historySort} k="price" className="text-right">ราคา</SortableHead>
+                      <SortableHead sort={historySort} k="start">เริ่ม</SortableHead>
+                      <SortableHead sort={historySort} k="end">สิ้นสุด</SortableHead>
+                      <SortableHead sort={historySort} k="status">สถานะ</SortableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {prices.history.map((p) => {
+                    {historySort.rows.map((p) => {
                       const live = prices.current.get(p.uom) === p
                       const future = !!p.startDate && p.startDate > prices.today
                       return (

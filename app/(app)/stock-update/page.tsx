@@ -8,7 +8,10 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { TablePagination } from "@/components/app/table-pagination"
+import { SortableHead } from "@/components/app/sortable-head"
 import { usePagination } from "@/hooks/use-pagination"
+import { useSort } from "@/hooks/use-sort"
+import { STOCK_STATUS_RANK } from "@/lib/constants"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { BranchTypeBadge, ColumnFill, EmptyState, Forbidden, PageHeader, Panel, StockStatusPill } from "@/components/app/bits"
@@ -151,7 +154,21 @@ function DispenseForm({ branchId }: { branchId: string }) {
   const [lines, setLines] = useState<{ drugId: string; qty: string }[]>([])
   const [note, setNote] = useState("")
   const used = new Set(lines.map((l) => l.drugId))
-  const pg = usePagination(lines)
+  const sort = useSort(
+    lines,
+    {
+      name: (l) => {
+        const r = byId.get(l.drugId)
+        return r ? drugName(r.drug) : undefined
+      },
+      stock: (l) => byId.get(l.drugId)?.qty,
+      qty: (l) => Number(l.qty) || 0,
+      after: (l) => (byId.get(l.drugId)?.qty ?? 0) - (Number(l.qty) || 0),
+    },
+    { freezeKey: (l) => l.drugId }
+  )
+  // no resetKey on the sort: adding a line clears the sort and must still land on the last page
+  const pg = usePagination(sort.rows)
   const drugs = rows.map((r) => r.drug).sort((a, b) => drugName(a).localeCompare(drugName(b), "th"))
   const errors = lines.filter((l) => Number(l.qty) > (byId.get(l.drugId)?.qty ?? 0))
   const valid = lines.length > 0 && lines.every((l) => Number(l.qty) > 0) && errors.length === 0
@@ -200,7 +217,8 @@ function DispenseForm({ branchId }: { branchId: string }) {
           onAdd={(id) => {
             if (used.has(id)) return
             setLines((ls) => (ls.some((l) => l.drugId === id) ? ls : [...ls, { drugId: id, qty: "" }]))
-            pg.goLast() // show the line that was just added
+            sort.clear() // new lines go to the end…
+            pg.goLast() // …and show the line that was just added
           }}
           meta={(d) => (
             <span className="num">
@@ -232,10 +250,10 @@ function DispenseForm({ branchId }: { branchId: string }) {
         <Table>
           <TableHeader>
             <TableRow className="bg-muted/40 text-xs">
-              <TableHead className="pl-5">รายการยา</TableHead>
-              <TableHead className="text-right">คงเหลือในระบบ</TableHead>
-              <TableHead className="w-[200px] text-center">จำนวนที่จ่าย</TableHead>
-              <TableHead className="text-right">คงเหลือหลังจ่าย</TableHead>
+              <SortableHead sort={sort} k="name" className="pl-5">รายการยา</SortableHead>
+              <SortableHead sort={sort} k="stock" className="text-right">คงเหลือในระบบ</SortableHead>
+              <SortableHead sort={sort} k="qty" className="w-[200px] text-center">จำนวนที่จ่าย</SortableHead>
+              <SortableHead sort={sort} k="after" className="text-right">คงเหลือหลังจ่าย</SortableHead>
               <TableHead className="w-10 pr-5" />
             </TableRow>
           </TableHeader>
@@ -321,7 +339,23 @@ function CountForm({ branchId, rows }: { branchId: string; rows: ReturnType<type
       return !s || `${drugSearchText(r.drug)} ${r.item?.location ?? ""}`.toLowerCase().includes(s)
     })
     .sort((a, b) => (a.item?.location ?? "zz").localeCompare(b.item?.location ?? "zz") || drugName(a.drug).localeCompare(drugName(b.drug), "th"))
-  const pg = usePagination(list, { pageSize: 20, resetKey: q })
+  const countOf = (id: string) => (counts[id] ?? "") === "" ? undefined : Number(counts[id])
+  const sort = useSort(
+    list,
+    {
+      name: (r) => drugName(r.drug),
+      location: (r) => r.item?.location,
+      status: (r) => STOCK_STATUS_RANK[r.status],
+      qty: (r) => r.qty,
+      counted: (r) => countOf(r.drug.id),
+      diff: (r) => {
+        const c = countOf(r.drug.id)
+        return c === undefined ? undefined : c - r.qty
+      },
+    },
+    { freezeKey: (r) => r.drug.id }
+  )
+  const pg = usePagination(sort.rows, { pageSize: 20, resetKey: `${q}|${sort.id}` })
 
   return (
     <div className="panel overflow-hidden">
@@ -342,12 +376,12 @@ function CountForm({ branchId, rows }: { branchId: string; rows: ReturnType<type
         <Table>
           <TableHeader className="sticky top-0 z-10 bg-card">
             <TableRow className="bg-muted/40 text-xs">
-              <TableHead className="pl-5">รายการยา</TableHead>
-              <TableHead>ตำแหน่ง</TableHead>
-              <TableHead>สถานะ</TableHead>
-              <TableHead className="text-right">ยอดในระบบ</TableHead>
-              <TableHead className="w-[130px] text-center">นับได้จริง</TableHead>
-              <TableHead className="pr-5 text-right">ส่วนต่าง</TableHead>
+              <SortableHead sort={sort} k="name" className="pl-5">รายการยา</SortableHead>
+              <SortableHead sort={sort} k="location">ตำแหน่ง</SortableHead>
+              <SortableHead sort={sort} k="status">สถานะ</SortableHead>
+              <SortableHead sort={sort} k="qty" className="text-right">ยอดในระบบ</SortableHead>
+              <SortableHead sort={sort} k="counted" className="w-[130px] text-center">นับได้จริง</SortableHead>
+              <SortableHead sort={sort} k="diff" className="pr-5 text-right">ส่วนต่าง</SortableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

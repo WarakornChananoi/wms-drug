@@ -37,7 +37,9 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { TablePagination } from "@/components/app/table-pagination"
+import { SortableHead } from "@/components/app/sortable-head"
 import { usePagination } from "@/hooks/use-pagination"
+import { useSort } from "@/hooks/use-sort"
 import { Tabs, TabsBadge, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -51,13 +53,15 @@ import type { Drug } from "@/lib/types"
 import { useBranchParam } from "@/hooks/use-branch-param"
 import { useCurrent } from "@/hooks/use-current"
 import { adjustLot, setBranchItem } from "@/lib/actions"
-import { STOCK_STATUS } from "@/lib/constants"
+import { priceDiffs } from "@/lib/central"
+import { STOCK_STATUS, STOCK_STATUS_RANK } from "@/lib/constants"
 import { baht, baht2, dateShort, num } from "@/lib/format"
 import { branchStock, daysUntil, hasExpiry, type StockRow } from "@/lib/selectors"
 import { useDatabase, useDB, useSession } from "@/lib/store"
 import { cn } from "@/lib/utils"
 import { AddToCartButton } from "@/components/cart/add-to-cart-button"
 import { drugName, drugSearchText, drugSub } from "@/lib/drug-meta"
+import { branchUnitPrices, unitPrices } from "@/lib/units"
 
 type Filter = "all" | "low" | "out" | "expiring" | "over"
 const SEVERITY = { out: 0, critical: 1, low: 2, over: 3, healthy: 4 } as const
@@ -147,6 +151,8 @@ function Inventory() {
   const [view, setView] = useState<"grid" | "table">("table")
   const [scheduling, setScheduling] = useState(false)
   const pendingSchedules = usePendingSchedules(b.id)
+  // a sub branch sells at the prices it has accepted: new central prices wait for review on /prices
+  const reviewDrugIds = useMemo(() => (isMain ? new Set<string>() : new Set(priceDiffs(db, b.id).map((d) => d.drug.id))), [db, b.id, isMain])
 
   const rows = useMemo(() => branchStock(db, b.id), [db, b.id])
   const forms = useMemo(() => {
@@ -196,8 +202,19 @@ function Inventory() {
           return SEVERITY[a.status] - SEVERITY[b2.status] || a.qty / Math.max(1, a.min) - b2.qty / Math.max(1, b2.min)
       }
     })
+  // a clicked table header overrides the "sort by" menu for the table view
+  const colSort = useSort(list, {
+    name: (r) => drugName(r.drug),
+    location: (r) => r.item?.location,
+    qty: (r) => r.qty,
+    price: (r) => (isMain ? unitPrices(db.prices, r.drug) : branchUnitPrices(db.branchPrices, b.id, r.drug))[0]?.price,
+    lots: (r) => r.lots.length,
+    expiry: (r) => (r.nextExpiry ? new Date(r.nextExpiry) : undefined),
+    value: (r) => r.value,
+    status: (r) => STOCK_STATUS_RANK[r.status],
+  })
   const resetKey = `${b.id}|${filter}|${form}|${q}|${sort}`
-  const pg = usePagination(list, { resetKey })
+  const pg = usePagination(colSort.rows, { resetKey: `${resetKey}|${colSort.id}` })
   const gridPg = usePagination(list, { pageSize: 12, resetKey })
   const activeFilters = (form !== "all" ? 1 : 0) + (q.trim() ? 1 : 0)
   const clearFilters = () => {
@@ -213,6 +230,20 @@ function Inventory() {
   const canSchedulePrice = isMain && (can("central.import") || can("central.assign"))
   const expiryCls = (d: number) =>
     d < 0 ? "font-medium text-rose-600" : d <= db.settings.expiryCriticalDays ? "text-rose-600" : d <= warn ? "text-amber-600" : "text-muted-foreground"
+
+  /** "new central price waiting for review" under a sub branch's selling price */
+  const priceReview = (drugId: string) =>
+    reviewDrugIds.has(drugId) ? (
+      can("price.review") ? (
+        <Link href="/prices" className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-amber-700 hover:underline">
+          <CircleDollarSign className="size-3" /> ราคาใหม่รอตรวจสอบ
+        </Link>
+      ) : (
+        <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-amber-700">
+          <CircleDollarSign className="size-3" /> ราคาใหม่รอตรวจสอบ
+        </span>
+      )
+    ) : null
 
   /** cart, requisition and manage buttons, shared by the table rows and the cards */
   const rowActions = (r: StockRow, size: string) => (
@@ -361,7 +392,13 @@ function Inventory() {
               ))}
             </SelectContent>
           </Select>
-          <Select value={sort} onValueChange={setSort}>
+          <Select
+            value={sort}
+            onValueChange={(v) => {
+              setSort(v)
+              colSort.clear()
+            }}
+          >
             <SelectTrigger className="h-9 w-[210px]" aria-label="เรียงลำดับ">
               <SelectValue />
             </SelectTrigger>
@@ -449,7 +486,10 @@ function Inventory() {
                       </div>
                       <div className="flex items-start justify-between gap-2 px-3 py-2">
                         <span className="text-muted-foreground">ราคาขาย</span>
-                        <UnitPriceList drug={r.drug} stacked className="text-right" />
+                        <div className="text-right">
+                          <UnitPriceList drug={r.drug} branchId={isMain ? undefined : b.id} stacked />
+                          {priceReview(r.drug.id)}
+                        </div>
                       </div>
                       <div className="flex items-center justify-between gap-2 px-3 py-2">
                         <span className="text-muted-foreground">มูลค่า · {num(r.lots.length)} ล็อต</span>
@@ -471,14 +511,14 @@ function Inventory() {
           <Table>
             <TableHeader>
               <TableRow className="bg-muted/40 text-xs">
-                <TableHead className="pl-4">รายการยา</TableHead>
-                <TableHead>ตำแหน่ง</TableHead>
-                <TableHead className="w-[200px]">คงเหลือ / จุดสั่งซื้อ</TableHead>
-                <TableHead className="text-right">ราคาขาย</TableHead>
-                <TableHead className="text-right">ล็อต</TableHead>
-                <TableHead>หมดอายุใกล้สุด</TableHead>
-                <TableHead className="text-right">มูลค่า</TableHead>
-                <TableHead>สถานะ</TableHead>
+                <SortableHead sort={colSort} k="name" className="pl-4">รายการยา</SortableHead>
+                <SortableHead sort={colSort} k="location">ตำแหน่ง</SortableHead>
+                <SortableHead sort={colSort} k="qty" className="w-[200px]">คงเหลือ / จุดสั่งซื้อ</SortableHead>
+                <SortableHead sort={colSort} k="price" className="text-right">ราคาขาย</SortableHead>
+                <SortableHead sort={colSort} k="lots" className="text-right">ล็อต</SortableHead>
+                <SortableHead sort={colSort} k="expiry">หมดอายุใกล้สุด</SortableHead>
+                <SortableHead sort={colSort} k="value" className="text-right">มูลค่า</SortableHead>
+                <SortableHead sort={colSort} k="status">สถานะ</SortableHead>
                 <TableHead className="w-12 pr-4" />
               </TableRow>
             </TableHeader>
@@ -527,7 +567,8 @@ function Inventory() {
                       <MeterBar value={r.qty} max={Math.max(r.max, r.qty)} marker={r.min} barClassName={STOCK_STATUS[r.status].bar} />
                     </TableCell>
                     <TableCell className="text-right text-xs">
-                      <UnitPriceList drug={r.drug} stacked />
+                      <UnitPriceList drug={r.drug} branchId={isMain ? undefined : b.id} stacked />
+                      {priceReview(r.drug.id)}
                     </TableCell>
                     <TableCell className="num text-right text-xs">{r.lots.length}</TableCell>
                     <TableCell className="text-xs">

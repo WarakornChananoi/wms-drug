@@ -10,12 +10,14 @@ import { Switch } from "@/components/ui/switch"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { BranchLogo } from "@/components/app/pharmacy-logo"
+import { SortableHead } from "@/components/app/sortable-head"
 import { BranchFields, branchDraftValid, emptyBranch, type BranchDraft } from "@/components/admin/branch-fields"
 import { BranchTypeBadge, Forbidden, MeterBar, PageHeader } from "@/components/app/bits"
 import { NetworkMap } from "@/components/map"
 import { NetworkMapLegend } from "@/components/map/map-legend"
 import { useCurrent } from "@/hooks/use-current"
 import { useNetwork } from "@/hooks/use-network"
+import { useSort } from "@/hooks/use-sort"
 import { uid, upsertBranch } from "@/lib/actions"
 import { baht, num, timeAgo } from "@/lib/format"
 import { useDatabase, useDB } from "@/lib/store"
@@ -52,6 +54,18 @@ function BranchesAdmin() {
   )
   const summary = new Map(net.summaries.map((s) => [s.branch.id, s]))
   const userCount = (id: string) => db.users.filter((u) => u.branchId === id).length
+  const statsOf = (b: Branch) => (b.active ? summary.get(b.id) : undefined)
+  const sort = useSort(all, {
+    name: (b) => b.name,
+    location: (b) => `${b.province} ${b.district}`,
+    manager: (b) => b.manager,
+    health: (b) => statsOf(b)?.health,
+    skus: (b) => statsOf(b)?.skus,
+    value: (b) => statsOf(b)?.value,
+    updated: (b) => (b.type === "main" ? undefined : b.lastStockUpdateAt ? new Date(b.lastStockUpdateAt) : 0),
+    users: (b) => userCount(b.id),
+    active: (b) => (b.type === "sub" ? b.active : undefined),
+  })
 
   const toggle = (b: Branch) => {
     commit((d) => upsertBranch(d, { ...b, active: !b.active }))
@@ -86,20 +100,20 @@ function BranchesAdmin() {
             <Table>
               <TableHeader>
                 <TableRow className="bg-muted/40 text-xs">
-                  <TableHead className="pl-4">สาขา</TableHead>
-                  <TableHead>ที่ตั้ง / เวลาทำการ</TableHead>
-                  <TableHead>ผู้จัดการ</TableHead>
-                  <TableHead className="w-32">สุขภาพคลัง</TableHead>
-                  <TableHead className="text-right">รายการ</TableHead>
-                  <TableHead className="text-right">มูลค่า</TableHead>
-                  <TableHead>อัปเดต</TableHead>
-                  <TableHead className="text-right">ผู้ใช้</TableHead>
-                  <TableHead className="text-center">เปิดใช้</TableHead>
+                  <SortableHead sort={sort} k="name" className="pl-4">สาขา</SortableHead>
+                  <SortableHead sort={sort} k="location">ที่ตั้ง / เวลาทำการ</SortableHead>
+                  <SortableHead sort={sort} k="manager">ผู้จัดการ</SortableHead>
+                  <SortableHead sort={sort} k="health" className="w-32">สุขภาพคลัง</SortableHead>
+                  <SortableHead sort={sort} k="skus" className="text-right">รายการ</SortableHead>
+                  <SortableHead sort={sort} k="value" className="text-right">มูลค่า</SortableHead>
+                  <SortableHead sort={sort} k="updated">อัปเดต</SortableHead>
+                  <SortableHead sort={sort} k="users" className="text-right">ผู้ใช้</SortableHead>
+                  <SortableHead sort={sort} k="active" className="text-center">เปิดใช้</SortableHead>
                   <TableHead className="w-10 pr-4" />
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {all.map((b) => {
+                {sort.rows.map((b) => {
                   const s = summary.get(b.id)
                   const stats = s && b.active
                   return (

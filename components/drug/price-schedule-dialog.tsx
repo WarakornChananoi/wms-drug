@@ -17,12 +17,14 @@ import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Table, TableBody, TableCell, TableHeader, TableRow } from "@/components/ui/table"
 import { EmptyState, Pill } from "@/components/app/bits"
 import { TablePagination } from "@/components/app/table-pagination"
+import { SortableHead } from "@/components/app/sortable-head"
 import { DrugImage } from "@/components/drug/drug-image"
 import { useCurrent } from "@/hooks/use-current"
 import { usePagination } from "@/hooks/use-pagination"
+import { useSort } from "@/hooks/use-sort"
 import { cancelPriceSchedule, runPriceScheduleNow, savePriceSchedule } from "@/lib/actions"
 import { branchDrugIds, centralPricesOn, isoDay } from "@/lib/central"
 import { drugName, drugSearchText, uomLabel } from "@/lib/drug-meta"
@@ -212,7 +214,26 @@ function ScheduleEditor({
   const shown = rows.filter((r) => {
     return !t || drugSearchText(r.drug).includes(t)
   })
-  const pg = usePagination(shown, { pageSize: 20, resetKey: `${b.id}|${q}|${day}` })
+  const newPrice = (r: Row) => {
+    const v = prices.get(r.key)
+    return bad(v) ? undefined : parsed(v)
+  }
+  const sort = useSort(
+    shown,
+    {
+      name: (r) => drugName(r.drug),
+      uom: (r) => uomLabel(r.drug, r.uom),
+      current: (r) => r.current,
+      next: (r) => newPrice(r),
+      diff: (r) => {
+        const n = newPrice(r)
+        const base = r.onDay ?? r.current
+        return n == null || base === null ? undefined : n - base
+      },
+    },
+    { freezeKey: (r) => r.key }
+  )
+  const pg = usePagination(sort.rows, { pageSize: 20, resetKey: `${b.id}|${q}|${day}|${sort.id}` })
 
   // another schedule of this branch at the same minute: saving merges into it
   const minute = whenOk ? Math.floor(when!.getTime() / 60000) : null
@@ -299,11 +320,11 @@ function ScheduleEditor({
             <Table>
               <TableHeader className="sticky top-0 z-10 bg-card">
                 <TableRow className="bg-muted/40 text-xs">
-                  <TableHead className="pl-4">รายการยา</TableHead>
-                  <TableHead>หน่วย</TableHead>
-                  <TableHead className="text-right">ราคาปัจจุบัน</TableHead>
-                  <TableHead className="w-36">ราคาใหม่</TableHead>
-                  <TableHead className="pr-4 text-right">ส่วนต่าง</TableHead>
+                  <SortableHead sort={sort} k="name" className="pl-4">รายการยา</SortableHead>
+                  <SortableHead sort={sort} k="uom">หน่วย</SortableHead>
+                  <SortableHead sort={sort} k="current" className="text-right">ราคาปัจจุบัน</SortableHead>
+                  <SortableHead sort={sort} k="next" className="w-36">ราคาใหม่</SortableHead>
+                  <SortableHead sort={sort} k="diff" className="pr-4 text-right">ส่วนต่าง</SortableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

@@ -24,9 +24,11 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Label } from "@/components/ui/label"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Table, TableBody, TableCell, TableHeader, TableRow } from "@/components/ui/table"
 import { TablePagination } from "@/components/app/table-pagination"
+import { SortableHead } from "@/components/app/sortable-head"
 import { PAGE_SIZE_OPTIONS, usePagination } from "@/hooks/use-pagination"
+import { useSort } from "@/hooks/use-sort"
 import { Textarea } from "@/components/ui/textarea"
 import { BranchTypeBadge, ColumnFill, EmptyState, Forbidden, Panel, Pill, ReqStatusPill } from "@/components/app/bits"
 import { DrugImage } from "@/components/drug/drug-image"
@@ -94,7 +96,20 @@ function Detail({ req }: { req: Requisition }) {
   const [reason, setReason] = useState("")
   /** approve mode: off-list drugs to add to the branch's list, with min/max */
   const [listAdd, setListAdd] = useState<Record<string, { on: boolean; min: string; max: string }>>({})
-  const itemsPg = usePagination(req.items, { resetKey: req.id })
+  const editQty = (drugId: string) => Math.max(0, Math.round(Number(qty[drugId]) || 0))
+  const itemSort = useSort(req.items, {
+    name: (it) => {
+      const d = dm.get(it.drugId)
+      return d ? drugName(d) : undefined
+    },
+    requested: (it) => it.requestedQty,
+    avail: (it) => qtyAt(db, req.toBranchId, it.drugId),
+    approved: (it) => (mode === "approve" ? editQty(it.drugId) : it.approvedQty),
+    shipped: (it) => it.shippedQty,
+    received: (it) => (mode === "receive" ? editQty(it.drugId) : it.receivedQty),
+    lots: (it) => it.lots?.[0]?.lotNo,
+  }, { freezeKey: (it) => it.drugId })
+  const itemsPg = usePagination(itemSort.rows, { resetKey: `${req.id}|${itemSort.id}` })
 
   const canApprove = req.status === "pending" && atMain && can("requisition.approve")
   const canShip = req.status === "approved" && atMain && can("requisition.ship")
@@ -231,13 +246,17 @@ function Detail({ req }: { req: Requisition }) {
             <Table>
               <TableHeader>
                 <TableRow className="bg-muted/40 text-xs">
-                  <TableHead className="pl-5">รายการยา</TableHead>
-                  <TableHead className="text-right">ขอเบิก</TableHead>
-                  {mode === "approve" && <TableHead className="text-right">คลังกลางมี</TableHead>}
-                  {(showApproved || mode === "approve") && <TableHead className={cn("text-right", mode === "approve" && "w-[140px] text-center")}>อนุมัติ</TableHead>}
-                  {showShipped && <TableHead className="text-right">จัดส่ง</TableHead>}
-                  {(showReceived || mode === "receive") && <TableHead className={cn("text-right", mode === "receive" && "w-[140px] text-center")}>รับจริง</TableHead>}
-                  {showShipped && <TableHead className="pr-5">ล็อตที่จัดส่ง</TableHead>}
+                  <SortableHead sort={itemSort} k="name" className="pl-5">รายการยา</SortableHead>
+                  <SortableHead sort={itemSort} k="requested" className="text-right">ขอเบิก</SortableHead>
+                  {mode === "approve" && <SortableHead sort={itemSort} k="avail" className="text-right">คลังกลางมี</SortableHead>}
+                  {(showApproved || mode === "approve") && (
+                    <SortableHead sort={itemSort} k="approved" className={cn("text-right", mode === "approve" && "w-[140px] text-center")}>อนุมัติ</SortableHead>
+                  )}
+                  {showShipped && <SortableHead sort={itemSort} k="shipped" className="text-right">จัดส่ง</SortableHead>}
+                  {(showReceived || mode === "receive") && (
+                    <SortableHead sort={itemSort} k="received" className={cn("text-right", mode === "receive" && "w-[140px] text-center")}>รับจริง</SortableHead>
+                  )}
+                  {showShipped && <SortableHead sort={itemSort} k="lots" className="pr-5">ล็อตที่จัดส่ง</SortableHead>}
                 </TableRow>
               </TableHeader>
               <TableBody>

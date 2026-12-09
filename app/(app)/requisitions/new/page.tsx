@@ -11,7 +11,9 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { TablePagination } from "@/components/app/table-pagination"
+import { SortableHead } from "@/components/app/sortable-head"
 import { usePagination } from "@/hooks/use-pagination"
+import { useSort } from "@/hooks/use-sort"
 import { Textarea } from "@/components/ui/textarea"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Switch } from "@/components/ui/switch"
@@ -117,7 +119,24 @@ function NewRequisition({ b, picker }: { b: Branch; picker?: React.ReactNode }) 
   const [note, setNote] = useState("")
   const [busy, setBusy] = useState(false)
   const inList = new Set(lines.map((l) => l.drugId))
-  const pg = usePagination(lines)
+  const drugById = new Map(drugs.map((d) => [d.id, d]))
+  const centralQty = (drugId: string) => (main ? qtyAt(db, main.id, drugId) : 0)
+  const sort = useSort(
+    lines,
+    {
+      name: (l) => {
+        const d = drugById.get(l.drugId)
+        return d ? drugName(d) : undefined
+      },
+      stock: (l) => rowById.get(l.drugId)?.qty ?? 0,
+      central: (l) => centralQty(l.drugId),
+      qty: (l) => Number(l.qty) || 0,
+      value: (l) => (Number(l.qty) || 0) * (drugById.get(l.drugId)?.price ?? 0),
+    },
+    { freezeKey: (l) => l.drugId }
+  )
+  // no resetKey on the sort: adding a line clears the sort and must still land on the last page
+  const pg = usePagination(sort.rows)
   const cart = useCart()
   const cartNew = cart.items.filter((i) => !inList.has(i.drugId) && drugs.some((d) => d.id === i.drugId))
 
@@ -137,7 +156,8 @@ function NewRequisition({ b, picker }: { b: Branch; picker?: React.ReactNode }) 
   const addLine = (drugId: string) => {
     if (inList.has(drugId)) return
     setLines((ls) => (ls.some((l) => l.drugId === drugId) ? ls : [...ls, { drugId, qty: String(defaultQty(drugId)), reason: "" }]))
-    pg.goLast() // show the line that was just added
+    sort.clear() // new lines go to the end…
+    pg.goLast() // …and show the line that was just added
   }
   const setQty = (id: string, qty: string) => setLines((ls) => ls.map((l) => (l.drugId === id ? { ...l, qty } : l)))
   const setReason = (id: string, reason: string) => setLines((ls) => ls.map((l) => (l.drugId === id ? { ...l, reason } : l)))
@@ -211,11 +231,11 @@ function NewRequisition({ b, picker }: { b: Branch; picker?: React.ReactNode }) 
               <Table>
                 <TableHeader>
                   <TableRow className="bg-muted/40 text-xs">
-                    <TableHead className="pl-5">รายการยา</TableHead>
-                    <TableHead className="text-right">คงเหลือสาขา</TableHead>
-                    <TableHead className="text-right">คลังกลางมี</TableHead>
-                    <TableHead className="w-[150px] text-center">จำนวนขอเบิก</TableHead>
-                    <TableHead className="text-right">มูลค่า</TableHead>
+                    <SortableHead sort={sort} k="name" className="pl-5">รายการยา</SortableHead>
+                    <SortableHead sort={sort} k="stock" className="text-right">คงเหลือสาขา</SortableHead>
+                    <SortableHead sort={sort} k="central" className="text-right">คลังกลางมี</SortableHead>
+                    <SortableHead sort={sort} k="qty" className="w-[150px] text-center">จำนวนขอเบิก</SortableHead>
+                    <SortableHead sort={sort} k="value" className="text-right">มูลค่า</SortableHead>
                     <TableHead className="w-10 pr-5" />
                   </TableRow>
                 </TableHeader>

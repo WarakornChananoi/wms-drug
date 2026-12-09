@@ -31,8 +31,8 @@ export function usePriceScheduler(branchId: string | null | undefined) {
       const mine = finished.filter((s) => s.branchId === branchRef.current)
       if (!mine.length) return
       const lines = mine.reduce((n, s) => n + (s.applied ?? 0), 0)
-      toast.success("อัปเดตราคาตามเวลาที่ตั้งไว้แล้ว", {
-        description: lines ? `เปลี่ยนราคาขาย ${lines.toLocaleString()} รายการ` : "ราคาตรงกับที่ตั้งไว้อยู่แล้ว",
+      toast.success("อัปเดตราคาคลังกลางตามเวลาที่ตั้งไว้แล้ว", {
+        description: lines ? `เปลี่ยนราคา ${lines.toLocaleString()} รายการ — สาขาย่อยต้องตรวจสอบราคาก่อนใช้ราคาใหม่` : "ราคาตรงกับที่ตั้งไว้อยู่แล้ว",
       })
     }
     tick()

@@ -39,6 +39,9 @@ export const REQ_STATUS: Record<
   cancelled: { label: "ยกเลิก", className: "bg-slate-100 text-slate-600 ring-slate-200", dot: "bg-slate-400" },
 }
 
+/** requisition statuses in workflow order — the order a status / progress column sorts by */
+export const REQ_STATUS_RANK: Record<ReqStatus, number> = { pending: 0, approved: 1, shipped: 2, received: 3, rejected: 4, cancelled: 5 }
+
 export type StockStatus = "out" | "critical" | "low" | "healthy" | "over"
 
 export const STOCK_STATUS: Record<
@@ -51,6 +54,9 @@ export const STOCK_STATUS: Record<
   healthy: { label: "ปกติ", className: "bg-emerald-50 text-emerald-700 ring-emerald-200", dot: "bg-emerald-500", bar: "bg-emerald-500" },
   over: { label: "เกินสต็อก", className: "bg-sky-50 text-sky-700 ring-sky-200", dot: "bg-sky-500", bar: "bg-sky-400" },
 }
+
+/** stock statuses from most to least urgent — the order a "status" column sorts by */
+export const STOCK_STATUS_RANK: Record<StockStatus, number> = { out: 0, critical: 1, low: 2, healthy: 3, over: 4 }
 
 export const PERMISSION_GROUPS: {
   label: string

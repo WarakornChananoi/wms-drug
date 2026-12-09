@@ -2,6 +2,7 @@
 
 import { Boxes, ListChecks, Tag, type LucideIcon } from "lucide-react"
 import { Pill } from "@/components/app/bits"
+import { num } from "@/lib/format"
 import { downloadTemplate } from "@/lib/spreadsheet"
 import type { ImportIssue, ImportKind, ImportLog } from "@/lib/types"
 
@@ -15,6 +16,12 @@ const STATUS: Record<ImportLog["status"], { label: string; className: string }> 
 
 export function ImportStatusPill({ status }: { status: ImportLog["status"] }) {
   return <Pill className={STATUS[status].className}>{STATUS[status].label}</Pill>
+}
+
+/** "สาขา A เพิ่มยา 3 · ราคา 5 รายการ" — what an import did (or will do) at a selected branch */
+export function syncText(branch: string | undefined, s: { updated: number; added?: number }) {
+  const parts = [s.added ? `เพิ่มยา ${num(s.added)}` : "", s.updated ? `ราคา ${num(s.updated)}` : ""].filter(Boolean)
+  return `${branch ?? "-"} ${parts.length ? `${parts.join(" · ")} รายการ` : "ไม่มีการเปลี่ยนแปลง"}`
 }
 
 /** problem rows of an import as an Excel file, to fix and upload again */

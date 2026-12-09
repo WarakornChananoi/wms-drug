@@ -3,7 +3,7 @@
  * returns a new one (never mutates the input), so they can be passed to
  * `useDB.getState().commit(...)`.
  */
-import { acceptPrices, priceDiffs, seedBranchPrices, setCentralPrices } from "./central"
+import { acceptPrices, seedBranchPrices, setCentralPrices } from "./central"
 import { lotsAt, mainBranchOf, qtyAt } from "./selectors"
 import type {
   AppNotification,
@@ -456,44 +456,36 @@ export function duePriceSchedules(db: Database, now = new Date()): PriceSchedule
 }
 
 /**
- * Set a schedule's prices; returns the finished schedule and a notification. A main branch's
- * schedule sets the central prices (the sub branches then review them); schedules saved for a sub
- * branch by earlier versions set that branch's prices.
+ * Set a schedule's central prices; returns the finished schedule and a notification. The sub
+ * branches whose prices now differ are asked to review them (/prices): branch prices never change
+ * without that review, so a schedule saved for a sub branch by an earlier version is cancelled.
  */
-function applySchedule(db: Database, s: PriceSchedule, now: Date, userId: ID, early: boolean): [Database, PriceSchedule, AppNotification] {
+function applySchedule(db: Database, s: PriceSchedule, now: Date, early: boolean): [Database, PriceSchedule, AppNotification] {
   const branch = db.branches.find((b) => b.id === s.branchId)
-  let next: Database
-  let changed: number
-  if (branch?.type === "main") {
-    ;[next, changed] = setCentralPrices(db, branch.pharmacyId, s.lines ?? [], now)
-  } else {
-    ;[next, changed] = applyBranchSchedule(db, s, now, userId)
-  }
-  const done: PriceSchedule = { ...s, status: "done", doneAt: now.toISOString(), applied: changed }
   const items = s.lines?.length ?? s.drugIds.length
-  const central = branch?.type === "main"
+  if (branch?.type !== "main") {
+    const done: PriceSchedule = { ...s, status: "cancelled", doneAt: now.toISOString(), applied: 0 }
+    const note = notification(db, s.branchId, {
+      type: "price",
+      level: "info",
+      title: "ยกเลิกการตั้งเวลาอัปเดตราคาสาขา",
+      message: `ราคาสาขาต้องผ่านการตรวจสอบราคายาก่อน — ${items.toLocaleString()} รายการที่ตั้งไว้ไม่ถูกเปลี่ยน`,
+      link: "/prices",
+    })
+    return [db, done, note]
+  }
+  const [next, changed] = setCentralPrices(db, branch.pharmacyId, s.lines ?? [], now)
+  const done: PriceSchedule = { ...s, status: "done", doneAt: now.toISOString(), applied: changed }
   const note = notification(next, s.branchId, {
     type: "price",
     level: changed ? "success" : "info",
-    title: early ? "อัปเดตราคาที่ตั้งไว้ทันที" : "อัปเดตราคาตามเวลาที่ตั้งไว้",
+    title: early ? "อัปเดตราคาคลังกลางที่ตั้งไว้ทันที" : "อัปเดตราคาคลังกลางตามเวลาที่ตั้งไว้",
     message: changed
-      ? `เปลี่ยนราคา${central ? "คลังกลาง" : "ขาย"} ${changed.toLocaleString()} จาก ${items.toLocaleString()} รายการที่ตั้งไว้${central ? " — สาขาย่อยจะได้รับแจ้งให้ตรวจสอบราคา" : ""}`
+      ? `เปลี่ยนราคาคลังกลาง ${changed.toLocaleString()} จาก ${items.toLocaleString()} รายการที่ตั้งไว้ — สาขาย่อยจะได้รับแจ้งให้ตรวจสอบราคาก่อนใช้ราคาใหม่`
       : `ราคา ${items.toLocaleString()} รายการที่ตั้งไว้ตรงกับราคาปัจจุบันอยู่แล้ว`,
     link: "/inventory",
   })
   return [next, done, note]
-}
-
-function applyBranchSchedule(db: Database, s: PriceSchedule, now: Date, userId: ID): [Database, number] {
-  let lines: PriceScheduleLine[]
-  if (s.lines) {
-    const mine = new Map<string, number>()
-    for (const p of db.branchPrices) if (p.branchId === s.branchId) mine.set(lineKey(p), p.price)
-    lines = s.lines.filter((l) => mine.get(lineKey(l)) !== l.price)
-  } else {
-    lines = priceDiffs(db, s.branchId, now, new Set(s.drugIds)).map((d) => ({ drugId: d.drug.id, uom: d.uom, price: d.next }))
-  }
-  return [lines.length ? acceptPrices(db, s.branchId, lines, userId, now) : db, lines.length]
 }
 
 function finishSchedules(db: Database, finished: PriceSchedule[], notes: AppNotification[]): Database {
@@ -502,7 +494,7 @@ function finishSchedules(db: Database, finished: PriceSchedule[], notes: AppNoti
   return { ...db, priceSchedules, notifications: [...notes.reverse(), ...db.notifications] }
 }
 
-/** Run the schedules that are due (prices are set by the user who saved the schedule). */
+/** Run the schedules that are due. */
 export function runDuePriceSchedules(db: Database, now = new Date()): [Database, PriceSchedule[]] {
   const due = duePriceSchedules(db, now)
   if (!due.length) return [db, []]
@@ -510,7 +502,7 @@ export function runDuePriceSchedules(db: Database, now = new Date()): [Database,
   const finished: PriceSchedule[] = []
   const notes: AppNotification[] = []
   for (const s of due) {
-    const [d, done, n] = applySchedule(next, s, now, s.updatedBy ?? s.createdBy, false)
+    const [d, done, n] = applySchedule(next, s, now, false)
     next = d
     finished.push(done)
     notes.push(n)
@@ -522,7 +514,7 @@ export function runDuePriceSchedules(db: Database, now = new Date()): [Database,
 export function runPriceScheduleNow(db: Database, id: ID, userId: ID, now = new Date()): [Database, PriceSchedule | null] {
   const s = (db.priceSchedules ?? []).find((x) => x.id === id && x.status === "pending")
   if (!s) return [db, null]
-  const [next, done, note] = applySchedule(db, s, now, userId, true)
+  const [next, done, note] = applySchedule(db, s, now, true)
   return [finishSchedules(next, [done], [note]), done]
 }
 

@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { baht2, num } from "@/lib/format"
 import { useDatabase } from "@/lib/store"
 import type { Drug } from "@/lib/types"
-import { packIndex, splitQty, unitPrices, type PackUnit } from "@/lib/units"
+import { branchUnitPrices, packIndex, splitQty, unitPrices, type PackUnit } from "@/lib/units"
 import { cn } from "@/lib/utils"
 
 /** pack units of a drug from the central price list (e.g. กล่อง(50) = 50 แผง) */
@@ -26,10 +26,13 @@ export function QtyHint({ qty, drug, className }: { qty: number; drug: Pick<Drug
   return <span className={cn("block text-[11px] font-normal text-muted-foreground", className)}>= {text}</span>
 }
 
-/** selling price per unit, base unit first: "฿13/แผง · ฿580/กล่อง(50)" */
-export function UnitPriceList({ drug, className, stacked }: { drug: Pick<Drug, "id" | "unit" | "price">; className?: string; stacked?: boolean }) {
+/**
+ * selling price per unit, base unit first: "฿13/แผง · ฿580/กล่อง(50)". With `branchId` (a sub
+ * branch): the prices that branch has accepted; otherwise the central prices.
+ */
+export function UnitPriceList({ drug, branchId, className, stacked }: { drug: Pick<Drug, "id" | "unit" | "price">; branchId?: string; className?: string; stacked?: boolean }) {
   const db = useDatabase()
-  const list = unitPrices(db.prices, drug)
+  const list = branchId ? branchUnitPrices(db.branchPrices, branchId, drug) : unitPrices(db.prices, drug)
   if (!list.length) return <span className={cn("text-muted-foreground", className)}>-</span>
   return (
     <div className={cn(stacked ? "space-y-0.5" : "flex flex-wrap gap-x-2 gap-y-0.5", className)}>

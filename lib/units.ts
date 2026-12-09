@@ -4,7 +4,7 @@
  * updates are always stored in base units; packs are only for display and data entry.
  */
 import { currentPrices, isoDay, priceIndex } from "./central"
-import type { Drug, DrugPrice, ID } from "./types"
+import type { BranchPrice, Drug, DrugPrice, ID } from "./types"
 import { num } from "./format"
 
 export interface PackUnit {
@@ -68,4 +68,27 @@ export function unitPrices(prices: DrugPrice[], drug: Pick<Drug, "id" | "unit" |
   const out = [...cur.values()].map((p) => ({ uom: p.uom, label: p.uom || drug.unit || "หน่วย", price: p.price, pack: p.uom ? parseUom(p.uom) : null }))
   if (!out.length && drug.price !== null) out.push({ uom: "", label: drug.unit || "หน่วย", price: drug.price, pack: null })
   return out.sort((a, b) => (a.pack?.factor ?? 1) - (b.pack?.factor ?? 1))
+}
+
+const branchPriceCache = new WeakMap<BranchPrice[], Map<string, BranchPrice[]>>()
+
+/**
+ * Selling prices a sub branch has accepted for a drug, smallest unit first. A central price change
+ * shows here only after the branch reviews and accepts it (/prices).
+ */
+export function branchUnitPrices(branchPrices: BranchPrice[], branchId: ID, drug: Pick<Drug, "id" | "unit">): UnitPrice[] {
+  let idx = branchPriceCache.get(branchPrices)
+  if (!idx) {
+    idx = new Map()
+    for (const p of branchPrices) {
+      const k = `${p.branchId}|${p.drugId}`
+      const arr = idx.get(k)
+      if (arr) arr.push(p)
+      else idx.set(k, [p])
+    }
+    branchPriceCache.set(branchPrices, idx)
+  }
+  return (idx.get(`${branchId}|${drug.id}`) ?? [])
+    .map((p) => ({ uom: p.uom, label: p.uom || drug.unit || "หน่วย", price: p.price, pack: p.uom ? parseUom(p.uom) : null }))
+    .sort((a, b) => (a.pack?.factor ?? 1) - (b.pack?.factor ?? 1))
 }

@@ -7,13 +7,15 @@ import { AlertCircle, ArrowLeft, CheckCircle2, Download, FileUp, History, Search
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Table, TableBody, TableCell, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsBadge, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { EmptyState, Forbidden, PageHeader, Pill, StatCard } from "@/components/app/bits"
 import { TablePagination } from "@/components/app/table-pagination"
-import { ImportStatusPill, KIND_ICON, downloadIssues } from "@/components/central/import-parts"
+import { SortableHead } from "@/components/app/sortable-head"
+import { ImportStatusPill, KIND_ICON, downloadIssues, syncText } from "@/components/central/import-parts"
 import { useCurrent } from "@/hooks/use-current"
 import { usePagination } from "@/hooks/use-pagination"
+import { useSort } from "@/hooks/use-sort"
 import { IMPORT_KINDS } from "@/lib/constants"
 import { dateMed, dateTime, num } from "@/lib/format"
 import { branchMap, userName } from "@/lib/selectors"
@@ -39,12 +41,24 @@ function ImportHistory() {
 
   const logs = useMemo(() => db.importLogs.filter((l) => l.pharmacyId === pharmacy?.id), [db.importLogs, pharmacy?.id])
   const shown = logs.filter((l) => (kind === "all" || l.kind === kind) && (status === "all" || l.status === status))
-  const pg = usePagination(shown, { resetKey: `${kind}|${status}` })
+  const bm = branchMap(db.branches)
+  const sort = useSort(shown, {
+    at: (l) => new Date(l.at),
+    kind: (l) => IMPORT_KINDS[l.kind].label,
+    file: (l) => l.fileName,
+    status: (l) => ({ success: 0, partial: 1, failed: 2 })[l.status],
+    total: (l) => l.total,
+    created: (l) => l.created,
+    updated: (l) => l.updated,
+    unchanged: (l) => l.unchanged,
+    skipped: (l) => l.skipped,
+    by: (l) => userName(db, l.by),
+  })
+  const pg = usePagination(sort.rows, { resetKey: `${kind}|${status}|${sort.id}` })
   const open = logs.find((l) => l.id === openId) ?? null
   const setOpen = (id: string | null) => router.replace(id ? `/central/history?log=${id}` : "/central/history", { scroll: false })
 
   const latest = (k: ImportKind) => logs.find((l) => l.kind === k)
-  const bm = branchMap(db.branches)
 
   if (open) return <LogDetail key={open.id} log={open} onBack={() => setOpen(null)} />
 
@@ -116,16 +130,16 @@ function ImportHistory() {
           <Table>
             <TableHeader>
               <TableRow className="bg-muted/40 text-xs">
-                <TableHead className="pl-5">วันเวลา</TableHead>
-                <TableHead>ประเภท</TableHead>
-                <TableHead>ไฟล์</TableHead>
-                <TableHead>ผล</TableHead>
-                <TableHead className="text-right">แถว</TableHead>
-                <TableHead className="text-right">ใหม่</TableHead>
-                <TableHead className="text-right">อัปเดต</TableHead>
-                <TableHead className="text-right">ไม่เปลี่ยน</TableHead>
-                <TableHead className="text-right">ข้าม</TableHead>
-                <TableHead className="pr-5">ผู้นำเข้า</TableHead>
+                <SortableHead sort={sort} k="at" className="pl-5">วันเวลา</SortableHead>
+                <SortableHead sort={sort} k="kind">ประเภท</SortableHead>
+                <SortableHead sort={sort} k="file">ไฟล์</SortableHead>
+                <SortableHead sort={sort} k="status">ผล</SortableHead>
+                <SortableHead sort={sort} k="total" className="text-right">แถว</SortableHead>
+                <SortableHead sort={sort} k="created" className="text-right">ใหม่</SortableHead>
+                <SortableHead sort={sort} k="updated" className="text-right">อัปเดต</SortableHead>
+                <SortableHead sort={sort} k="unchanged" className="text-right">ไม่เปลี่ยน</SortableHead>
+                <SortableHead sort={sort} k="skipped" className="text-right">ข้าม</SortableHead>
+                <SortableHead sort={sort} k="by" className="pr-5">ผู้นำเข้า</SortableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -142,6 +156,9 @@ function ImportHistory() {
                     <TableCell className="max-w-[260px] truncate text-xs" title={l.fileName}>
                       {l.fileName}
                       {l.kind === "stock" && l.branchId && <span className="text-muted-foreground"> → {bm.get(l.branchId)?.shortName}</span>}
+                      {l.branchPrices?.length ? (
+                        <span className="text-muted-foreground"> · สาขา {l.branchPrices.map((b) => bm.get(b.branchId)?.shortName ?? "-").join(", ")}</span>
+                      ) : null}
                     </TableCell>
                     <TableCell>
                       <ImportStatusPill status={l.status} />
@@ -166,6 +183,7 @@ function ImportHistory() {
 
 function LogDetail({ log, onBack }: { log: ImportLog; onBack: () => void }) {
   const db = useDatabase()
+  const bm = branchMap(db.branches)
   const [level, setLevel] = useState<"all" | "error" | "warning">(log.skipped ? "error" : "all")
   const [q, setQ] = useState("")
   const [reason, setReason] = useState<string | null>(null)
@@ -189,7 +207,13 @@ function LogDetail({ log, onBack }: { log: ImportLog; onBack: () => void }) {
     const t = q.trim().toLowerCase()
     return !t || `${i.code} ${i.name}`.toLowerCase().includes(t)
   })
-  const pg = usePagination(rows, { pageSize: 20, resetKey: `${level}|${q}|${reason}` })
+  const sort = useSort(rows, {
+    row: (i) => i.row,
+    code: (i) => i.code,
+    name: (i) => i.name,
+    message: (i) => i.message,
+  })
+  const pg = usePagination(sort.rows, { pageSize: 20, resetKey: `${level}|${q}|${reason}|${sort.id}` })
   const Icon = KIND_ICON[log.kind]
 
   return (
@@ -211,6 +235,9 @@ function LogDetail({ log, onBack }: { log: ImportLog; onBack: () => void }) {
             {log.fileName} · {dateTime(log.at)} · โดย {userName(db, log.by)}
             {log.location && ` · Location ${log.location}`}
             {log.reportDate && ` · ข้อมูล ณ ${dateMed(log.reportDate)}`}
+            {log.branchPrices?.length
+              ? ` · สาขา: ${log.branchPrices.map((b) => syncText(bm.get(b.branchId)?.shortName, b)).join(" · ")}`
+              : ""}
           </span>
         }
         actions={
@@ -307,10 +334,10 @@ function LogDetail({ log, onBack }: { log: ImportLog; onBack: () => void }) {
             <Table>
               <TableHeader>
                 <TableRow className="bg-muted/40 text-xs">
-                  <TableHead className="w-20 pl-5">แถว</TableHead>
-                  <TableHead className="w-32">รหัสยา</TableHead>
-                  <TableHead>ชื่อ</TableHead>
-                  <TableHead className="pr-5">ปัญหา</TableHead>
+                  <SortableHead sort={sort} k="row" className="w-20 pl-5">แถว</SortableHead>
+                  <SortableHead sort={sort} k="code" className="w-32">รหัสยา</SortableHead>
+                  <SortableHead sort={sort} k="name">ชื่อ</SortableHead>
+                  <SortableHead sort={sort} k="message" className="pr-5">ปัญหา</SortableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

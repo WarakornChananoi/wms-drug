@@ -223,6 +223,8 @@ export interface ImportPlan {
   reasons: { message: string; level: "error" | "warning"; count: number }[]
   /** extra lines for the summary */
   notes: string[]
+  /** price files: sub branches whose prices will differ from the new central prices (to review) */
+  reviewBranchIds?: ID[]
   payload: DrugsPayload | PricesPayload | StockPayload | null
 }
 
@@ -539,12 +541,9 @@ function planPrices(db: Database, base: Base, records: Rec[], byCode: Map<string
   const branches = branchesToReview(db, base.pharmacyId, changed)
   const notes: string[] = [`ยา ${byDrug.size.toLocaleString()} รายการในไฟล์ — ราคาของยาเหล่านี้จะถูกแทนที่ด้วยข้อมูลในไฟล์ทั้งหมด`]
   if (removed) notes.push(`ราคาเดิม ${removed.toLocaleString()} แถวที่ไม่มีในไฟล์จะถูกลบ`)
-  notes.push(
-    changedDrugs
-      ? `ราคาปัจจุบันเปลี่ยน ${changedDrugs.toLocaleString()} รายการ${branches.size ? ` — ${branches.size} สาขาต้องตรวจสอบราคาก่อนอัปเดต` : ""}`
-      : "ราคาปัจจุบันไม่เปลี่ยนแปลง"
-  )
-  return finish({ ...base, kind: "prices", rows, fatal: null, notes, payload: { kind: "prices", byDrug } })
+  // the branches to review are shown by the review page: the ones synced at import drop out
+  notes.push(changedDrugs ? `ราคาปัจจุบันเปลี่ยน ${changedDrugs.toLocaleString()} รายการ` : "ราคาปัจจุบันไม่เปลี่ยนแปลง")
+  return finish({ ...base, kind: "prices", rows, fatal: null, notes, reviewBranchIds: [...branches.keys()], payload: { kind: "prices", byDrug } })
 }
 
 function planStock(db: Database, base: Base, records: Rec[], byCode: Map<string, Drug>, preamble: string): ImportPlan {
@@ -622,6 +621,12 @@ function planStock(db: Database, base: Base, records: Rec[], byCode: Map<string,
 export interface ApplyContext {
   userId: ID
   now?: Date
+  /**
+   * sub branches whose prices are set to the central prices right away, for the file's drugs
+   * each one carries (no review step); a drug list file also puts its drugs on their stock lists.
+   * none = the central store only
+   */
+  branchIds?: ID[]
 }
 
 /** Write the importable rows of a plan; returns the new database and the import log (also appended to it). */
@@ -631,11 +636,82 @@ export function applyImport(db: Database, plan: ImportPlan, ctx: ApplyContext): 
   let next = db
   let created = 0
   let updated = 0
+  /** drugs whose central price in effect changed: sub branches get asked to review them */
+  let priceChanged = new Set<ID>()
   if (plan.payload?.kind === "drugs") ({ db: next, created, updated } = applyDrugs(db, plan.pharmacyId, plan.payload, at))
-  else if (plan.payload?.kind === "prices") ({ db: next, created, updated } = applyPrices(db, plan, plan.payload, now))
+  else if (plan.payload?.kind === "prices") ({ db: next, created, updated, changed: priceChanged } = applyPrices(db, plan, plan.payload, now))
   else if (plan.payload?.kind === "stock") ({ db: next, created, updated } = applyStock(db, plan, plan.payload, ctx.userId, at))
+  let synced: BranchPriceSync[] = []
+  if (plan.payload && ctx.branchIds?.length) {
+    const drugIds = importedDrugIds(next, plan)
+    // a drug list file puts its drugs on the selected branches' stock lists, as it does for the central store
+    let added = new Map<ID, number>()
+    if (plan.payload.kind === "drugs") [next, added] = stockAtBranches(next, plan.pharmacyId, ctx.branchIds, drugIds)
+    ;[next, synced] = syncBranchPrices(next, plan.pharmacyId, ctx.branchIds, drugIds, ctx.userId, now)
+    if (plan.payload.kind === "drugs") synced = synced.map((s) => ({ ...s, added: added.get(s.branchId) ?? 0 }))
+  }
+  // after the sync, so the selected branches are not asked to review what they already took
+  const notices = [
+    ...reviewNotices(next, plan.pharmacyId, priceChanged, now),
+    ...synced.filter((s) => s.updated > 0 || s.added).map((s) => syncNotice(plan, s, now)),
+  ]
+  if (notices.length) next = { ...next, notifications: [...notices, ...next.notifications] }
   const log = logOf(plan, ctx.userId, at, { created, updated })
+  if (synced.length) log.branchPrices = synced
   return { db: { ...next, importLogs: [log, ...next.importLogs] }, log }
+}
+
+export interface BranchPriceSync {
+  branchId: ID
+  /** price lines (drug + unit) changed at the branch */
+  updated: number
+  /** drug list files: drugs put on the branch's stock list */
+  added?: number
+}
+
+/** put drugs on the stock lists of sub branches (no stock moved); returns the drugs added per branch */
+function stockAtBranches(db: Database, pharmacyId: ID, branchIds: ID[], drugIds: Set<ID>): [Database, Map<ID, number>] {
+  const counts = new Map<ID, number>()
+  const extra: BranchItem[] = []
+  for (const branchId of new Set(branchIds)) {
+    const branch = db.branches.find((b) => b.id === branchId)
+    if (!branch || branch.pharmacyId !== pharmacyId || branch.type !== "sub") continue
+    const has = new Set(db.branchItems.filter((i) => i.branchId === branchId).map((i) => i.drugId))
+    let n = 0
+    for (const drugId of drugIds) {
+      if (has.has(drugId)) continue
+      extra.push({ id: uid("bi"), branchId, drugId, min: 0, max: 0, location: "" })
+      n++
+    }
+    counts.set(branchId, n)
+  }
+  return [extra.length ? { ...db, branchItems: [...db.branchItems, ...extra] } : db, counts]
+}
+
+/** drugs of the plan's importable rows (changed or not) */
+function importedDrugIds(db: Database, plan: ImportPlan): Set<ID> {
+  const codes = new Set(plan.rows.filter((r) => r.status !== "error" && r.code).map((r) => r.code))
+  return new Set(db.drugs.filter((d) => d.pharmacyId === plan.pharmacyId && codes.has(d.code)).map((d) => d.id))
+}
+
+function syncNotice(plan: ImportPlan, s: BranchPriceSync, now: Date): AppNotification {
+  return {
+    id: uid("ntf"),
+    pharmacyId: plan.pharmacyId,
+    branchId: s.branchId,
+    type: "price",
+    level: "info",
+    title: s.added ? "คลังกลางเพิ่มยาเข้าสาขาแล้ว" : "คลังกลางอัปเดตราคาสาขาแล้ว",
+    message: [
+      s.added ? `เพิ่มยาเข้าสต็อก ${s.added.toLocaleString()} รายการ` : "",
+      s.updated ? `ราคาตามคลังกลาง ${s.updated.toLocaleString()} รายการ` : "",
+    ]
+      .filter(Boolean)
+      .join(" · ") + ` จากไฟล์ ${plan.fileName}`,
+    link: s.added ? "/inventory" : "/prices",
+    createdAt: now.toISOString(),
+    readBy: [],
+  }
 }
 
 /** record a file that could not be imported at all */
@@ -728,12 +804,8 @@ function applyPrices(db: Database, plan: ImportPlan, p: PricesPayload, now: Date
     const price = cur?.price ?? d.price
     return price === d.price ? d : { ...d, price, updatedAt: now.toISOString() }
   })
-  const notifications = reviewNotices({ ...db, prices, drugs }, plan.pharmacyId, changed, now)
-  return {
-    db: { ...db, prices, drugs, notifications: [...notifications, ...db.notifications] },
-    created,
-    updated,
-  }
+  // review notices are added by applyImport, once the selected branches have been synced
+  return { db: { ...db, prices, drugs }, created, updated, changed }
 }
 
 function lotOrder(a: StockLot, b: StockLot) {
@@ -989,6 +1061,40 @@ export function seedBranchPrices(db: Database, branchId: ID, drugIds: ID[], user
     }
   }
   return out
+}
+
+/**
+ * Set the prices of sub branches to the central prices in effect (as centralPricesOn gives them),
+ * for the drugs among `drugIds` each branch carries. Returns the lines changed per branch.
+ */
+export function syncBranchPrices(
+  db: Database,
+  pharmacyId: ID,
+  branchIds: ID[],
+  drugIds: Set<ID>,
+  userId: ID,
+  now = new Date()
+): [Database, BranchPriceSync[]] {
+  const today = isoDay(now)
+  const drugs = new Map(db.drugs.map((d) => [d.id, d]))
+  const out: BranchPriceSync[] = []
+  let next = db
+  for (const branchId of new Set(branchIds)) {
+    const branch = db.branches.find((b) => b.id === branchId)
+    if (!branch || branch.pharmacyId !== pharmacyId || branch.type !== "sub") continue
+    const mine = new Map(next.branchPrices.filter((p) => p.branchId === branchId).map((p) => [branchPriceKey(p.drugId, p.uom), p.price]))
+    const lines: { drugId: ID; uom: string; price: number }[] = []
+    for (const id of branchDrugIds(next, branchId)) {
+      const drug = drugs.get(id)
+      if (!drugIds.has(id) || !drug || !drug.active || drug.pharmacyId !== pharmacyId) continue
+      for (const [uom, price] of centralPricesOn(next.prices, drug, today)) {
+        if (mine.get(branchPriceKey(id, uom)) !== price) lines.push({ drugId: id, uom, price })
+      }
+    }
+    if (lines.length) next = acceptPrices(next, branchId, lines, userId, now)
+    out.push({ branchId, updated: lines.length })
+  }
+  return [next, out]
 }
 
 /** the branch accepts the selected central prices */

@@ -26,7 +26,9 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { TablePagination } from "@/components/app/table-pagination"
+import { SortableHead } from "@/components/app/sortable-head"
 import { usePagination } from "@/hooks/use-pagination"
+import { useSort, type SortValue } from "@/hooks/use-sort"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { BrandMark } from "@/components/app/brand"
 import { PharmacyLogo } from "@/components/app/pharmacy-logo"
@@ -124,7 +126,13 @@ function Reports() {
   const paramsKey = JSON.stringify({ ...params, branchIds: scope })
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const result = useMemo(() => buildReport(db, key, params), [db, key, paramsKey])
-  const pg = usePagination(result.rows, { pageSize: 20, resetKey: `${key}|${paramsKey}` })
+  // columns differ per report: every one sorts by its raw value (dates are ISO text, so they sort as text)
+  const sort = useSort(
+    result.rows,
+    Object.fromEntries(result.columns.map((c) => [c.key, (r: (typeof result.rows)[number]): SortValue => r[c.key]]))
+  )
+  const rows = sort.rows
+  const pg = usePagination(rows, { pageSize: 20, resetKey: `${key}|${paramsKey}|${sort.id}` })
   const pageEnd = pg.start + pg.pageSize
   const scopeLabel = scope === "all" ? "ทุกสาขา" : branches.find((b) => b.id === scope)?.name ?? ""
   const extraFilters = [
@@ -150,7 +158,7 @@ function Reports() {
 
   const exportCsv = () => {
     const code = scope === "all" ? "ALL" : branches.find((b) => b.id === scope)?.code ?? "BR"
-    downloadCsv(`${key}-${code}-${todayIso()}.csv`, result, [
+    downloadCsv(`${key}-${code}-${todayIso()}.csv`, { ...result, rows }, [
       [pharmacy?.name ?? "", `รายงาน${def.title}`],
       [filters.join(" | ")],
       [`ออกรายงานโดย ${user.name}`, dateTime(generatedAt)],
@@ -420,14 +428,14 @@ function Reports() {
                   <TableRow className="bg-muted/40 text-xs">
                     <TableHead className="w-10 pl-5 text-right">#</TableHead>
                     {result.columns.map((c) => (
-                      <TableHead key={c.key} className={cn(["num", "baht", "pct"].includes(c.kind ?? "") && "text-right", "last:pr-5")}>
+                      <SortableHead sort={sort} k={c.key} key={c.key} className={cn(["num", "baht", "pct"].includes(c.kind ?? "") && "text-right", "last:pr-5")}>
                         {c.label}
-                      </TableHead>
+                      </SortableHead>
                     ))}
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {result.rows.slice(0, Math.max(PRINT_LIMIT, pageEnd)).map((r, i) => {
+                  {rows.slice(0, Math.max(PRINT_LIMIT, pageEnd)).map((r, i) => {
                     const onPage = i >= pg.start && i < pageEnd
                     if (!onPage && i >= PRINT_LIMIT) return null
                     return (

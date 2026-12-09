@@ -28,18 +28,21 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Tabs, TabsBadge, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { EmptyState, Forbidden, PageHeader, Pill } from "@/components/app/bits"
 import { TablePagination } from "@/components/app/table-pagination"
-import { ImportStatusPill, KIND_ICON, downloadIssues } from "@/components/central/import-parts"
+import { SortableHead } from "@/components/app/sortable-head"
+import { ImportStatusPill, KIND_ICON, downloadIssues, syncText } from "@/components/central/import-parts"
 import { SampleFiles } from "@/components/central/sample-files"
+import { BranchMultiPicker } from "@/components/central/branch-multi-picker"
 import { useCurrent } from "@/hooks/use-current"
 import { usePagination } from "@/hooks/use-pagination"
-import { applyImport, failedLog, planImport, planPriceSummary, type Grid, type ImportPlan, type PlanRow } from "@/lib/central"
+import { useSort } from "@/hooks/use-sort"
+import { applyImport, failedLog, planImport, planPriceSummary, type BranchPriceSync, type Grid, type ImportPlan, type PlanRow } from "@/lib/central"
 import { IMPORT_KINDS } from "@/lib/constants"
 import { baht2, dateTime, num } from "@/lib/format"
 import { uomLabel } from "@/lib/drug-meta"
-import { mainBranchOf } from "@/lib/selectors"
+import { mainBranchOf, pharmacyBranches } from "@/lib/selectors"
 import { readGrid } from "@/lib/spreadsheet"
 import { useDatabase, useDB } from "@/lib/store"
-import type { ImportKind, ImportLog } from "@/lib/types"
+import type { Branch, ImportKind, ImportLog } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
 const KINDS: ImportKind[] = ["drugs", "prices", "stock"]
@@ -80,6 +83,11 @@ function CentralImport() {
   const { pharmacy, user } = useCurrent()
   const ph = pharmacy!
   const main = mainBranchOf(db, ph.id)
+  const subs = useMemo(() => pharmacyBranches(db, ph.id).filter((b) => b.type === "sub").sort((a, b) => a.code.localeCompare(b.code)), [db, ph.id])
+  const branchName = useMemo(() => new Map(db.branches.map((b) => [b.id, b.shortName])), [db.branches])
+  /** sub branches whose prices follow the central prices of the imported drugs right away; none = central store only */
+  const [branchIds, setBranchIds] = useState<string[]>([])
+  const targets = useMemo(() => branchIds.filter((id) => subs.some((b) => b.id === id)), [branchIds, subs])
   const [loaded, setLoaded] = useState<Loaded | null>(null)
   const [busy, setBusy] = useState<ImportKind | null>(null)
   const [done, setDone] = useState<ImportLog | null>(null)
@@ -113,20 +121,26 @@ function CentralImport() {
     }
   }
 
+  const preview = useMemo<BranchPriceSync[] | null>(() => {
+    if (!loaded || loaded.plan.fatal || !targets.length) return null
+    return applyImport(db, loaded.plan, { userId: user.id, branchIds: targets }).log.branchPrices ?? []
+  }, [db, loaded, targets, user.id])
+
   const confirm = () => {
     if (!loaded) return
     let log: ImportLog | null = null
     // plan again on the data as it is now, in case it changed since the preview
     commit((d) => {
       const plan = planImport(d, loaded.kind, loaded.grid, ph.id)
-      const res = applyImport(d, plan, { userId: user.id })
+      const res = applyImport(d, plan, { userId: user.id, branchIds: targets })
       log = res.log
       return res.db
     })
     const l = log as ImportLog | null
     if (!l) return
+    const synced = l.branchPrices?.length ? ` · สาขา: ${l.branchPrices.map((s) => syncText(branchName.get(s.branchId), s)).join(", ")}` : ""
     toast.success(`นำเข้า${IMPORT_KINDS[l.kind].label}แล้ว`, {
-      description: `สร้างใหม่ ${num(l.created)} · อัปเดต ${num(l.updated)} · ข้าม ${num(l.skipped)} รายการ`,
+      description: `สร้างใหม่ ${num(l.created)} · อัปเดต ${num(l.updated)} · ข้าม ${num(l.skipped)} รายการ${synced}`,
     })
     setDone(l)
     setLoaded(null)
@@ -158,6 +172,11 @@ function CentralImport() {
           <span className="flex-1">
             นำเข้า <b>{IMPORT_KINDS[done.kind].label}</b> จากไฟล์ {done.fileName} แล้ว — สร้างใหม่ {num(done.created)} · อัปเดต {num(done.updated)} · ไม่เปลี่ยนแปลง{" "}
             {num(done.unchanged)} · ข้าม {num(done.skipped)} รายการ
+            {done.branchPrices?.length ? (
+              <>
+                {" "}— สาขา: {done.branchPrices.map((s) => syncText(branchName.get(s.branchId), s)).join(" · ")}
+              </>
+            ) : null}
           </span>
           <Button size="sm" variant="outline" className="bg-white" onClick={() => router.push(`/central/history?log=${done.id}`)}>
             ดูรายละเอียด
@@ -175,6 +194,20 @@ function CentralImport() {
         </div>
       )}
 
+      {subs.length > 0 && (
+        <section className="panel flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
+          <div className="min-w-0 flex-1">
+            <div className="text-sm font-semibold">อัปเดตราคาสาขาด้วย</div>
+            <p className="text-xs text-pretty text-muted-foreground">
+              {targets.length
+                ? "นำเข้าแล้ว ราคาของสาขาที่เลือกจะเท่ากับราคาคลังกลางทันที ไม่ต้องรอสาขายืนยัน — ไฟล์ข้อมูลยาจะเพิ่มยาเข้าสต็อกยาของสาขาด้วย (ยอด 0) ไฟล์ราคาและ stock ปรับเฉพาะยาที่สาขามี"
+                : "ไม่เลือก = อัปเดตเฉพาะคลังกลาง — สาขาย่อยตรวจสอบและยืนยันราคาใหม่เองที่หน้าราคายา"}
+            </p>
+          </div>
+          <BranchMultiPicker branches={subs} value={targets} onChange={setBranchIds} placeholder="ไม่เลือก (เฉพาะคลังกลาง)" />
+        </section>
+      )}
+
       <div className="grid gap-4 lg:grid-cols-3">
         {KINDS.map((kind, i) => (
           <KindCard
@@ -190,7 +223,16 @@ function CentralImport() {
         ))}
       </div>
 
-      {loaded && <Review key={loaded.plan.fileName + loaded.kind} loaded={loaded} onCancel={() => setLoaded(null)} onConfirm={confirm} />}
+      {loaded && (
+        <Review
+          key={loaded.plan.fileName + loaded.kind}
+          loaded={loaded}
+          branches={subs.filter((b) => targets.includes(b.id))}
+          preview={preview}
+          onCancel={() => setLoaded(null)}
+          onConfirm={confirm}
+        />
+      )}
 
       <SampleFiles />
     </div>
@@ -303,7 +345,24 @@ function KindCard({
   )
 }
 
-function Review({ loaded, onCancel, onConfirm }: { loaded: Loaded; onCancel: () => void; onConfirm: () => void }) {
+/** sort order for the review's ผลการตรวจ column: problems first */
+const STATUS_RANK: Record<PlanRow["status"], number> = { error: 0, new: 1, update: 2, same: 3 }
+
+function Review({
+  loaded,
+  branches,
+  preview,
+  onCancel,
+  onConfirm,
+}: {
+  loaded: Loaded
+  /** sub branches whose prices are synced with the import */
+  branches: Branch[]
+  /** price lines each of them would change */
+  preview: BranchPriceSync[] | null
+  onCancel: () => void
+  onConfirm: () => void
+}) {
   const { plan, kind } = loaded
   const s = plan.summary
   const [filter, setFilter] = useState<RowFilter>(s.error ? "error" : "all")
@@ -337,7 +396,14 @@ function Review({ loaded, onCancel, onConfirm }: { loaded: Loaded; onCancel: () 
     }
     return [...m].map(([key, list]) => ({ key, code: list[0].code, name: list.find((r) => r.name)?.name ?? "", rows: list }))
   }, [rows])
-  const pg = usePagination(groups, { pageSize: 20, resetKey: `${filter}|${q}|${reason}` })
+  const sort = useSort(groups, {
+    code: (g) => g.code,
+    name: (g) => g.name,
+    rows: (g) => g.rows[0]?.row,
+    status: (g) => Math.min(...g.rows.map((r) => STATUS_RANK[r.status])),
+    detail: (g) => g.rows.flatMap((r) => r.issues.map((i) => i.message))[0] ?? g.rows.find((r) => r.detail)?.detail,
+  })
+  const pg = usePagination(sort.rows, { pageSize: 20, resetKey: `${filter}|${q}|${reason}|${sort.id}` })
   const multi = groups.filter((g) => g.rows.length > 1)
   // groups with problems open by themselves when looking at errors / warnings; a click flips one
   const autoOpen = filter === "error" || filter === "warning" || !!reason
@@ -354,6 +420,8 @@ function Review({ loaded, onCancel, onConfirm }: { loaded: Loaded; onCancel: () 
   const allOpen = multi.length > 0 && multi.every((g) => isOpen(g.key))
   const setAll = (open: boolean) => setFlipped({ mode, keys: new Set(open === autoOpen ? [] : multi.map((g) => g.key)) })
   const toImport = s.new + s.update
+  // the selected branches take the new prices at import, so they have nothing to review
+  const toReview = (plan.reviewBranchIds ?? []).filter((id) => !branches.some((b) => b.id === id)).length
   const issues = plan.rows.flatMap((r) =>
     r.issues.map((i) => ({ row: r.row, code: r.code, name: r.name, level: r.status === "error" ? ("error" as const) : ("warning" as const), message: i.message, detail: i.detail }))
   )
@@ -436,7 +504,16 @@ function Review({ loaded, onCancel, onConfirm }: { loaded: Loaded; onCancel: () 
                     </span>
                   </li>
                 )}
-                {plan.notes.map((n) => (
+                {branches.length > 0 && (
+                  <li className="flex gap-2">
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-indigo-600" />
+                    <span>
+                      {kind === "drugs" ? "เพิ่มยาเข้าสต็อกยาของสาขา (ยอด 0) และตั้งราคาตามคลังกลาง" : "อัปเดตราคาสาขาให้ตรงกับคลังกลาง (เฉพาะยาในไฟล์ที่สาขามี)"}:{" "}
+                      {branches.map((b) => syncText(b.shortName, preview?.find((p) => p.branchId === b.id) ?? { updated: 0 })).join(" · ")}
+                    </span>
+                  </li>
+                )}
+                {[...plan.notes, ...(toReview ? [`${num(toReview)} สาขาต้องตรวจสอบราคาก่อนอัปเดต`] : [])].map((n) => (
                   <li key={n} className="flex gap-2 text-muted-foreground">
                     <span className="mt-2 size-1.5 shrink-0 rounded-full bg-muted-foreground/50" />
                     <span>{n}</span>
@@ -518,11 +595,11 @@ function Review({ loaded, onCancel, onConfirm }: { loaded: Loaded; onCancel: () 
               <TableHeader>
                 <TableRow className="bg-muted/40 text-xs">
                   <TableHead className="w-10 pl-4" />
-                  <TableHead className="w-28">รหัสยา</TableHead>
-                  <TableHead>รายการยา</TableHead>
-                  <TableHead className="w-24">แถวในไฟล์</TableHead>
-                  <TableHead className="w-36">ผลการตรวจ</TableHead>
-                  <TableHead className="pr-5">{kind === "prices" ? "ราคาที่จะใช้หลังนำเข้า" : "รายละเอียด"}</TableHead>
+                  <SortableHead sort={sort} k="code" className="w-28">รหัสยา</SortableHead>
+                  <SortableHead sort={sort} k="name">รายการยา</SortableHead>
+                  <SortableHead sort={sort} k="rows" className="w-24">แถวในไฟล์</SortableHead>
+                  <SortableHead sort={sort} k="status" className="w-36">ผลการตรวจ</SortableHead>
+                  <SortableHead sort={sort} k="detail" className="pr-5">{kind === "prices" ? "ราคาที่จะใช้หลังนำเข้า" : "รายละเอียด"}</SortableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

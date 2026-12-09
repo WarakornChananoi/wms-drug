@@ -7,9 +7,12 @@ import { ClipboardList, Clock, PackageCheck, Plus, Search, ShieldCheck, Truck, Z
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Table, TableBody, TableCell, TableHeader, TableRow } from "@/components/ui/table"
 import { TablePagination } from "@/components/app/table-pagination"
+import { SortableHead } from "@/components/app/sortable-head"
 import { usePagination } from "@/hooks/use-pagination"
+import { useSort } from "@/hooks/use-sort"
+import { REQ_STATUS_RANK } from "@/lib/constants"
 import { Tabs, TabsBadge, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { EmptyState, Forbidden, PageHeader, Pill, ReqStatusPill, StatCard } from "@/components/app/bits"
 import { ReqStepper } from "@/components/requisition/req-stepper"
@@ -62,7 +65,15 @@ function Requisitions() {
     if (s && !`${r.code} ${bm.get(r.fromBranchId)?.name ?? ""} ${userName(db, r.createdBy)}`.toLowerCase().includes(s)) return false
     return true
   })
-  const pg = usePagination(list, { resetKey: `${b.id}|${tab}|${from}|${q}` })
+  const sort = useSort(list, {
+    code: (r) => new Date(r.createdAt),
+    who: (r) => (isMain ? bm.get(r.fromBranchId)?.shortName : userName(db, r.createdBy)),
+    items: (r) => r.items.length,
+    value: (r) => reqValue(db, r),
+    progress: (r) => new Date(r.updatedAt),
+    status: (r) => REQ_STATUS_RANK[r.status],
+  })
+  const pg = usePagination(sort.rows, { resetKey: `${b.id}|${tab}|${from}|${q}|${sort.id}` })
 
   const receivedThisMonth = scoped.filter((r) => r.status === "received" && new Date(r.updatedAt).getTime() >= since)
   const subs = db.branches.filter((x) => x.pharmacyId === pharmacy?.id && x.type === "sub")
@@ -131,12 +142,12 @@ function Requisitions() {
           <Table>
             <TableHeader>
               <TableRow className="bg-muted/40 text-xs">
-                <TableHead className="pl-4">เลขที่ใบเบิก</TableHead>
-                <TableHead>{isMain ? "สาขาที่ขอเบิก" : "ผู้ขอเบิก"}</TableHead>
-                <TableHead className="w-20 text-right">รายการ</TableHead>
-                <TableHead className="w-28 text-right">มูลค่า</TableHead>
-                <TableHead className="hidden w-[300px] pl-6 lg:table-cell">ความคืบหน้า</TableHead>
-                <TableHead className="w-px whitespace-nowrap pr-4 text-right">สถานะ</TableHead>
+                <SortableHead sort={sort} k="code" className="pl-4">เลขที่ใบเบิก</SortableHead>
+                <SortableHead sort={sort} k="who">{isMain ? "สาขาที่ขอเบิก" : "ผู้ขอเบิก"}</SortableHead>
+                <SortableHead sort={sort} k="items" className="w-20 text-right">รายการ</SortableHead>
+                <SortableHead sort={sort} k="value" className="w-28 text-right">มูลค่า</SortableHead>
+                <SortableHead sort={sort} k="progress" className="hidden w-[300px] pl-6 lg:table-cell">ความคืบหน้า</SortableHead>
+                <SortableHead sort={sort} k="status" className="w-px whitespace-nowrap pr-4 text-right">สถานะ</SortableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

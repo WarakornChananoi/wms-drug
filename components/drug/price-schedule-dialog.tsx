@@ -47,6 +47,18 @@ function tomorrowAt(hour: number) {
 
 const keyOf = (drugId: string, uom: string) => `${drugId}|${uom}`
 
+/**
+ * Price as typed, kept to a plain amount: digits and one decimal point (2 places), no leading
+ * zeros ("0001" → "1", "00.5" → "0.5", ".5" → "0.5"), commas and other characters dropped.
+ */
+function cleanPrice(raw: string) {
+  let s = raw.replace(/[^\d.]/g, "")
+  const dot = s.indexOf(".")
+  if (dot >= 0) s = s.slice(0, dot + 1) + s.slice(dot + 1).replace(/\./g, "").slice(0, 2)
+  s = s.replace(/^0+(?=\d)/, "")
+  return s.startsWith(".") ? `0${s}` : s
+}
+
 /** pending schedules of one or more branches, soonest first */
 export function usePendingSchedules(branchIds: string | string[]) {
   const db = useDatabase()
@@ -324,12 +336,11 @@ function ScheduleEditor({
                         <div className="relative">
                           <span className="pointer-events-none absolute inset-y-0 left-2.5 flex items-center text-xs text-muted-foreground">฿</span>
                           <Input
-                            type="number"
-                            min={0}
-                            step="0.01"
+                            type="text"
                             inputMode="decimal"
+                            autoComplete="off"
                             value={v}
-                            onChange={(e) => setPrice(r.key, e.target.value)}
+                            onChange={(e) => setPrice(r.key, cleanPrice(e.target.value))}
                             placeholder={base !== null ? String(base) : ""}
                             aria-label={`ราคาใหม่ ${drugName(r.drug)} ${uomLabel(r.drug, r.uom)}`}
                             aria-invalid={err || undefined}
